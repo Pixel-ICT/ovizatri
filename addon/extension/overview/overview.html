@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: moz-extension: page-icon: cached-favicon:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="overviewTitle">Tab overview</title>
+  <link rel="icon" href="grid-light.svg">
+  <link rel="stylesheet" href="../shared/ovizatri.css">
+  <link rel="stylesheet" href="overview.css">
+</head>
+<body>
+  <header>
+    <h1 data-i18n="overviewTitle">Tab overview</h1>
+    <span id="count"></span>
+    <input id="filter" type="search" autocomplete="off" autofocus
+           data-i18n-placeholder="overviewFilter" data-i18n-aria-label="overviewFilter">
+    <button id="new-tab" class="button-primary" data-i18n="overviewNewTab">New tab</button>
+  </header>
+  <ul id="grid" role="list"></ul>
+  <script src="../shared/i18n.js"></script>
+  <script src="overview.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+    "__COMMENT__": "Merged over LibreWolf's policies.json by scripts/merge-policies.py. null deletes a LibreWolf key.",
+    "policies": {
+        "ExtensionSettings": {
+            "*": {
+                "blocked_install_message": "Ovizatri does not allow installing language packs."
+            },
+            "uBlock0@raymondhill.net": {
+                "install_url": "https://addons.mozilla.org/firefox/downloads/latest/uBlock0@raymondhill.net/latest.xpi",
+                "installation_mode": "normal_installed",
+                "private_browsing": true
+            }
+        },
+        "SupportMenu": {
+            "Title": "Ovizatri help and issues",
+            "URL": "https://ovizatri.prithusanyal.com/help"
+        }
+    }
+}

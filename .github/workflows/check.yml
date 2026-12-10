@@ -1,0 +1,37 @@
+# Fast checks on every push and pull request: lint, and make sure every
+# patch still applies to the pinned Firefox ESR source.
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell scripts
+        run: shellcheck -S warning scripts/*.sh packaging/deb/*.sh
+      - name: JSON files
+        run: |
+          find . -name '*.json' -not -path './work/*' -print0 |
+            xargs -0 -n1 python3 -c 'import json,sys; json.load(open(sys.argv[1]))'
+      - name: Python scripts
+        run: python3 -m py_compile scripts/*.py branding/make-icons.py
+      - name: Add-on JavaScript
+        run: for f in $(find addon -name '*.js'); do node --check "$f"; done
+
+  patches:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare source (download, verify, patch)
+        run: scripts/prepare.sh
+      - name: Summary
+        run: |
+          . ./upstream.conf
+          echo "Firefox ESR $FF_VERSION + LibreWolf $LW_COMMIT: all patches apply" >> "$GITHUB_STEP_SUMMARY"

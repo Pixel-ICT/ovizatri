@@ -1,0 +1,48 @@
+[
+  {
+    "namespace": "ovizatri",
+    "description": "Privileged helpers for Ovizatri's built-in add-on. Only this add-on can use it.",
+    "functions": [
+      {
+        "name": "setNewTabPage",
+        "type": "function",
+        "async": true,
+        "description": "Use a page of this add-on as the new tab page and default home page.",
+        "parameters": [{ "name": "path", "type": "string" }]
+      },
+      {
+        "name": "listSearchEngines",
+        "type": "function",
+        "async": true,
+        "description": "Visible search engines with id, name and icon, in configured order.",
+        "parameters": []
+      },
+      {
+        "name": "setDefaultSearchEngine",
+        "type": "function",
+        "async": true,
+        "description": "Set the default engine for normal and private windows.",
+        "parameters": [{ "name": "engineId", "type": "string" }]
+      },
+      {
+        "name": "setFingerprintingLevel",
+        "type": "function",
+        "async": true,
+        "parameters": [{ "name": "level", "type": "string", "enum": ["strong", "lighter"] }]
+      },
+      {
+        "name": "getSettings",
+        "type": "function",
+        "async": true,
+        "description": "Ovizatri prefs the add-on needs.",
+        "parameters": []
+      },
+      {
+        "name": "setFirstRunCompleted",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      }
+    ]
+  }
+]

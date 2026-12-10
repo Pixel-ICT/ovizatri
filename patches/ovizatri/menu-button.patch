@@ -1,0 +1,14 @@
+Show the main menu as a single "⋯" button.
+---
+--- a/browser/themes/shared/toolbarbutton-icons.css
++++ b/browser/themes/shared/toolbarbutton-icons.css
+@@ -142,7 +142,8 @@
+ }
+ 
+ #PanelUI-menu-button {
+-  list-style-image: url("chrome://browser/skin/menu.svg");
++  /* Ovizatri: one "⋯" menu for everything. */
++  list-style-image: url("chrome://global/skin/icons/more.svg");
+ }
+ 
+ #PanelUI-menu-button[badge-status="update-available"],

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: moz-extension: page-icon: cached-favicon:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="newtabTitle">New tab</title>
+  <link rel="stylesheet" href="../shared/ovizatri.css">
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <main>
+    <img class="logo" src="../icons/mark.svg" alt="" width="72" height="72">
+
+    <form id="search" role="search">
+      <img id="engine-icon" alt="" width="20" height="20" hidden>
+      <input id="q" type="search" name="q" autocomplete="off" autofocus
+             data-i18n-placeholder="searchPlaceholder" data-i18n-aria-label="searchPlaceholder">
+    </form>
+
+    <section id="top-sites" aria-labelledby="top-sites-label">
+      <h2 id="top-sites-label" class="visually-hidden" data-i18n="topSitesLabel">Top sites</h2>
+      <ul id="sites"></ul>
+    </section>
+  </main>
+
+  <figure id="quote" hidden>
+    <figcaption class="quote-label" data-i18n="quoteLabel">1971</figcaption>
+    <blockquote>
+      <p class="quote-bn" lang="bn"></p>
+      <p class="quote-en" lang="en"></p>
+    </blockquote>
+    <p class="quote-source"></p>
+  </figure>
+
+  <script src="../shared/i18n.js"></script>
+  <script src="newtab.js"></script>
+</body>
+</html>

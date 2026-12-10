@@ -1,0 +1,65 @@
+# Flatpak manifest. Repackages the release tarball built by CI
+# (scripts/build.sh), the same way Firefox and LibreWolf ship on Flathub.
+# Update url/sha256 per release: scripts/update-packaging.sh does it.
+id: com.prithusanyal.Ovizatri
+runtime: org.freedesktop.Platform
+# 25.08 matches the Firefox BaseApp branch known to exist; move both to
+# 26.08 once org.mozilla.firefox.BaseApp//26.08 is on Flathub.
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+base: org.mozilla.firefox.BaseApp
+base-version: '25.08'
+command: ovizatri
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --socket=pcsc
+  - --socket=cups
+  - --device=all
+  - --filesystem=xdg-download
+  - --persist=.ovizatri
+  - --env=DICPATH=/usr/share/hunspell
+  - --talk-name=org.freedesktop.FileManager1
+  - --talk-name=org.a11y.Bus
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --system-talk-name=org.freedesktop.NetworkManager
+  - --own-name=org.mozilla.ovizatri.*
+  - --own-name=org.mpris.MediaPlayer2.ovizatri.*
+modules:
+  - name: ovizatri
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/lib/ovizatri
+      - tar -xf ovizatri-*.tar.xz --strip-components=1 -C /app/lib/ovizatri
+      - mkdir -p /app/bin
+      - ln -s /app/lib/ovizatri/ovizatri /app/bin/ovizatri
+      - install -Dm644 com.prithusanyal.Ovizatri.desktop -t /app/share/applications
+      - install -Dm644 com.prithusanyal.Ovizatri.metainfo.xml -t /app/share/metainfo
+      - |
+        for d in icons/hicolor/*/apps; do
+          size=$(basename $(dirname $d))
+          for f in $d/*; do
+            ext=${f##*.}; name=com.prithusanyal.Ovizatri
+            case "$f" in *-symbolic.svg) name=$name-symbolic ;; esac
+            install -Dm644 "$f" /app/share/icons/hicolor/$size/apps/$name.$ext
+          done
+        done
+    sources:
+      - type: file
+        only-arches: [x86_64]
+        url: https://ovizatri.prithusanyal.com/releases/1.0a1/ovizatri-1.0a1.x86_64.tar.xz
+        sha256: TO_BE_FILLED_BY_RELEASE
+      - type: file
+        only-arches: [aarch64]
+        url: https://ovizatri.prithusanyal.com/releases/1.0a1/ovizatri-1.0a1.aarch64.tar.xz
+        sha256: TO_BE_FILLED_BY_RELEASE
+      - type: file
+        path: ../linux/com.prithusanyal.Ovizatri.desktop
+      - type: file
+        path: ../linux/com.prithusanyal.Ovizatri.metainfo.xml
+      - type: dir
+        path: ../icons
+        dest: icons

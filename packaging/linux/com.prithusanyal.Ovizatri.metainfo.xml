@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.prithusanyal.Ovizatri</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MPL-2.0</project_license>
+  <name>Ovizatri</name>
+  <name xml:lang="bn">অভিযাত্রী</name>
+  <summary>A light, private web browser</summary>
+  <summary xml:lang="bn">হালকা, গোপনীয়তা-রক্ষাকারী ওয়েব ব্রাউজার</summary>
+  <developer id="com.prithusanyal">
+    <name>Prithu Sanyal</name>
+  </developer>
+  <description>
+    <p>
+      Ovizatri (অভিযাত্রী, "explorer") is a web browser built on Firefox ESR
+      and LibreWolf's privacy patches. It is light on memory, blocks ads and
+      trackers with uBlock Origin, encrypts DNS, sends no telemetry, and comes
+      in English and Bengali.
+    </p>
+    <p>Based on Mozilla Firefox and LibreWolf. Not affiliated with Mozilla.</p>
+  </description>
+  <launchable type="desktop-id">com.prithusanyal.Ovizatri.desktop</launchable>
+  <url type="homepage">https://ovizatri.prithusanyal.com</url>
+  <url type="vcs-browser">https://github.com/prithu-snl/ovizatri</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0a1" date="2026-12-10" type="development">
+      <description><p>First alpha for Linux, based on Firefox ESR 153.9.</p></description>
+    </release>
+  </releases>
+</component>

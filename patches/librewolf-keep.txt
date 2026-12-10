@@ -1,0 +1,46 @@
+# LibreWolf patches Ovizatri applies on Firefox ESR: core privacy, telemetry
+# removal and build/packaging patches only. LibreWolf's cosmetic and UI
+# patches are left out on purpose (decision 2026-12-10).
+#
+# Format:  <patch path relative to LibreWolf's patches/>  <as-is|rebased>
+#   as-is    applies cleanly (or with fuzz) to ESR, taken from LibreWolf
+#   rebased  replaced by patches/esr-rebased/*.patch, applied after the as-is ones
+#
+# Order follows LibreWolf's assets/patches.txt.
+autoconfig-setEnv.patch                          as-is
+clear-alt-svc.patch                              as-is
+custom-ubo-assets-bootstrap-location.patch       as-is
+dbus-name.patch                                  as-is
+disable-data-reporting-at-compile-time.patch     rebased
+display-version.patch                            as-is
+extensions-setUninstallURL.patch                 as-is
+firefox-in-UA.patch                              as-is
+fpp-canvas-fix.patch                             as-is
+include-policy-deletion.patch                    as-is
+letterboxing-restore.patch                       as-is
+limit-access.patch                               as-is
+lw-dir.patch                                     rebased
+lw-staticprefs.patch                             as-is
+moz-configure.patch                              as-is
+mozilla-dirs.patch                               as-is
+profile-directory.patch                          as-is
+ui-patches/allow-disabling-updater.patch         as-is
+ui-patches/remove-branding.patch                 rebased
+remote-debugging-package-name.patch              as-is
+remove-language-packs.patch                      as-is
+remove-openai.patch                              rebased
+remove-pingsender.patch                          rebased
+rs-blocker.patch                                 as-is
+updater.patch                                    as-is
+vendor-name.patch                                as-is
+xdg-dir.patch                                    rebased
+
+# Left out (cosmetic, UI, other platforms, or not needed on ESR):
+#   about-librewolf, add-ku-language, add-mojeek (replaced by Ovizatri's
+#   search-engines patch), always-fetch-latest-toolchain-artifact,
+#   autoconfig-pref (ESR 153 does not have the hardening it reverts),
+#   canvas-permission, container-tab, delete-cookie-permission, devtools-bypass,
+#   eme-migrator, eme-permission, jit-permission, lw-nova-tweaks,
+#   lw-permissions, moz-official, msix, mullvad-dns-migration, pip-hide-ui,
+#   shortcut, temp-macos-fix, webgl-permission, windows-theming-bug,
+#   window-round, and every other ui-patches/* patch.

@@ -1,0 +1,68 @@
+#!/bin/sh
+# Build a .deb (Ubuntu/Debian) from the release tarball made by scripts/build.sh.
+# usage: packaging/deb/build-deb.sh <version> <x86_64|aarch64>
+#
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+set -eu
+version=$1
+arch=$2
+root=$(cd "$(dirname "$0")/../.." && pwd)
+case "$arch" in
+  x86_64) debarch=amd64 ;;
+  aarch64) debarch=arm64 ;;
+  *) echo "unknown arch $arch" >&2; exit 2 ;;
+esac
+debversion=$(printf '%s' "$version" | sed 's/a/~a/')
+pkg=$(mktemp -d)
+trap 'rm -rf "$pkg"' EXIT
+
+mkdir -p "$pkg/usr/lib/ovizatri" "$pkg/usr/bin" "$pkg/DEBIAN" \
+         "$pkg/usr/share/applications" "$pkg/usr/share/metainfo" \
+         "$pkg/usr/share/doc/ovizatri"
+tar -xf "$root/dist/ovizatri-$version.$arch.tar.xz" --strip-components=1 -C "$pkg/usr/lib/ovizatri"
+ln -s /usr/lib/ovizatri/ovizatri "$pkg/usr/bin/ovizatri"
+install -m644 "$root/packaging/linux/com.prithusanyal.Ovizatri.desktop" "$pkg/usr/share/applications/"
+install -m644 "$root/packaging/linux/com.prithusanyal.Ovizatri.metainfo.xml" "$pkg/usr/share/metainfo/"
+for size in 16 22 24 32 48 64 128 256; do
+  install -Dm644 "$root/packaging/icons/hicolor/${size}x${size}/apps/ovizatri.png" \
+    "$pkg/usr/share/icons/hicolor/${size}x${size}/apps/com.prithusanyal.Ovizatri.png"
+done
+cp "$root/LICENSE" "$pkg/usr/share/doc/ovizatri/copyright"
+
+size_kb=$(du -sk "$pkg/usr" | cut -f1)
+cat > "$pkg/DEBIAN/control" <<CTRL
+Package: ovizatri
+Version: $debversion
+Architecture: $debarch
+Maintainer: Prithu Sanyal <security@ovizatri.prithusanyal.com>
+Installed-Size: $size_kb
+Depends: libgtk-3-0 | libgtk-3-0t64, libdbus-glib-1-2, libasound2 | libasound2t64, libx11-xcb1
+Recommends: fonts-noto-core
+Provides: www-browser, gnome-www-browser
+Section: web
+Priority: optional
+Homepage: https://ovizatri.prithusanyal.com
+Description: Light, private web browser (অভিযাত্রী)
+ Ovizatri is a web browser built on Firefox ESR and LibreWolf's privacy
+ patches: light on memory, uBlock Origin built in, encrypted DNS, no
+ telemetry, in English and Bengali.
+CTRL
+cat > "$pkg/DEBIAN/postinst" <<'POST'
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+  update-alternatives --install /usr/bin/x-www-browser x-www-browser /usr/bin/ovizatri 40
+fi
+POST
+cat > "$pkg/DEBIAN/prerm" <<'PRE'
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then
+  update-alternatives --remove x-www-browser /usr/bin/ovizatri
+fi
+PRE
+chmod 755 "$pkg/DEBIAN/postinst" "$pkg/DEBIAN/prerm"
+mkdir -p "$root/dist"
+dpkg-deb --root-owner-group --build "$pkg" "$root/dist/ovizatri_${debversion}_${debarch}.deb"

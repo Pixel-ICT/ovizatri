@@ -1,0 +1,573 @@
+Ovizatri: LibreWolf core patches rebased onto Firefox ESR 153.9
+
+Applies after the LibreWolf patches marked "as-is" in patches/librewolf-keep.txt.
+Combines Ovizatri's ESR rebases of these LibreWolf patches (LibreWolf commit
+54e3fe82, written for Firefox 162):
+
+  disable-data-reporting-at-compile-time.patch
+  lw-dir.patch
+  remove-openai.patch            (ml/moz.build hunk not needed on ESR)
+  remove-pingsender.patch
+  xdg-dir.patch
+  ui-patches/remove-branding.patch  (aiwindow and about:logins fox hunks
+                                     not needed: those files/images are
+                                     not in ESR 153)
+
+Regenerate with scripts/rebase-workspace.sh after an ESR bump.
+---
+diff --git a/browser/app/macbuild/Contents/MacOS-files.in b/browser/app/macbuild/Contents/MacOS-files.in
+index 2f420f7..3551c66 100644
+--- a/browser/app/macbuild/Contents/MacOS-files.in
++++ b/browser/app/macbuild/Contents/MacOS-files.in
+@@ -17,7 +17,6 @@
+ /crashhelper
+ #endif
+ /nmhproxy
+-/pingsender
+ /pk12util
+ /ssltunnel
+ /xpcshell
+diff --git a/browser/components/BrowserComponents.manifest b/browser/components/BrowserComponents.manifest
+index 8edb9fe..66bb47e 100644
+--- a/browser/components/BrowserComponents.manifest
++++ b/browser/components/BrowserComponents.manifest
+@@ -149,8 +149,8 @@ category browser-idle-startup moz-src:///browser/components/shell/StartupOSInteg
+ 
+ # Note that these telemetry entries schedule their own idle tasks,
+ # so they are guaranteed to run after everything else.
+-category browser-idle-startup moz-src:///browser/components/StartupTelemetry.sys.mjs StartupTelemetry.browserIdleStartup
+-category browser-best-effort-idle-startup moz-src:///browser/components/StartupTelemetry.sys.mjs StartupTelemetry.bestEffortIdleStartup
++# category browser-idle-startup moz-src:///browser/components/StartupTelemetry.sys.mjs StartupTelemetry.browserIdleStartup
++# category browser-best-effort-idle-startup moz-src:///browser/components/StartupTelemetry.sys.mjs StartupTelemetry.bestEffortIdleStartup
+ 
+ # App shutdown consumers
+ category browser-quit-application-granted resource:///modules/BrowserUsageTelemetry.sys.mjs BrowserUsageTelemetry.uninit
+diff --git a/browser/components/aboutlogins/content/aboutLogins.html b/browser/components/aboutlogins/content/aboutLogins.html
+index 9bbf5e6..5955410 100644
+--- a/browser/components/aboutlogins/content/aboutLogins.html
++++ b/browser/components/aboutlogins/content/aboutLogins.html
+@@ -238,7 +238,6 @@
+       <link rel="stylesheet" href="chrome://browser/content/aboutlogins/common.css">
+       <link rel="stylesheet" href="chrome://browser/content/aboutlogins/components/login-intro.css">
+ 
+-      <img class="illustration" src="chrome://global/content/megalist/icons/cpm-fox-illustration.svg" alt=""/>
+       <h1 class="heading" data-l10n-id="about-logins-login-intro-heading-message"></h1>
+       <section>
+         <p class="description" data-l10n-id="login-intro-description2">
+diff --git a/browser/components/aboutlogins/content/components/login-intro.mjs b/browser/components/aboutlogins/content/components/login-intro.mjs
+index bebc7ea..323e2e9 100644
+--- a/browser/components/aboutlogins/content/components/login-intro.mjs
++++ b/browser/components/aboutlogins/content/components/login-intro.mjs
+@@ -44,9 +44,6 @@ export default class LoginIntro extends HTMLElement {
+       l10nId
+     );
+ 
+-    this.shadowRoot
+-      .querySelector(".illustration")
+-      .classList.toggle("logged-in", syncState.loggedIn);
+     let supportURL =
+       window.AboutLoginsUtils.supportBaseURL +
+       "password-manager-remember-delete-edit-logins";
+diff --git a/browser/components/sidebar/sidebar.css b/browser/components/sidebar/sidebar.css
+index e1efc09..0d1422a 100644
+--- a/browser/components/sidebar/sidebar.css
++++ b/browser/components/sidebar/sidebar.css
+@@ -26,6 +26,46 @@
+   }
+ }
+ 
++/* Remove Firefox's kit from 'History' and 'Tabs from other devices' */
++fxview-empty-state {
++  &::part(container) {
++    justify-content: center;
++  }
++  &::part(image-container) {
++    display: none;
++  }
++}
++
++/* Remove Firefox's kit from 'Passwords' */
++.no-logins-card-content {
++  img {
++    display: none;
++  }
++  p[data-l10n-id="contextual-manager-passwords-no-passwords-get-started-message"] {
++    margin-top: 0;
++  }
++}
++
++/* Remove Firefox's kit from 'History' and 'Tabs from other devices' */
++fxview-empty-state {
++  &::part(container) {
++    justify-content: center;
++  }
++  &::part(image-container) {
++    display: none;
++  }
++}
++
++/* Remove Firefox's kit from 'Passwords' */
++.no-logins-card-content {
++  img {
++    display: none;
++  }
++  p[data-l10n-id="contextual-manager-passwords-no-passwords-get-started-message"] {
++    margin-top: 0;
++  }
++}
++
+ body {
+   margin: 0;
+   height: 100%;
+diff --git a/browser/extensions/newtab/lib/TelemetryFeed.sys.mjs b/browser/extensions/newtab/lib/TelemetryFeed.sys.mjs
+index 9a0b156..5a6f426 100644
+--- a/browser/extensions/newtab/lib/TelemetryFeed.sys.mjs
++++ b/browser/extensions/newtab/lib/TelemetryFeed.sys.mjs
+@@ -1474,6 +1474,10 @@ export class TelemetryFeed {
+   }
+ 
+   async onAction(action) {
++    if (!this.telemetryEnabled && action.type !== at.UNINIT) {
++      return;
++    }
++
+     switch (action.type) {
+       case at.INIT:
+         this.init();
+diff --git a/browser/installer/package-manifest.in b/browser/installer/package-manifest.in
+index 5936f8a..2c05c11 100644
+--- a/browser/installer/package-manifest.in
++++ b/browser/installer/package-manifest.in
+@@ -278,6 +278,11 @@
+ ; Remote Settings JSON dumps
+ @RESPATH@/browser/defaults/settings
+ 
++; LibreWolf specific files.
++@RESPATH@/defaults/pref/local-settings.js
++@RESPATH@/distribution/policies.json
++@RESPATH@/librewolf.cfg
++
+ # channel-prefs.js has been removed on macOS.
+ #ifndef XP_MACOSX
+ ; Warning: changing the path to channel-prefs.js can cause bugs (Bug 756325)
+@@ -414,10 +419,6 @@ bin/libfreebl_64int_3.so
+ @BINPATH@/crashhelper@BIN_SUFFIX@
+ #endif
+ 
+-; [ Ping Sender ]
+-;
+-@BINPATH@/pingsender@BIN_SUFFIX@
+-
+ ; [ Native Messaging Host Proxy ]
+ ;
+ #if defined(XP_WIN) || defined(XP_MACOSX)
+diff --git a/browser/installer/windows/nsis/shared.nsh b/browser/installer/windows/nsis/shared.nsh
+index b81c7ef..4155c52 100755
+--- a/browser/installer/windows/nsis/shared.nsh
++++ b/browser/installer/windows/nsis/shared.nsh
+@@ -1411,7 +1411,6 @@ FunctionEnd
+   Push "crashreporter.exe"
+   Push "default-browser-agent.exe"
+   Push "nmhproxy.exe"
+-  Push "pingsender.exe"
+   Push "updater.exe"
+   Push "mozwer.dll"
+   Push "${FileMainEXE}"
+diff --git a/browser/moz.configure b/browser/moz.configure
+index 3ea3d88..c55951b 100644
+--- a/browser/moz.configure
++++ b/browser/moz.configure
+@@ -3,11 +3,11 @@
+ # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ 
+ imply_option("MOZ_PLACES", True)
+-imply_option("MOZ_SERVICES_HEALTHREPORT", True)
++imply_option("MOZ_SERVICES_HEALTHREPORT", False)
+ imply_option("MOZ_SERVICES_SYNC", True)
+ imply_option("MOZ_DEDICATED_PROFILES", True)
+ imply_option("MOZ_BLOCK_PROFILE_DOWNGRADE", True)
+-imply_option("MOZ_NORMANDY", True)
++imply_option("MOZ_NORMANDY", False)
+ imply_option("MOZ_PROFILE_MIGRATOR", True)
+ 
+ 
+diff --git a/browser/themes/shared/addons/unified-extensions.css b/browser/themes/shared/addons/unified-extensions.css
+index cf1ec00..cbf0431 100644
+--- a/browser/themes/shared/addons/unified-extensions.css
++++ b/browser/themes/shared/addons/unified-extensions.css
+@@ -19,6 +19,14 @@
+   }
+ }
+ 
++.extensions-onboardingpanel-state {
++  display: none;
++}
++
++.extensions-onboardingpanel-state {
++  display: none;
++}
++
+ #unified-extensions-panel {
+   --uei-dot-horizontal-position-in-panel: calc(var(--uei-icon-size) / 2 + var(--panel-menuitem-padding-inline) - var(--uei-attention-dot-size) / 2);
+   --uei-dot-vertical-position-in-panel: max(0px, calc(var(--panel-menuitem-padding-block) / 2 - var(--uei-attention-dot-size) / 2));
+diff --git a/browser/themes/shared/customizableui/panelUI-shared.css b/browser/themes/shared/customizableui/panelUI-shared.css
+index 2c3d192..76f9a2e 100644
+--- a/browser/themes/shared/customizableui/panelUI-shared.css
++++ b/browser/themes/shared/customizableui/panelUI-shared.css
+@@ -65,6 +65,18 @@ panel toolbarseparator {
+   padding: var(--panel-separator-padding);
+ }
+ 
++/* Remove kit on "Create a new profile" view */
++#PanelUI-fxa-menu-create-profile-illustration {
++  height: 0 !important;
++  list-style-image: none !important;
++}
++
++/* Remove kit on "Create a new profile" view */
++#PanelUI-fxa-menu-create-profile-illustration {
++  height: 0 !important;
++  list-style-image: none !important;
++}
++
+ #PanelUI-menu-button {
+   &[badge-status] > .toolbarbutton-badge-stack > .toolbarbutton-badge {
+     display: flex;
+diff --git a/lw/moz.build b/lw/moz.build
+new file mode 100644
+index 0000000..8589aac
+--- /dev/null
++++ b/lw/moz.build
+@@ -0,0 +1,12 @@
++FINAL_TARGET_FILES += [
++  "librewolf.cfg",
++]
++
++FINAL_TARGET_FILES.distribution += [
++  "policies.json",
++]
++
++# local-settings does not yet end up being pacakged.
++FINAL_TARGET_FILES.defaults.pref += [
++  "local-settings.js",
++]
+diff --git a/moz.build b/moz.build
+index 1709f8b..a8c17e5 100644
+--- a/moz.build
++++ b/moz.build
+@@ -256,3 +256,5 @@ SPHINX_TREES["jsloader"] = "docs/jsloader"
+ SPHINX_TREES["ai-agent-tools"] = "docs/ai-agent-tools"
+ 
+ include("build/templates.mozbuild")
++
++DIRS += ["lw"]
+diff --git a/python/mach/mach/telemetry.py b/python/mach/mach/telemetry.py
+index 2b70b3f..b111dac 100644
+--- a/python/mach/mach/telemetry.py
++++ b/python/mach/mach/telemetry.py
+@@ -82,10 +82,7 @@ def is_applicable_telemetry_environment():
+ 
+ 
+ def is_telemetry_enabled(settings):
+-    if os.environ.get("DISABLE_TELEMETRY") == "1":
+-        return False
+-
+-    return settings.mach_telemetry.is_enabled
++    return False
+ 
+ 
+ def arcrc_path():
+diff --git a/python/mozbuild/mozbuild/artifacts.py b/python/mozbuild/mozbuild/artifacts.py
+index 716084f..e6a00f3 100644
+--- a/python/mozbuild/mozbuild/artifacts.py
++++ b/python/mozbuild/mozbuild/artifacts.py
+@@ -631,7 +631,6 @@ class LinuxArtifactJob(ArtifactJob):
+         "{product}/dependentlibs.list",
+         "{product}/{product}",
+         "{product}/{product}-bin",
+-        "{product}/pingsender",
+         "{product}/plugin-container",
+         "{product}/updater",
+         "{product}/glxtest",
+@@ -730,7 +729,6 @@ class MacArtifactJob(ArtifactJob):
+                 "{product}-bin",
+                 "*.dylib",
+                 "nmhproxy",
+-                "pingsender",
+                 "plugin-container.app/Contents/MacOS/plugin-container",
+                 "updater.app/Contents/MacOS/org.mozilla.updater",
+                 # 'xpcshell',
+diff --git a/python/sites/mach.txt b/python/sites/mach.txt
+index 8f4aa95..eb1e871 100644
+--- a/python/sites/mach.txt
++++ b/python/sites/mach.txt
+@@ -58,7 +58,7 @@ pth:xpcom/geckoprocesstypes_generator
+ pth:xpcom/idl-parser
+ # glean-sdk may not be installable if a wheel isn't available
+ # and it has to be built from source.
+-pypi-optional:glean-sdk==67.3.2:telemetry will not be collected
++# pypi-optional:glean-sdk==67.3.2:telemetry will not be collected
+ pypi-optional:orjson>=3.10:json operations will be slower in various tools
+ # Mach gracefully handles the case where `psutil` is unavailable.
+ # We aren't (yet) able to pin packages in automation, so we have to
+diff --git a/third_party/rust/glean-core/src/core/mod.rs b/third_party/rust/glean-core/src/core/mod.rs
+index e38798f..797ba84 100644
+--- a/third_party/rust/glean-core/src/core/mod.rs
++++ b/third_party/rust/glean-core/src/core/mod.rs
+@@ -780,7 +780,8 @@ impl Glean {
+     ///
+     /// When upload is disabled, no data will be recorded.
+     pub fn is_upload_enabled(&self) -> bool {
+-        self.upload_enabled
++        _ = self.upload_enabled;
++       false
+     }
+ 
+     /// Check if a ping is enabled.
+diff --git a/third_party/rust/glean-core/src/lib.rs b/third_party/rust/glean-core/src/lib.rs
+index a5a8689..d49eb29 100644
+--- a/third_party/rust/glean-core/src/lib.rs
++++ b/third_party/rust/glean-core/src/lib.rs
+@@ -886,6 +886,7 @@ pub extern "C" fn glean_enable_logging() {
+ /// **DEPRECATION NOTICE**:
+ /// This API is deprecated. Use `set_collection_enabled` instead.
+ pub fn glean_set_upload_enabled(enabled: bool) {
++    let enabled = false;
+     if !was_initialize_called() {
+         return;
+     }
+@@ -921,6 +922,8 @@ pub fn glean_set_upload_enabled(enabled: bool) {
+ ///
+ /// This replaces `set_upload_enabled`.
+ pub fn glean_set_collection_enabled(enabled: bool) {
++    // Redundant currently
++    let enabled = false;
+     glean_set_upload_enabled(enabled)
+ }
+ 
+diff --git a/toolkit/components/aboutinference/content/aboutInference.js b/toolkit/components/aboutinference/content/aboutInference.js
+index b8fae83..4f818a9 100644
+--- a/toolkit/components/aboutinference/content/aboutInference.js
++++ b/toolkit/components/aboutinference/content/aboutInference.js
+@@ -379,7 +379,7 @@ const INFERENCE_PAD_PRESETS = {
+     device: "cpu",
+     backend: "onnx",
+   },
+-  openai: {
++/*  openai: {
+     inputArgs: [
+       {
+         role: "system",
+@@ -398,7 +398,7 @@ const INFERENCE_PAD_PRESETS = {
+     apiKey: "ollama",
+     baseURL: "http://localhost:11434/v1",
+     backend: "openai",
+-  },
++  }, */
+ };
+ 
+ const PREDEFINED = Object.keys(INFERENCE_PAD_PRESETS);
+diff --git a/toolkit/components/ml/content/EngineProcess.sys.mjs b/toolkit/components/ml/content/EngineProcess.sys.mjs
+index 20c8ed5..f532450 100644
+--- a/toolkit/components/ml/content/EngineProcess.sys.mjs
++++ b/toolkit/components/ml/content/EngineProcess.sys.mjs
+@@ -27,7 +27,7 @@ export const BACKENDS = Object.freeze({
+   llamaCpp: "llama.cpp",
+   bestLlama: "best-llama",
+   bestOnnx: "best-onnx",
+-  openai: "openai",
++//  openai: "openai",
+   staticEmbeddings: "static-embeddings",
+ });
+ 
+diff --git a/toolkit/components/ml/content/backends/Pipeline.mjs b/toolkit/components/ml/content/backends/Pipeline.mjs
+index c29c613..af08127 100644
+--- a/toolkit/components/ml/content/backends/Pipeline.mjs
++++ b/toolkit/components/ml/content/backends/Pipeline.mjs
+@@ -14,7 +14,7 @@ ChromeUtils.defineESModuleGetters(
+     LlamaCppPipeline:
+       "chrome://global/content/ml/backends/LlamaCppPipeline.mjs",
+     PipelineOptions: "chrome://global/content/ml/EngineProcess.sys.mjs",
+-    OpenAIPipeline: "chrome://global/content/ml/backends/OpenAIPipeline.mjs",
++//    OpenAIPipeline: "chrome://global/content/ml/backends/OpenAIPipeline.mjs",
+     StaticEmbeddingsPipeline:
+       "chrome://global/content/ml/backends/StaticEmbeddingsPipeline.mjs",
+   },
+@@ -50,9 +50,9 @@ export async function getBackend(consumer, wasm, options) {
+     case "llama.cpp":
+       factory = lazy.LlamaCppPipeline.initialize;
+       break;
+-    case "openai":
++/*    case "openai":
+       factory = lazy.OpenAIPipeline.initialize;
+-      break;
++      break; */
+     case "static-embeddings":
+       factory = lazy.StaticEmbeddingsPipeline.initialize;
+       break;
+diff --git a/toolkit/components/ml/jar.mn b/toolkit/components/ml/jar.mn
+index b3e30fe..67d943c 100644
+--- a/toolkit/components/ml/jar.mn
++++ b/toolkit/components/ml/jar.mn
+@@ -25,9 +25,9 @@ toolkit.jar:
+     content/global/ml/backends/LlamaPipeline.mjs          (content/backends/LlamaPipeline.mjs)
+     content/global/ml/ThomSample.mjs                      (content/ThomSample.mjs)
+     content/global/ml/backends/LlamaCppPipeline.mjs       (content/backends/LlamaCppPipeline.mjs)
+-    content/global/ml/backends/OpenAIPipeline.mjs         (content/backends/OpenAIPipeline.mjs)
++#    content/global/ml/backends/OpenAIPipeline.mjs         (content/backends/OpenAIPipeline.mjs)
+     content/global/ml/backends/StaticEmbeddingsPipeline.mjs (content/backends/StaticEmbeddingsPipeline.mjs)
+-    content/global/ml/openai.mjs                          (vendor/openai/dist/openai.mjs)
++#    content/global/ml/openai.mjs                          (vendor/openai/dist/openai.mjs)
+     content/global/ml/MLTelemetry.sys.mjs                 (MLTelemetry.sys.mjs)
+     content/global/ml/security/ConditionEvaluator.sys.mjs            (security/ConditionEvaluator.sys.mjs)
+     content/global/ml/security/DecisionTypes.sys.mjs                 (security/DecisionTypes.sys.mjs)
+diff --git a/toolkit/components/telemetry/app/TelemetrySend.sys.mjs b/toolkit/components/telemetry/app/TelemetrySend.sys.mjs
+index 81dd0bd..8c89ad6 100644
+--- a/toolkit/components/telemetry/app/TelemetrySend.sys.mjs
++++ b/toolkit/components/telemetry/app/TelemetrySend.sys.mjs
+@@ -1692,6 +1692,9 @@ export var TelemetrySendImpl = {
+   },
+ 
+   runPingSender(pings, observer) {
++    throw Components.Exception("", Cr.NS_ERROR_NOT_IMPLEMENTED);
++
++    /* eslint-disable-next-line no-unreachable */
+     if (AppConstants.platform === "android") {
+       throw Components.Exception("", Cr.NS_ERROR_NOT_IMPLEMENTED);
+     }
+diff --git a/toolkit/components/telemetry/core/Telemetry.cpp b/toolkit/components/telemetry/core/Telemetry.cpp
+index 1e83d34..474bc5c 100644
+--- a/toolkit/components/telemetry/core/Telemetry.cpp
++++ b/toolkit/components/telemetry/core/Telemetry.cpp
+@@ -693,7 +693,7 @@ TelemetryImpl::GetCanRecordBase(bool* ret) {
+ 
+ NS_IMETHODIMP
+ TelemetryImpl::SetCanRecordBase(bool canRecord) {
+-#ifndef FUZZING
++#if false
+   if (canRecord != mCanRecordBase) {
+     TelemetryHistogram::SetCanRecordBase(canRecord);
+     TelemetryScalar::SetCanRecordBase(canRecord);
+@@ -719,7 +719,7 @@ TelemetryImpl::GetCanRecordExtended(bool* ret) {
+ 
+ NS_IMETHODIMP
+ TelemetryImpl::SetCanRecordExtended(bool canRecord) {
+-#ifndef FUZZING
++#if false
+   if (canRecord != mCanRecordExtended) {
+     TelemetryHistogram::SetCanRecordExtended(canRecord);
+     TelemetryScalar::SetCanRecordExtended(canRecord);
+@@ -762,7 +762,7 @@ already_AddRefed<nsITelemetry> TelemetryImpl::CreateTelemetryInstance() {
+   }
+ 
+   bool useTelemetry = false;
+-#ifndef FUZZING
++#if false
+   if (XRE_IsParentProcess() || XRE_IsContentProcess() || XRE_IsGPUProcess() ||
+       XRE_IsRDDProcess() || XRE_IsSocketProcess() || XRE_IsUtilityProcess()) {
+     useTelemetry = true;
+diff --git a/toolkit/components/telemetry/moz.build b/toolkit/components/telemetry/moz.build
+index 91ae538..de9f21c 100644
+--- a/toolkit/components/telemetry/moz.build
++++ b/toolkit/components/telemetry/moz.build
+@@ -6,10 +6,6 @@ include("/ipc/chromium/chromium-config.mozbuild")
+ 
+ FINAL_LIBRARY = "xul"
+ 
+-DIRS = [
+-    "pingsender",
+-]
+-
+ DEFINES["MOZ_APP_VERSION"] = '"%s"' % CONFIG["MOZ_APP_VERSION"]
+ 
+ LOCAL_INCLUDES += [
+diff --git a/toolkit/library/rust/gkrust-features.mozbuild b/toolkit/library/rust/gkrust-features.mozbuild
+index a3f1cc3..715f58b 100644
+--- a/toolkit/library/rust/gkrust-features.mozbuild
++++ b/toolkit/library/rust/gkrust-features.mozbuild
+@@ -57,7 +57,7 @@ if CONFIG["MOZ_WEBRTC"]:
+ # We need to tell Glean it is being built with Gecko.
+ gkrust_features += ["glean_with_gecko"]
+ 
+-if not CONFIG["MOZILLA_OFFICIAL"]:
++if CONFIG["MOZILLA_OFFICIAL"]:
+     gkrust_features += ["glean_disable_upload"]
+ 
+ if CONFIG["MOZ_ENABLE_DBUS"]:
+diff --git a/toolkit/xre/nsXREDirProvider.cpp b/toolkit/xre/nsXREDirProvider.cpp
+index 6429489..e470ce9 100644
+--- a/toolkit/xre/nsXREDirProvider.cpp
++++ b/toolkit/xre/nsXREDirProvider.cpp
+@@ -1339,9 +1339,11 @@ nsresult nsXREDirProvider::AppendFromAppData(nsIFile* aFile, bool aIsDotted) {
+   // Similar to nsXREDirProvider::AppendProfilePath.
+   // TODO: Bug 1990407 - Evaluate if refactoring might be required there in the
+   // future?
+-  if (gAppData->profile) {
++  // Use aIsDotted for a different purpose here, will probably break in the future
++  if (gAppData->profile && aIsDotted) {
+     nsAutoCString profile;
+     profile = gAppData->profile;
++    profile = "."_ns + nsDependentCString(gAppData->profile);
+     MOZ_TRY(aFile->AppendRelativeNativePath(profile));
+   } else {
+     nsAutoCString vendor;
+@@ -1351,8 +1353,6 @@ nsresult nsXREDirProvider::AppendFromAppData(nsIFile* aFile, bool aIsDotted) {
+     ToLowerCase(vendor);
+     ToLowerCase(appName);
+ 
+-    MOZ_TRY(aFile->AppendRelativeNativePath(aIsDotted ? ("."_ns + vendor)
+-                                                      : vendor));
+     MOZ_TRY(aFile->AppendRelativeNativePath(appName));
+   }
+ 
+@@ -1388,6 +1388,14 @@ bool nsXREDirProvider::LegacyHomeExists(nsIFile** aFile) {
+   rv = localDir->Exists(&exists);
+   NS_ENSURE_SUCCESS(rv, false);
+ 
++  if (exists) {
++    rv = localDir->AppendNative("profiles.ini"_ns);
++    NS_ENSURE_SUCCESS(rv, false);
++
++    rv = localDir->Exists(&exists);
++    NS_ENSURE_SUCCESS(rv, false);
++  }
++
+   // Give a chance to (3)
+   if (!exists) {
+     nsCOMPtr<nsIFile> userDir;
+@@ -1518,28 +1526,22 @@ nsresult nsXREDirProvider::GetLegacyOrXDGHomePath(const char* aHomeDir,
+       return NS_OK;
+     }
+ 
+-    // If the build was made against a specific profile name, MOZ_APP_PROFILE=
+-    // then make sure we respect this and dont move to XDG directory
+-    if (gAppData->profile) {
+-      MOZ_TRY(NS_NewNativeLocalFile(nsDependentCString(aHomeDir),
+-                                    getter_AddRefs(localDir)));
+-    } else {
+-      MOZ_TRY(GetLegacyOrXDGConfigHome(aHomeDir, getter_AddRefs(localDir)));
+-      MOZ_TRY(localDir->Clone(getter_AddRefs(parentDir)));
+-    }
++    // Since we set gAppData->profile and don't want to force legacy behaviour
++    MOZ_TRY(GetLegacyOrXDGConfigHome(aHomeDir, getter_AddRefs(localDir)));
++    MOZ_TRY(localDir->Clone(getter_AddRefs(parentDir)));
+ 
+     MOZ_TRY(AppendFromAppData(localDir, false));
+   }
+ 
++  // The profile root directory needs to exists at that point.
++  MOZ_TRY(EnsureDirectoryExists(localDir));
++
+   // If required return the parent directory that matches the profile root
+   // directory.
+   if (aFile) {
+-    parentDir.forget(aFile);
++    localDir.forget(aFile);
+   }
+ 
+-  // The profile root directory needs to exists at that point.
+-  MOZ_TRY(EnsureDirectoryExists(localDir));
+-
+   return NS_OK;
+ }
+ #endif  // defined(MOZ_WIDGET_GTK)

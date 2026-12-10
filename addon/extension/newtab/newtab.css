@@ -1,0 +1,112 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+main {
+  width: min(680px, 92vw);
+  margin-top: 16vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.logo { display: block; }
+
+#search {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0 20px;
+  box-shadow: var(--shadow);
+}
+#search:focus-within { border-color: var(--accent); }
+#q {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 17px;
+  padding: 14px 0;
+  outline: none;
+}
+
+#sites {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+#sites a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 8px 10px;
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+}
+#sites a:hover { background: var(--surface-hover); }
+.tile-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--accent);
+}
+.tile-icon img { width: 24px; height: 24px; }
+.tile-title {
+  font-size: 12px;
+  max-width: 88px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-muted);
+}
+
+#quote {
+  margin: auto 0 32px;
+  padding: 18px 24px;
+  width: min(680px, 92vw);
+  border-left: 3px solid var(--flag-red);
+  background: var(--surface);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.quote-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  font-weight: 600;
+}
+blockquote { margin: 6px 0 0; }
+.quote-bn { font-size: 19px; font-weight: 600; margin: 0; }
+.quote-en { margin: 4px 0 0; color: var(--text-muted); }
+.quote-source { margin: 8px 0 0; font-size: 12px; color: var(--text-muted); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

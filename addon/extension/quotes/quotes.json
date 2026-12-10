@@ -1,0 +1,53 @@
+{
+  "__comment": "Daily 1971 quotes for the new tab page. Each needs Bengali text, an English translation and a source. Only public-domain or freely usable sources. 'review' lists what Prithu must confirm before the public release.",
+  "quotes": [
+    {
+      "bn": "জয় বাংলা",
+      "en": "Victory to Bengal",
+      "source": "Rallying cry of the Liberation War, 1971",
+      "review": "none: a public slogan"
+    },
+    {
+      "bn": "আমার সোনার বাংলা, আমি তোমায় ভালোবাসি।",
+      "en": "My golden Bengal, I love you.",
+      "source": "Rabindranath Tagore, \"Amar Shonar Bangla\", adopted as the national anthem by the Provisional Government in 1971",
+      "review": "none: Tagore died in 1941, public domain"
+    },
+    {
+      "bn": "সাম্য, মানবিক মর্যাদা ও সামাজিক সুবিচার",
+      "en": "Equality, human dignity and social justice",
+      "source": "Proclamation of Independence, Mujibnagar, 10 April 1971",
+      "review": "check the Bengali wording against the official text"
+    },
+    {
+      "bn": "এবারের সংগ্রাম আমাদের মুক্তির সংগ্রাম, এবারের সংগ্রাম স্বাধীনতার সংগ্রাম।",
+      "en": "The struggle this time is the struggle for our freedom; the struggle this time is the struggle for independence.",
+      "source": "Sheikh Mujibur Rahman, speech at the Racecourse Maidan, Dhaka, 7 March 1971",
+      "review": "copyright status of the 7 March speech"
+    },
+    {
+      "bn": "রক্ত যখন দিয়েছি, রক্ত আরও দেবো। এদেশের মানুষকে মুক্ত করে ছাড়বো ইনশাআল্লাহ।",
+      "en": "Since we have given blood, we will give more blood. God willing, we will free the people of this land.",
+      "source": "Sheikh Mujibur Rahman, speech at the Racecourse Maidan, Dhaka, 7 March 1971",
+      "review": "copyright status of the 7 March speech"
+    },
+    {
+      "bn": "ঘরে ঘরে দুর্গ গড়ে তোলো।",
+      "en": "Build a fortress in every home.",
+      "source": "Sheikh Mujibur Rahman, speech at the Racecourse Maidan, Dhaka, 7 March 1971",
+      "review": "copyright status of the 7 March speech"
+    },
+    {
+      "bn": "তোমাদের যা কিছু আছে, তাই নিয়ে শত্রুর মোকাবেলা করতে হবে।",
+      "en": "You must face the enemy with whatever you have.",
+      "source": "Sheikh Mujibur Rahman, speech at the Racecourse Maidan, Dhaka, 7 March 1971",
+      "review": "copyright status of the 7 March speech"
+    },
+    {
+      "bn": "আমরা যখন মরতে শিখেছি, তখন কেউ আমাদের দাবায়ে রাখতে পারবা না।",
+      "en": "Since we have learned to die, no one can keep us down.",
+      "source": "Sheikh Mujibur Rahman, speech at the Racecourse Maidan, Dhaka, 7 March 1971",
+      "review": "copyright status of the 7 March speech"
+    }
+  ]
+}

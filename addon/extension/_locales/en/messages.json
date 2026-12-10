@@ -1,0 +1,84 @@
+{
+  "extName": {
+    "message": "Ovizatri"
+  },
+  "extDescription": {
+    "message": "Ovizatri's new tab page, first-run setup, tab overview and idle-tab unloading."
+  },
+  "overviewButton": {
+    "message": "Tab overview"
+  },
+  "newtabTitle": {
+    "message": "New tab"
+  },
+  "searchPlaceholder": {
+    "message": "Search the web"
+  },
+  "searchWith": {
+    "message": "Search with $ENGINE$",
+    "placeholders": {
+      "engine": {
+        "content": "$1"
+      }
+    }
+  },
+  "topSitesLabel": {
+    "message": "Top sites"
+  },
+  "quoteLabel": {
+    "message": "1971: words of the Liberation War"
+  },
+  "firstrunTitle": {
+    "message": "Welcome to Ovizatri"
+  },
+  "firstrunIntro": {
+    "message": "Two quick choices and you're ready. You can change both later in Settings."
+  },
+  "firstrunSearchHeading": {
+    "message": "Choose your search engine"
+  },
+  "firstrunFpHeading": {
+    "message": "Choose your fingerprinting protection"
+  },
+  "firstrunFpStrong": {
+    "message": "Strong"
+  },
+  "firstrunFpStrongDesc": {
+    "message": "Makes you look like every other Ovizatri user. Best privacy, but some sites may show the wrong time zone, need extra logins or look different."
+  },
+  "firstrunFpLighter": {
+    "message": "Lighter"
+  },
+  "firstrunFpLighterDesc": {
+    "message": "Blocks the most common fingerprinting tricks and breaks fewer sites."
+  },
+  "firstrunBlocking": {
+    "message": "uBlock Origin is installed and blocks ads and trackers (Balanced). You can switch to Strict in its settings."
+  },
+  "firstrunDone": {
+    "message": "Start exploring"
+  },
+  "overviewTitle": {
+    "message": "Tab overview"
+  },
+  "overviewFilter": {
+    "message": "Find a tab"
+  },
+  "overviewClose": {
+    "message": "Close tab"
+  },
+  "overviewNewTab": {
+    "message": "New tab"
+  },
+  "overviewCount": {
+    "message": "$COUNT$ tabs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "overviewUnloaded": {
+    "message": "Unloaded to save memory"
+  }
+}

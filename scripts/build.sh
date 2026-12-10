@@ -1,0 +1,56 @@
+#!/bin/sh
+# Build and package Ovizatri from the tree made by scripts/prepare.sh.
+#
+# usage: scripts/build.sh [--arch x86_64|aarch64] [--release]
+#   --release   enable LTO and PGO (needs ~32 GB RAM and many hours on
+#               small machines; use on the build server or CI only)
+#
+# Output: dist/ovizatri-<version>.<arch>.tar.xz (+ .sha256)
+#
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+set -eu
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+. "$root/upstream.conf"
+src="$root/work/ovizatri-${OVIZATRI_VERSION}"
+arch=$(uname -m)
+release=0
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --arch) arch=$2; shift 2 ;;
+    --release) release=1; shift ;;
+    *) echo "unknown option: $1" >&2; exit 2 ;;
+  esac
+done
+
+[ -d "$src" ] || { echo "run scripts/prepare.sh first" >&2; exit 1; }
+cd "$src"
+
+# Fresh mozconfig each time, then machine-specific options.
+cp "$root/build/mozconfig" mozconfig
+sed -i "s/^export MOZ_PKG_VERSION=.*/export MOZ_PKG_VERSION=${OVIZATRI_VERSION}/" mozconfig
+if [ "$arch" != "$(uname -m)" ]; then
+  echo "ac_add_options --target=${arch}-unknown-linux-gnu" >> mozconfig
+fi
+if [ "$release" = 1 ]; then
+  cat >> mozconfig <<'MOZ'
+ac_add_options --enable-lto=cross
+ac_add_options MOZ_PGO=1
+MOZ
+fi
+if command -v sccache >/dev/null 2>&1; then
+  echo "ac_add_options --with-ccache=sccache" >> mozconfig
+fi
+
+./mach --no-interactive bootstrap --application-choice=browser
+./mach build
+./mach package-multi-locale --locales en-US bn
+
+mkdir -p "$root/dist"
+out="$root/dist/ovizatri-${OVIZATRI_VERSION}.${arch}.tar.xz"
+cp obj-*/dist/ovizatri-*.tar.xz "$out"
+(cd "$root/dist" && sha256sum "${out##*/}" > "${out##*/}.sha256")
+echo "Built $out"

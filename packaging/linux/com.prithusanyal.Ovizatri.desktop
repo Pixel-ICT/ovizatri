@@ -1,0 +1,28 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Ovizatri
+Name[bn]=অভিযাত্রী
+GenericName=Web Browser
+GenericName[bn]=ওয়েব ব্রাউজার
+Comment=Browse the web privately
+Comment[bn]=গোপনে ওয়েব ব্রাউজ করুন
+Exec=ovizatri %u
+Icon=com.prithusanyal.Ovizatri
+Terminal=false
+StartupNotify=true
+StartupWMClass=ovizatri
+Categories=Network;WebBrowser;
+Keywords=web;browser;internet;privacy;
+MimeType=text/html;text/xml;application/xhtml+xml;application/xml;application/pdf;x-scheme-handler/http;x-scheme-handler/https;
+Actions=new-window;new-private-window;
+
+[Desktop Action new-window]
+Name=New Window
+Name[bn]=নতুন উইন্ডো
+Exec=ovizatri --new-window %u
+
+[Desktop Action new-private-window]
+Name=New Private Window
+Name[bn]=নতুন ব্যক্তিগত উইন্ডো
+Exec=ovizatri --private-window %u

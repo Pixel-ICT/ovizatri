@@ -1,0 +1,91 @@
+# Full build: Linux x86_64 and ARM64 tarballs, .rpm and .deb.
+# Runs on demand and for version tags (v1.0a1 ...). A tag also creates a
+# draft GitHub release with the packages and their SHA-256 sums.
+#
+# Alpha builds skip PGO/LTO to fit GitHub's free runners (6 h job limit).
+# Release builds should run on the build server with `scripts/build.sh --release`.
+name: build
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space (a Gecko build needs about 40 GB)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL \
+                      /usr/local/share/boost /usr/share/swift /usr/local/.ghcup
+          sudo docker image prune --all --force
+          df -h /
+
+      - name: Build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y patch rpm dpkg-dev python3-venv libdbus-glib-1-dev
+
+      - name: Prepare source
+        run: scripts/prepare.sh
+
+      - name: Build
+        run: scripts/build.sh --arch ${{ matrix.arch }}
+
+      - name: Packages (.deb, .rpm)
+        run: |
+          . ./upstream.conf
+          packaging/deb/build-deb.sh "$OVIZATRI_VERSION" ${{ matrix.arch }}
+          rpmsrc=$(mktemp -d)
+          cp dist/ovizatri-$OVIZATRI_VERSION.${{ matrix.arch }}.tar.xz LICENSE \
+             packaging/linux/com.prithusanyal.Ovizatri.desktop \
+             packaging/linux/com.prithusanyal.Ovizatri.metainfo.xml "$rpmsrc"/
+          rpmbuild -bb packaging/rpm/ovizatri.spec \
+            --define "_sourcedir $rpmsrc" --define "_rpmdir $PWD/dist" \
+            --define "ovz_version $OVIZATRI_VERSION" --define "ovz_arch ${{ matrix.arch }}" \
+            --target ${{ matrix.arch }}
+          find dist -name '*.rpm' -exec mv {} dist/ \;
+          (cd dist && sha256sum *.deb *.rpm >> SHA256SUMS-${{ matrix.arch }})
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ovizatri-${{ matrix.arch }}
+          path: |
+            dist/*.tar.xz
+            dist/*.sha256
+            dist/*.deb
+            dist/*.rpm
+            dist/SHA256SUMS-*
+          retention-days: 14
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" \
+            --draft --prerelease --title "Ovizatri $GITHUB_REF_NAME" \
+            --notes "Linux alpha. Packages are unsigned until the release signing key is set up."

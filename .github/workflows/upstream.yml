@@ -1,0 +1,33 @@
+# Daily check for a new Firefox ESR (security releases) or LibreWolf change.
+# Opens an issue so a new ESR never goes unnoticed (72-hour target).
+name: upstream
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check upstream versions
+        id: check
+        run: |
+          if scripts/check-upstream.sh > report.txt; then echo "new=false" >> "$GITHUB_OUTPUT"; else echo "new=true" >> "$GITHUB_OUTPUT"; fi
+          cat report.txt
+      - name: Open an issue for a new ESR
+        if: steps.check.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="$(head -1 report.txt)"
+          if ! gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json number --jq '.[0].number' | grep -q .; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file report.txt --label security || \
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file report.txt
+          fi
