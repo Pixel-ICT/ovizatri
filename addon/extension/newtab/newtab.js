@@ -17,7 +17,7 @@ async function setupSearch() {
   const engines = await browser.search.get();
   const current = engines.find(e => e.isDefault);
   if (current) {
-    input.placeholder = browser.i18n.getMessage("searchWith", current.name);
+    input.placeholder = ovzMessage("searchWith", current.name);
     if (current.favIconUrl) {
       const icon = document.getElementById("engine-icon");
       icon.src = current.favIconUrl;

@@ -57,7 +57,7 @@ function card(tab, previousTabId) {
   const close = document.createElement("button");
   close.className = "close";
   close.textContent = "×";
-  close.title = browser.i18n.getMessage("overviewClose");
+  close.title = ovzMessage("overviewClose");
   close.setAttribute("aria-label", close.title);
   close.addEventListener("click", async e => {
     e.stopPropagation();
@@ -70,7 +70,7 @@ function card(tab, previousTabId) {
   if (tab.discarded) {
     const badge = document.createElement("div");
     badge.className = "badge";
-    badge.textContent = browser.i18n.getMessage("overviewUnloaded");
+    badge.textContent = ovzMessage("overviewUnloaded");
     li.append(badge);
   }
 
@@ -94,7 +94,7 @@ function card(tab, previousTabId) {
 
 function updateCount() {
   const visible = grid.querySelectorAll(".card:not([hidden])").length;
-  document.getElementById("count").textContent = browser.i18n.getMessage("overviewCount", String(visible));
+  document.getElementById("count").textContent = ovzMessage("overviewCount", String(visible));
 }
 
 async function render() {

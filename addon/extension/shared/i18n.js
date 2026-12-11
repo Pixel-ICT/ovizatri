@@ -9,7 +9,7 @@
 // Fill every element that has data-i18n="messageName" (text) or
 // data-i18n-placeholder / data-i18n-title / data-i18n-aria-label.
 function localize(root = document) {
-  const t = browser.i18n.getMessage;
+  const t = ovzMessage;
   for (const el of root.querySelectorAll("[data-i18n]")) {
     el.textContent = t(el.dataset.i18n);
   }
@@ -19,6 +19,6 @@ function localize(root = document) {
       el.setAttribute(attr, t(el.dataset[key]));
     }
   }
-  document.documentElement.lang = browser.i18n.getUILanguage();
+  document.documentElement.lang = ovzLang();
 }
 localize();

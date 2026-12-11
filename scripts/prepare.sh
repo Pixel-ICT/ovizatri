@@ -133,6 +133,8 @@ grep -v '^\s*#' "$root/patches/ovizatri/series" | while read -r p; do
   echo "  apply $p"
   apply "$root/patches/ovizatri/$p"
 done
+log "Ovizatri window layout and Help menu"
+python3 "$root/scripts/ovizatri-ui.py" "$root" "$src"
 
 # --- 10. mozconfig and version -----------------------------------------------
 log "mozconfig and version"

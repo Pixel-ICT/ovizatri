@@ -1,0 +1,9 @@
+[Unit]
+Description=Publish new Ovizatri CI packages to the dnf/apt repositories
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=prithu
+Environment=HOME=/home/prithu
+ExecStart=/srv/ovizatri/bin/fetch.sh

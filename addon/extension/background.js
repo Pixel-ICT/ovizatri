@@ -32,6 +32,7 @@ async function openOverview() {
   }
 }
 browser.browserAction.onClicked.addListener(openOverview);
+browser.browserAction.setTitle({ title: ovzMessage("overviewButton") });
 browser.commands.onCommand.addListener(command => {
   if (command === "open-overview") {
     openOverview();

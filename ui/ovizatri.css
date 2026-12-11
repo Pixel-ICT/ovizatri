@@ -1,0 +1,107 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Ovizatri browser-window styles. Installed as chrome://browser/skin/ovizatri.css
+ * and imported from browser-shared.css by scripts/ovizatri-ui.py. */
+
+/* ---- Help menu: hide entries that only make sense for Mozilla services ---- */
+#help_reportBrokenSite, #appMenu_help_reportBrokenSite,
+#helpSwitchDevice, #appMenu_helpSwitchDevice,
+#menu_HelpPopup_reportPhishingtoolmenu, #appMenu_menu_HelpPopup_reportPhishingtoolmenu,
+#menu_HelpPopup_reportPhishingErrortoolmenu, #appMenu_menu_HelpPopup_reportPhishingErrortoolmenu,
+#helpPolicySupport, #appMenu_helpPolicySupport {
+  display: none !important;
+}
+
+/* ---- Tab buttons (reload and ⋮ menu), shown on the active tab only ---- */
+.tab-reload-button,
+.tab-menu-button {
+  display: none;
+}
+
+@media -moz-pref("ovizatri.ui.compact") {
+  /* One row: the address bar floats over the tab row while you edit it. */
+  #navigator-toolbox {
+    position: relative;
+  }
+
+  #nav-bar {
+    position: absolute !important;
+    inset-block-start: 3px;
+    inset-inline: 15%;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 10px;
+    background-color: var(--toolbar-bgcolor) !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    transition: opacity 120ms ease;
+  }
+
+  #nav-bar:focus-within,
+  #nav-bar:has(#urlbar[open]),
+  #nav-bar:has(#urlbar[focused]) {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Tabs share the row equally, like the reference layout. */
+  #tabbrowser-tabs {
+    --tab-min-width: 90px;
+  }
+  .tabbrowser-tab:not([pinned]) {
+    flex: 1 1 0 !important;
+    max-width: none !important;
+  }
+
+  .tab-content {
+    justify-content: center;
+  }
+  .tab-label-container {
+    flex: 0 1 auto !important;
+  }
+
+  /* Active tab: × on the left, domain in the middle, reload and ⋮ on the right. */
+  .tabbrowser-tab:not([pinned]) .tab-close-button {
+    order: -1;
+    margin-inline-end: auto;
+  }
+  .tabbrowser-tab:not([selected], :hover) .tab-close-button {
+    display: none !important;
+  }
+
+  .tabbrowser-tab[selected]:not([pinned]) .tab-reload-button,
+  .tabbrowser-tab[selected]:not([pinned]) .tab-menu-button {
+    display: flex;
+    width: 20px;
+    height: 20px;
+    padding: 2px;
+    border-radius: 4px;
+    -moz-context-properties: fill, fill-opacity;
+    fill: currentColor;
+    fill-opacity: 0.8;
+  }
+  .tabbrowser-tab[selected]:not([pinned]) .tab-reload-button {
+    margin-inline-start: auto;
+  }
+  .tab-reload-button:hover,
+  .tab-menu-button:hover {
+    background-color: var(--tab-hover-background-color, rgba(0, 0, 0, 0.08));
+  }
+  .tab-reload-button {
+    list-style-image: url("chrome://global/skin/icons/reload.svg");
+  }
+  .tabbrowser-tab[busy] .tab-reload-button {
+    list-style-image: url("chrome://global/skin/icons/close.svg");
+  }
+  .tab-menu-button {
+    list-style-image: url("chrome://global/skin/icons/more.svg");
+    transform: rotate(90deg);
+  }
+
+  /* Clicking the active tab's name opens the address bar. */
+  .tabbrowser-tab[selected] .tab-label-container {
+    cursor: text;
+  }
+}

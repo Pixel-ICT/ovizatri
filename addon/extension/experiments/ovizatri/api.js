@@ -9,6 +9,7 @@
 const lazy = {};
 ChromeUtils.defineESModuleGetters(lazy, {
   AboutNewTab: "resource:///modules/AboutNewTab.sys.mjs",
+  SearchService: "moz-src:///toolkit/components/search/SearchService.sys.mjs",
 });
 
 const FP_PREFS = {
@@ -41,8 +42,8 @@ this.ovizatri = class extends ExtensionAPI {
         },
 
         async listSearchEngines() {
-          await Services.search.init();
-          const engines = await Services.search.getVisibleEngines();
+          await lazy.SearchService.init();
+          const engines = await lazy.SearchService.getVisibleEngines();
           const out = [];
           for (const engine of engines) {
             if (engine.id.startsWith("wikipedia")) {
@@ -58,14 +59,14 @@ this.ovizatri = class extends ExtensionAPI {
         },
 
         async setDefaultSearchEngine(engineId) {
-          await Services.search.init();
-          const engine = Services.search.getEngineById(engineId);
+          await lazy.SearchService.init();
+          const engine = lazy.SearchService.getEngineById(engineId);
           if (!engine) {
             throw new ExtensionUtils.ExtensionError(`Unknown engine ${engineId}`);
           }
-          const reason = Ci.nsISearchService.CHANGE_REASON_USER;
-          await Services.search.setDefault(engine, reason);
-          await Services.search.setDefaultPrivate(engine, reason);
+          const reason = lazy.SearchService.CHANGE_REASON.USER ?? lazy.SearchService.CHANGE_REASON.UNKNOWN;
+          await lazy.SearchService.setDefault(engine, reason);
+          await lazy.SearchService.setDefaultPrivate(engine, reason);
         },
 
         async setFingerprintingLevel(level) {

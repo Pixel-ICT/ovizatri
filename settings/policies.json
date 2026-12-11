@@ -10,10 +10,6 @@
                 "installation_mode": "normal_installed",
                 "private_browsing": true
             }
-        },
-        "SupportMenu": {
-            "Title": "Ovizatri help and issues",
-            "URL": "https://ovizatri.prithusanyal.com/help"
         }
     }
 }
