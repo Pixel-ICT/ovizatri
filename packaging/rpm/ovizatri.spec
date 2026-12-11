@@ -4,7 +4,8 @@
 #          --define "ovz_version 1.0a1" --define "ovz_arch x86_64"
 %global debug_package %{nil}
 %global __provides_exclude_from ^%{_libdir}/ovizatri/.*$
-%global __requires_exclude ^(libmozgtk|libxul|liblgpllibs|libmozsqlite3|libmozavutil|libnss3|libnssutil3|libsmime3|libssl3|libplc4|libplds4|libnspr4|libsoftokn3|libfreeblpriv3|libgkcodecs|libipcclientcerts|libmozwayland|libosclientcerts).*$
+# Libraries bundled in %{_libdir}/ovizatri must not become package requirements.
+%global __requires_exclude ^(libxul|libmoz[a-z0-9]*|liblgpllibs|libgkcodecs|libonnxruntime|libnss3|libnssutil3|libsmime3|libssl3|libplc4|libplds4|libnspr4|libsoftokn3|libfreeblpriv3|libipcclientcerts|libosclientcerts)\.so.*$
 
 Name:           ovizatri
 Version:        %(echo %{ovz_version} | tr -d '-' | sed 's/a/~a/')

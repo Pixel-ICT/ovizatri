@@ -28,5 +28,16 @@ rpmbuild -bb packaging/rpm/ovizatri.spec \
   --define "ovz_version $OVIZATRI_VERSION" --define "ovz_arch $arch" \
   --target "$arch"
 find dist -mindepth 2 -name '*.rpm' -exec mv {} dist/ \;
+
+# Guard: the .rpm must not require any library that it bundles itself.
+bundled=$(tar -tf "$tarball" | sed -n 's|.*/\(lib[^/]*\.so\)$|\1|p' | sort -u)
+for rpmfile in dist/*.rpm; do
+  for lib in $bundled; do
+    if rpm -qp --requires "$rpmfile" | grep -q "^$lib"; then
+      echo "error: $rpmfile requires bundled $lib (add it to __requires_exclude)" >&2
+      exit 1
+    fi
+  done
+done
 (cd dist && sha256sum *.deb *.rpm > "SHA256SUMS-$arch")
 cat "dist/SHA256SUMS-$arch"
