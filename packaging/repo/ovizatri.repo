@@ -1,0 +1,7 @@
+[ovizatri]
+name=Ovizatri browser
+baseurl=https://ovizatri.prithusanyal.com/rpm/$basearch
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://ovizatri.prithusanyal.com/ovizatri.asc

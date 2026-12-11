@@ -15,7 +15,11 @@ cd "$root"
 tarball="dist/ovizatri-$OVIZATRI_VERSION.$arch.tar.xz"
 [ -f "$tarball" ] || { echo "missing $tarball" >&2; exit 1; }
 
-packaging/deb/build-deb.sh "$OVIZATRI_VERSION" "$arch"
+# Release number: UTC build time, so every build is newer than the last one
+# and dnf/apt offer it as an update.
+release=${OVZ_RELEASE:-$(date -u +%Y%m%d%H%M)}
+echo "Packaging $OVIZATRI_VERSION release $release"
+packaging/deb/build-deb.sh "$OVIZATRI_VERSION" "$arch" "$release"
 
 rpmsrc=$(mktemp -d)
 trap 'rm -rf "$rpmsrc"' EXIT
@@ -25,7 +29,7 @@ cp "$tarball" LICENSE \
 tar -cf "$rpmsrc/ovizatri-icons.tar" -C packaging/icons hicolor
 rpmbuild -bb packaging/rpm/ovizatri.spec \
   --define "_sourcedir $rpmsrc" --define "_rpmdir $root/dist" \
-  --define "ovz_version $OVIZATRI_VERSION" --define "ovz_arch $arch" \
+  --define "ovz_version $OVIZATRI_VERSION" --define "ovz_release $release" --define "ovz_arch $arch" \
   --target "$arch"
 find dist -mindepth 2 -name '*.rpm' -exec mv {} dist/ \;
 

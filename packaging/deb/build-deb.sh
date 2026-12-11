@@ -1,6 +1,6 @@
 #!/bin/sh
 # Build a .deb (Ubuntu/Debian) from the release tarball made by scripts/build.sh.
-# usage: packaging/deb/build-deb.sh <version> <x86_64|aarch64>
+# usage: packaging/deb/build-deb.sh <version> <x86_64|aarch64> [release]
 #
 # This Source Code Form is subject to the terms of the Mozilla Public
 # License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -8,13 +8,14 @@
 set -eu
 version=$1
 arch=$2
+release=${3:-1}
 root=$(cd "$(dirname "$0")/../.." && pwd)
 case "$arch" in
   x86_64) debarch=amd64 ;;
   aarch64) debarch=arm64 ;;
   *) echo "unknown arch $arch" >&2; exit 2 ;;
 esac
-debversion=$(printf '%s' "$version" | sed 's/a/~a/')
+debversion=$(printf '%s' "$version" | sed 's/a/~a/')-$release
 pkg=$(mktemp -d)
 trap 'rm -rf "$pkg"' EXIT
 

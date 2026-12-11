@@ -9,7 +9,8 @@
 
 Name:           ovizatri
 Version:        %(echo %{ovz_version} | tr -d '-' | sed 's/a/~a/')
-Release:        1%{?dist}
+# Build timestamp (set by scripts/package.sh), so each build is a newer update.
+Release:        %{?ovz_release}%{!?ovz_release:1}%{?dist}
 Summary:        A light, private web browser (অভিযাত্রী)
 License:        MPL-2.0 AND GPL-3.0-or-later
 URL:            https://ovizatri.prithusanyal.com

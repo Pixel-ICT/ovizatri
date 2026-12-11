@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ovizatri (অভিযাত্রী) browser</title>
+<style>body{font-family:system-ui,"Noto Sans Bengali",sans-serif;background:#F7F2E8;color:#222;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.5}
+h1{color:#006A4E}h2{color:#F42A41;font-size:1.1rem}pre{background:#fff;border:1px solid #ddd;border-radius:8px;padding:.8rem;overflow-x:auto;font-size:.85rem}</style></head>
+<body>
+<h1>Ovizatri <span lang="bn">অভিযাত্রী</span></h1>
+<p>A light, private web browser. <span lang="bn">হালকা। দ্রুত। নিরাপদ।</span></p>
+<p><strong>Alpha:</strong> for testing only.</p>
+<h2>Fedora (dnf)</h2>
+<pre>sudo curl -fsSLo /etc/yum.repos.d/ovizatri.repo https://ovizatri.prithusanyal.com/ovizatri.repo
+sudo dnf install ovizatri</pre>
+<h2>Ubuntu / Debian (apt)</h2>
+<pre>curl -fsSL https://ovizatri.prithusanyal.com/ovizatri.asc | sudo gpg --dearmor -o /usr/share/keyrings/ovizatri.gpg
+echo "deb [signed-by=/usr/share/keyrings/ovizatri.gpg] https://ovizatri.prithusanyal.com/deb stable main" | sudo tee /etc/apt/sources.list.d/ovizatri.list
+sudo apt update &amp;&amp; sudo apt install ovizatri</pre>
+<p>After that, Ovizatri updates come with your normal system updates.</p>
+<p>Signing key fingerprint: <code>1C57 599C E898 B0F7 D795 7CE2 17D5 3BCD F264 C6C7</code></p>
+</body></html>
