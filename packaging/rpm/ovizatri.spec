@@ -40,8 +40,9 @@ cp -a . %{buildroot}%{_libdir}/ovizatri/
 rm -f %{buildroot}%{_libdir}/ovizatri/LICENSE
 ln -s %{_libdir}/ovizatri/ovizatri %{buildroot}%{_bindir}/ovizatri
 install -Dm644 %{SOURCE1} %{buildroot}%{_datadir}/applications/com.prithusanyal.Ovizatri.desktop
-install -Dm644 %{SOURCE2} %{buildroot}%{_metainfodir}/com.prithusanyal.Ovizatri.metainfo.xml
-for size in 16 22 24 32 48 64 128 256; do
+install -Dm644 %{SOURCE2} %{buildroot}%{_datadir}/metainfo/com.prithusanyal.Ovizatri.metainfo.xml
+# The Firefox tarball ships these icon sizes.
+for size in 16 32 48 64 128; do
   install -Dm644 browser/chrome/icons/default/default${size}.png \
     %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/com.prithusanyal.Ovizatri.png
 done
@@ -51,7 +52,7 @@ done
 %{_libdir}/ovizatri/
 %{_bindir}/ovizatri
 %{_datadir}/applications/com.prithusanyal.Ovizatri.desktop
-%{_metainfodir}/com.prithusanyal.Ovizatri.metainfo.xml
+%{_datadir}/metainfo/com.prithusanyal.Ovizatri.metainfo.xml
 %{_datadir}/icons/hicolor/*/apps/com.prithusanyal.Ovizatri.png
 
 %changelog

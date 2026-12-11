@@ -58,6 +58,16 @@ jobs:
           OVIZATRI_JOBS: '3'
         run: scripts/build.sh --arch ${{ matrix.arch }}
 
+      # Upload the tarball first, so a packaging problem never throws away
+      # a multi-hour build.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ovizatri-${{ matrix.arch }}-tarball
+          path: |
+            dist/*.tar.xz
+            dist/*.sha256
+          retention-days: 14
+
       - name: Packages (.deb, .rpm)
         run: |
           . ./upstream.conf
@@ -75,10 +85,8 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ovizatri-${{ matrix.arch }}
+          name: ovizatri-${{ matrix.arch }}-packages
           path: |
-            dist/*.tar.xz
-            dist/*.sha256
             dist/*.deb
             dist/*.rpm
             dist/SHA256SUMS-*
