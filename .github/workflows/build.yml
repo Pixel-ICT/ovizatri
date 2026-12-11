@@ -19,11 +19,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - arch: x86_64
-            runner: ubuntu-24.04
-          - arch: aarch64
-            runner: ubuntu-24.04-arm
+        # Free ARM64 runners exist only for public repositories, so a private
+        # repo builds x86_64 only.
+        include: ${{ fromJSON(github.event.repository.private
+          && '[{"arch":"x86_64","runner":"ubuntu-24.04"}]'
+          || '[{"arch":"x86_64","runner":"ubuntu-24.04"},{"arch":"aarch64","runner":"ubuntu-24.04-arm"}]') }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     steps:
@@ -36,6 +36,15 @@ jobs:
           sudo docker image prune --all --force
           df -h /
 
+      - name: Add 16 GB swap (runners have 16 GB RAM; linking libxul needs more)
+        run: |
+          sudo swapoff -a || true
+          sudo fallocate -l 16G /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          free -h
+
       - name: Build dependencies
         run: |
           sudo apt-get update
@@ -45,6 +54,8 @@ jobs:
         run: scripts/prepare.sh
 
       - name: Build
+        env:
+          OVIZATRI_JOBS: '3'
         run: scripts/build.sh --arch ${{ matrix.arch }}
 
       - name: Packages (.deb, .rpm)

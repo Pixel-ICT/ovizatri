@@ -40,6 +40,15 @@ if [ "$release" = 1 ]; then
 ac_add_options --enable-lto=cross
 ac_add_options MOZ_PGO=1
 MOZ
+else
+  # Alpha/CI builds: no debug symbols. Saves several GB of RAM when linking
+  # libxul and keeps the build inside a 16 GB machine.
+  echo "ac_add_options --disable-debug-symbols" >> mozconfig
+fi
+# Optional cap on parallel jobs for small machines (e.g. OVIZATRI_JOBS=3).
+if [ -n "${OVIZATRI_JOBS:-}" ]; then
+  echo "mk_add_options MOZ_PARALLEL_BUILD=$OVIZATRI_JOBS" >> mozconfig
+  export CARGO_BUILD_JOBS="$OVIZATRI_JOBS"
 fi
 if command -v sccache >/dev/null 2>&1; then
   echo "ac_add_options --with-ccache=sccache" >> mozconfig
