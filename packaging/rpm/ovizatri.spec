@@ -16,6 +16,8 @@ Source0:        ovizatri-%{ovz_version}.%{ovz_arch}.tar.xz
 Source1:        com.prithusanyal.Ovizatri.desktop
 Source2:        com.prithusanyal.Ovizatri.metainfo.xml
 Source3:        LICENSE
+# packaging/icons/hicolor from the repo, packed by the CI step.
+Source4:        ovizatri-icons.tar
 ExclusiveArch:  x86_64 aarch64
 
 Requires:       gtk3
@@ -41,10 +43,15 @@ rm -f %{buildroot}%{_libdir}/ovizatri/LICENSE
 ln -s %{_libdir}/ovizatri/ovizatri %{buildroot}%{_bindir}/ovizatri
 install -Dm644 %{SOURCE1} %{buildroot}%{_datadir}/applications/com.prithusanyal.Ovizatri.desktop
 install -Dm644 %{SOURCE2} %{buildroot}%{_datadir}/metainfo/com.prithusanyal.Ovizatri.metainfo.xml
-# The Firefox tarball ships these icon sizes.
-for size in 16 32 48 64 128; do
-  install -Dm644 browser/chrome/icons/default/default${size}.png \
-    %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/com.prithusanyal.Ovizatri.png
+# Icons come from the repo (same set as the .deb), not from the tarball.
+mkdir -p %{buildroot}%{_datadir}/icons
+tar -xf %{SOURCE4} -C %{buildroot}%{_datadir}/icons
+find %{buildroot}%{_datadir}/icons -name ovizatri.png -execdir mv {} com.prithusanyal.Ovizatri.png \;
+find %{buildroot}%{_datadir}/icons -name 'ovizatri*.svg' | while read f; do
+  case "$f" in
+    *-symbolic.svg) mv "$f" "$(dirname "$f")/com.prithusanyal.Ovizatri-symbolic.svg" ;;
+    *) mv "$f" "$(dirname "$f")/com.prithusanyal.Ovizatri.svg" ;;
+  esac
 done
 
 %files
@@ -53,7 +60,7 @@ done
 %{_bindir}/ovizatri
 %{_datadir}/applications/com.prithusanyal.Ovizatri.desktop
 %{_datadir}/metainfo/com.prithusanyal.Ovizatri.metainfo.xml
-%{_datadir}/icons/hicolor/*/apps/com.prithusanyal.Ovizatri.png
+%{_datadir}/icons/hicolor/*/apps/com.prithusanyal.Ovizatri*
 
 %changelog
 * Thu Dec 10 2026 Prithu Sanyal - 1.0~a1-1

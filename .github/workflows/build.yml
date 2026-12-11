@@ -53,10 +53,18 @@ jobs:
       - name: Prepare source
         run: scripts/prepare.sh
 
+      # Compile cache kept in GitHub's Actions cache: unchanged C++/Rust
+      # files are not recompiled, so later builds are much faster.
+      - name: Compile cache (sccache)
+        uses: mozilla-actions/sccache-action@v0.0.11
+
       - name: Build
         env:
           OVIZATRI_JOBS: '3'
-        run: scripts/build.sh --arch ${{ matrix.arch }}
+          SCCACHE_GHA_ENABLED: 'true'
+        run: |
+          scripts/build.sh --arch ${{ matrix.arch }}
+          sccache --show-stats || true
 
       # Upload the tarball first, so a packaging problem never throws away
       # a multi-hour build.
@@ -69,19 +77,7 @@ jobs:
           retention-days: 14
 
       - name: Packages (.deb, .rpm)
-        run: |
-          . ./upstream.conf
-          packaging/deb/build-deb.sh "$OVIZATRI_VERSION" ${{ matrix.arch }}
-          rpmsrc=$(mktemp -d)
-          cp dist/ovizatri-$OVIZATRI_VERSION.${{ matrix.arch }}.tar.xz LICENSE \
-             packaging/linux/com.prithusanyal.Ovizatri.desktop \
-             packaging/linux/com.prithusanyal.Ovizatri.metainfo.xml "$rpmsrc"/
-          rpmbuild -bb packaging/rpm/ovizatri.spec \
-            --define "_sourcedir $rpmsrc" --define "_rpmdir $PWD/dist" \
-            --define "ovz_version $OVIZATRI_VERSION" --define "ovz_arch ${{ matrix.arch }}" \
-            --target ${{ matrix.arch }}
-          find dist -name '*.rpm' -exec mv {} dist/ \;
-          (cd dist && sha256sum *.deb *.rpm >> SHA256SUMS-${{ matrix.arch }})
+        run: scripts/package.sh ${{ matrix.arch }}
 
       - uses: actions/upload-artifact@v4
         with:

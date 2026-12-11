@@ -25,9 +25,10 @@ tar -xf "$root/dist/ovizatri-$version.$arch.tar.xz" --strip-components=1 -C "$pk
 ln -s /usr/lib/ovizatri/ovizatri "$pkg/usr/bin/ovizatri"
 install -m644 "$root/packaging/linux/com.prithusanyal.Ovizatri.desktop" "$pkg/usr/share/applications/"
 install -m644 "$root/packaging/linux/com.prithusanyal.Ovizatri.metainfo.xml" "$pkg/usr/share/metainfo/"
-for size in 16 22 24 32 48 64 128 256; do
-  install -Dm644 "$root/packaging/icons/hicolor/${size}x${size}/apps/ovizatri.png" \
-    "$pkg/usr/share/icons/hicolor/${size}x${size}/apps/com.prithusanyal.Ovizatri.png"
+# Same icon set as the .rpm: every PNG size plus scalable and symbolic SVGs.
+for f in $(cd "$root/packaging/icons" && find hicolor -type f); do
+  name=$(basename "$f" | sed 's/^ovizatri/com.prithusanyal.Ovizatri/')
+  install -Dm644 "$root/packaging/icons/$f" "$pkg/usr/share/icons/$(dirname "$f")/$name"
 done
 cp "$root/LICENSE" "$pkg/usr/share/doc/ovizatri/copyright"
 
