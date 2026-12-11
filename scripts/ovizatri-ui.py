@@ -118,6 +118,39 @@ edit(TOOLBOX,
      panelui + '\n    <hbox class="titlebar-spacer" type="post-tabs"/>\n',
      after='<toolbar id="TabsToolbar"')
 
+# Back and forward are removable="false", so CustomizableUI keeps them in
+# whatever toolbar holds them in the markup: move the markup to the tab row.
+backfwd = ('      <toolbarbutton id="back-button" class="toolbarbutton-1 chromeclass-toolbar-additional"\n'
+           '                     data-l10n-id="toolbar-button-back-2"\n'
+           '                     removable="false" overflows="false"\n'
+           '                     keepbroadcastattributeswhencustomizing="true"\n'
+           '                     command="Browser:BackOrBackDuplicate"\n'
+           '                     tooltip="back-button-tooltip"\n'
+           '                     context="backForwardMenu"/>\n'
+           '      <toolbarbutton id="forward-button" class="toolbarbutton-1 chromeclass-toolbar-additional"\n'
+           '                     data-l10n-id="toolbar-button-forward-2"\n'
+           '                     removable="false" overflows="false"\n'
+           '                     keepbroadcastattributeswhencustomizing="true"\n'
+           '                     command="Browser:ForwardOrForwardDuplicate"\n'
+           '                     tooltip="forward-button-tooltip"\n'
+           '                     context="backForwardMenu"/>\n')
+edit(TOOLBOX, backfwd, "")
+tabs_target = '      <hbox id="TabsToolbar-customization-target" flex="1">\n'
+edit(TOOLBOX, tabs_target, tabs_target + backfwd)
+
+# The AI-window code puts the ⋯ menu back before the nav-bar's post-tabs
+# spacer on every start; point it at the tab row in the one-row layout.
+AIWIN = "browser/components/aiwindow/ui/modules/AIWindow.sys.mjs"
+edit(AIWIN,
+     '    const postTabsSpacer = win.document\n'
+     '      .getElementById("nav-bar")\n',
+     '    const postTabsSpacer = win.document\n'
+     '      .getElementById(\n'
+     '        Services.prefs.getBoolPref("ovizatri.ui.compact", false)\n'
+     '          ? "TabsToolbar"\n'
+     '          : "nav-bar"\n'
+     '      )\n')
+
 # 4. Active tab: reload and ⋮ buttons; clicking its name opens the address bar.
 TAB = "browser/components/tabbrowser/content/tab.js"
 close_line = ('          <image class="tab-close-button close-icon" role="button" '
