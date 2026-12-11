@@ -64,7 +64,9 @@ jobs:
           SCCACHE_GHA_ENABLED: 'true'
         run: |
           scripts/build.sh --arch ${{ matrix.arch }}
-          sccache --show-stats || true
+          # mach stops the sccache server at the end of the build; start it
+          # again so the action's stats step afterwards does not fail.
+          sccache --start-server || true
 
       # Upload the tarball first, so a packaging problem never throws away
       # a multi-hour build.
