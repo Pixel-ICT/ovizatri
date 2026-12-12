@@ -57,6 +57,10 @@ jobs:
       # files are not recompiled, so later builds are much faster.
       - name: Compile cache (sccache)
         uses: mozilla-actions/sccache-action@v0.0.11
+        with:
+          # mach runs its own sccache server, so the action's stats step
+          # can't talk to it and would fail an otherwise good build.
+          disable_annotations: true
 
       - name: Build
         env:
