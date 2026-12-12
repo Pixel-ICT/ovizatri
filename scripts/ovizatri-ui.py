@@ -69,6 +69,7 @@ edit(CUI,
      '              "back-button",\n'
      '              "forward-button",\n'
      '              "tabbrowser-tabs",\n'
+     '              "new-tab-button",\n'
      '              "downloads-button",\n'
      f'              "{WIDGET}",\n'
      '              "library-button",\n'
@@ -85,9 +86,9 @@ edit(CUI,
      '  loadSavedState() {\n'
      '    // Ovizatri: put profiles made before the one-row layout on it once.\n'
      '    let ovzResetBars =\n'
-     '      Services.prefs.getIntPref("ovizatri.ui.layoutVersion", 0) < 1 &&\n'
+     '      Services.prefs.getIntPref("ovizatri.ui.layoutVersion", 0) < 2 &&\n'
      '      Services.prefs.getBoolPref("ovizatri.ui.compact", true);\n'
-     '    Services.prefs.setIntPref("ovizatri.ui.layoutVersion", 1);\n')
+     '    Services.prefs.setIntPref("ovizatri.ui.layoutVersion", 2);\n')
 edit(CUI,
      '    if (!("currentVersion" in gSavedState)) {\n'
      '      gSavedState.currentVersion = 0;\n'

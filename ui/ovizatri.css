@@ -46,6 +46,12 @@
     pointer-events: auto;
   }
 
+  /* The address field is a popover in the top layer, so the nav-bar's
+     opacity doesn't reach it: hide it too until you edit the address. */
+  #urlbar:not([focused], [open]) {
+    opacity: 0 !important;
+  }
+
   /* Tabs share the row equally, like the reference layout. */
   #tabbrowser-tabs {
     --tab-min-width: 90px;
@@ -54,12 +60,9 @@
     flex: 1 1 0 !important;
     max-width: none !important;
   }
-
-  .tab-content {
-    justify-content: center;
-  }
-  .tab-label-container {
-    flex: 0 1 auto !important;
+  /* The active tab is the address field, so it gets more room. */
+  .tabbrowser-tab[selected]:not([pinned]) {
+    flex-grow: 2.5 !important;
   }
 
   /* Active tab: × on the left, domain in the middle, reload and ⋮ on the right. */
@@ -67,8 +70,8 @@
     order: -1;
     margin-inline-end: auto;
   }
-  .tabbrowser-tab:not([selected], :hover) .tab-close-button {
-    display: none !important;
+  .tabbrowser-tab:not([pinned]) .tab-close-button {
+    display: flex !important;
   }
 
   .tabbrowser-tab[selected]:not([pinned]) .tab-reload-button,
