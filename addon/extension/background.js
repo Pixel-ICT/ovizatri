@@ -13,6 +13,9 @@ const OVERVIEW = "overview/overview.html";
 // --- New tab and home page ---------------------------------------------------
 browser.ovizatri.setNewTabPage(NEWTAB);
 
+// --- Ad blocker: move 1.0a1 profiles from uBlock Origin to uBO Lite ----------
+browser.ovizatri.migrateAdBlocker().catch(e => console.error(e));
+
 // --- First run: search engine and fingerprinting picker ----------------------
 (async () => {
   const settings = await browser.ovizatri.getSettings();

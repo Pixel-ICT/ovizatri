@@ -8,7 +8,12 @@
         "type": "function",
         "async": true,
         "description": "Use a page of this add-on as the new tab page and default home page.",
-        "parameters": [{ "name": "path", "type": "string" }]
+        "parameters": [
+          {
+            "name": "path",
+            "type": "string"
+          }
+        ]
       },
       {
         "name": "listSearchEngines",
@@ -22,13 +27,27 @@
         "type": "function",
         "async": true,
         "description": "Set the default engine for normal and private windows.",
-        "parameters": [{ "name": "engineId", "type": "string" }]
+        "parameters": [
+          {
+            "name": "engineId",
+            "type": "string"
+          }
+        ]
       },
       {
         "name": "setFingerprintingLevel",
         "type": "function",
         "async": true,
-        "parameters": [{ "name": "level", "type": "string", "enum": ["strong", "lighter"] }]
+        "parameters": [
+          {
+            "name": "level",
+            "type": "string",
+            "enum": [
+              "strong",
+              "lighter"
+            ]
+          }
+        ]
       },
       {
         "name": "getSettings",
@@ -41,6 +60,13 @@
         "name": "setFirstRunCompleted",
         "type": "function",
         "async": true,
+        "parameters": []
+      },
+      {
+        "name": "migrateAdBlocker",
+        "type": "function",
+        "async": true,
+        "description": "Remove the full uBlock Origin from 1.0a1 profiles once (replaced by uBlock Origin Lite).",
         "parameters": []
       }
     ]

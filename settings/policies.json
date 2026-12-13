@@ -5,8 +5,8 @@
             "*": {
                 "blocked_install_message": "Ovizatri does not allow installing language packs."
             },
-            "uBlock0@raymondhill.net": {
-                "install_url": "https://addons.mozilla.org/firefox/downloads/latest/uBlock0@raymondhill.net/latest.xpi",
+            "uBOLiteRedux@raymondhill.net": {
+                "install_url": "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin-lite/latest.xpi",
                 "installation_mode": "normal_installed",
                 "private_browsing": true
             }

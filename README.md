@@ -9,8 +9,9 @@ identity. Ovizatris are the Muktijoddha, the freedom fighters of 1971.
 ## What you get
 
 - Firefox ESR engine with site isolation and the strict content sandbox kept on
+- Cookies and logins kept when the browser closes
 - No telemetry, studies, Pocket, sponsored content or AI chatbot
-- uBlock Origin (Balanced) built in, HTTPS-Only, Total Cookie Protection
+- uBlock Origin Lite built in (rules ready at startup), HTTPS-Only, Total Cookie Protection
 - DNS over HTTPS with Quad9, on by default
 - First-run choice of search engine (DuckDuckGo, Brave Search, Startpage,
   Mojeek, Google, Bing) and fingerprinting level (Strong or Lighter)
@@ -55,7 +56,7 @@ See [docs/BUILDING.md](docs/BUILDING.md) to build it yourself.
 ## Licence
 
 Ovizatri's own code is under the [Mozilla Public License 2.0](LICENSE), like
-Firefox and LibreWolf, whose code it includes. uBlock Origin (GPLv3) is
+Firefox and LibreWolf, whose code it includes. uBlock Origin Lite (GPLv3) is
 installed unmodified from addons.mozilla.org.
 
 Ovizatri is based on Mozilla Firefox and LibreWolf. It is not made or endorsed

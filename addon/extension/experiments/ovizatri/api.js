@@ -9,6 +9,7 @@
 const lazy = {};
 ChromeUtils.defineESModuleGetters(lazy, {
   AboutNewTab: "resource:///modules/AboutNewTab.sys.mjs",
+  AddonManager: "resource://gre/modules/AddonManager.sys.mjs",
   SearchService: "moz-src:///toolkit/components/search/SearchService.sys.mjs",
 });
 
@@ -82,6 +83,31 @@ this.ovizatri = class extends ExtensionAPI {
             unloadIdleMinutes: Services.prefs.getIntPref("ovizatri.tabs.unloadIdleMinutes", 30),
             fingerprintingLevel: Services.prefs.getStringPref("ovizatri.fingerprinting.level", "strong"),
           };
+        },
+
+        // Ovizatri 1.0a1 shipped the full uBlock Origin, which holds back
+        // every page at startup until its lists are compiled (12-17 s on a
+        // new profile). It was replaced by uBlock Origin Lite, whose rules
+        // are prebuilt and applied by the browser. Remove the old one once;
+        // anyone who wants it back can install it again from addons.
+        async migrateAdBlocker() {
+          const PREF = "ovizatri.adblock.migratedToLite";
+          if (Services.prefs.getBoolPref(PREF, false)) {
+            return false;
+          }
+          let removed = false;
+          const old = await lazy.AddonManager.getAddonByID("uBlock0@raymondhill.net");
+          if (old) {
+            try {
+              await old.uninstall();
+              removed = true;
+            } catch (e) {
+              console.error("Ovizatri: could not remove old uBlock Origin", e);
+              return false; // try again next start
+            }
+          }
+          Services.prefs.setBoolPref(PREF, true);
+          return removed;
         },
 
         async setFirstRunCompleted() {
