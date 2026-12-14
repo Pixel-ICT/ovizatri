@@ -65,6 +65,35 @@
     flex-grow: 2.5 !important;
   }
 
+  /* Every tab stays in view, like the reference layout: tabs get narrower,
+     down to just the site icon, instead of scrolling out of the row
+     (about 30 tabs on a 1280 px window, 50 on 1920 px). Firefox's own
+     minimum is 76 px plus extras, set from a pref. */
+  #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned])[fadein] {
+    min-width: 28px !important;
+  }
+  #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[selected]:not([pinned])[fadein] {
+    min-width: 110px !important;
+  }
+  .tabbrowser-tab:not([pinned]) .tab-stack {
+    container: ovz-tab / inline-size;
+  }
+  /* Narrow tabs: only the site icon, centered. */
+  @container ovz-tab (max-width: 64px) {
+    .tab-content {
+      justify-content: center;
+      padding-inline: 0 !important;
+    }
+    .tab-label-container,
+    .tab-close-button {
+      display: none !important;
+    }
+  }
+  /* Site name in the middle of the tab, as in the reference. */
+  .tabbrowser-tab:not([pinned]) .tab-label {
+    text-align: center;
+  }
+
   /* Active tab: × on the left, domain in the middle, reload and ⋮ on the right. */
   .tabbrowser-tab:not([pinned]) .tab-close-button {
     order: -1;

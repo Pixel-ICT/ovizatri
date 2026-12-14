@@ -2,17 +2,17 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-/* Ovizatri design tokens: cream light, dark, Bangladesh flag accents. */
+/* Ovizatri design tokens: silver light, dark graphite, Bangladesh flag accents. */
 :root {
   color-scheme: light dark;
   --flag-green: #006A4E;
   --flag-red: #F42A41;
-  --bg: #F7F2E8;
-  --surface: #FFFDF8;
-  --surface-hover: #F0E9DA;
-  --border: #D9D0BC;
-  --text: #1E1D1A;
-  --text-muted: #6B665B;
+  --bg: #ECEDEF;
+  --surface: #FFFFFF;
+  --surface-hover: #E3E5E8;
+  --border: #C9CDD2;
+  --text: #1C1D20;
+  --text-muted: #5F636A;
   --accent: var(--flag-green);
   --accent-text: #FFFFFF;
   --focus: var(--flag-green);
@@ -23,12 +23,12 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121513;
-    --surface: #1E2320;
-    --surface-hover: #262C28;
-    --border: #2E3531;
-    --text: #F2EEE4;
-    --text-muted: #A39E92;
+    --bg: #1B1C1F;
+    --surface: #2C2E33;
+    --surface-hover: #35383E;
+    --border: #3B3E44;
+    --text: #F1F2F4;
+    --text-muted: #A2A5AB;
     --accent: #2FAE85;
     --accent-text: #0B0F0D;
     --focus: #2FAE85;
