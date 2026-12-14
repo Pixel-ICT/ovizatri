@@ -5,3 +5,6 @@
 browser.jar:
     builtin-addons/ovizatri/ (extension/**)
     builtin-addons/ovizatri-theme/ (theme/**)
+# Filter lists for the built-in ad blocker, downloaded by
+# adblock/fetch-lists.sh during scripts/prepare.sh (not kept in git).
+    content/browser/ovizatri/filters.txt (filters/filters.txt)

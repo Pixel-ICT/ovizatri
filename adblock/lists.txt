@@ -1,0 +1,14 @@
+# Filter lists compiled into Ovizatri's ad blocker (decided 2026-12-13:
+# Brave's default lists plus cookie notices and annoyances).
+# name  url
+ublock-filters       https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/filters/filters.txt
+ublock-badware       https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/filters/badware.txt
+ublock-privacy       https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/filters/privacy.txt
+ublock-unbreak       https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/filters/unbreak.txt
+ublock-quick-fixes   https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/filters/quick-fixes.txt
+easylist             https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/thirdparties/easylist.txt
+easyprivacy          https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/thirdparties/easyprivacy.txt
+ublock-cookies       https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/filters/annoyances-cookies.txt
+easylist-cookies     https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/thirdparties/easylist-cookies.txt
+easylist-annoyances  https://raw.githubusercontent.com/uBlockOrigin/uAssets/gh-pages/thirdparties/easylist-annoyances.txt
+indianlist           https://easylist-downloads.adblockplus.org/indianlist.txt

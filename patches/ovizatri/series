@@ -1,3 +1,4 @@
 # Ovizatri's own patches, applied in this order after LibreWolf's.
 register-addon.patch
 menu-button.patch
+adblock-load-at-startup.patch

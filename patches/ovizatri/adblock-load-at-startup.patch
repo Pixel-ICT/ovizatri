@@ -1,0 +1,17 @@
+Ad blocker: load Ovizatri's built-in filter lists when the content
+classifier (Brave's adblock-rust engine) starts, not only on pref change.
+---
+--- a/toolkit/components/content-classifier/ContentClassifierService.cpp
++++ b/toolkit/components/content-classifier/ContentClassifierService.cpp
+@@ -423,6 +423,11 @@
+   // to avoid interfering with the test-only HTTP loading path.
+   if (sEnabled && HasAnyActiveRemoteSettingsFeatures()) {
+     InitRSClient();
++  } else if (sEnabled) {
++    // Ovizatri: build the engines from the filter lists that ship with the
++    // browser (*.test_list_urls) right away. Upstream only loads them when
++    // the pref changes at runtime.
++    ProcessListChanges({}, {});
+   }
+ }
+ 

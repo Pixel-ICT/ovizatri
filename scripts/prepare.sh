@@ -126,6 +126,9 @@ log "Ovizatri built-in add-on and theme"
 rm -rf browser/extensions/ovizatri
 cp -R "$root/addon" browser/extensions/ovizatri
 
+log "Ad blocker filter lists"
+bash "$root/adblock/fetch-lists.sh" browser/extensions/ovizatri/filters/filters.txt
+
 # --- 9. Ovizatri patches -----------------------------------------------------
 log "Applying Ovizatri patches"
 grep -v '^\s*#' "$root/patches/ovizatri/series" | while read -r p; do
