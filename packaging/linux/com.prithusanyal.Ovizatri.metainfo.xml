@@ -14,10 +14,10 @@
     <p>
       Ovizatri (অভিযাত্রী, "explorer") is a web browser built on Firefox ESR
       and LibreWolf's privacy patches. It is light on memory, blocks ads and
-      trackers with uBlock Origin, encrypts DNS, sends no telemetry, and comes
+      trackers, encrypts DNS, sends no telemetry, and comes
       in English and Bengali.
     </p>
-    <p>Based on Mozilla Firefox and LibreWolf. Not affiliated with Mozilla.</p>
+    <p>Built on Firefox by Mozilla and on LibreWolf. Not affiliated with Mozilla or LibreWolf.</p>
   </description>
   <launchable type="desktop-id">com.prithusanyal.Ovizatri.desktop</launchable>
   <url type="homepage">https://ovizatri.prithusanyal.com</url>

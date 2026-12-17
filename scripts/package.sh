@@ -25,7 +25,8 @@ rpmsrc=$(mktemp -d)
 trap 'rm -rf "$rpmsrc"' EXIT
 cp "$tarball" LICENSE \
    packaging/linux/com.prithusanyal.Ovizatri.desktop \
-   packaging/linux/com.prithusanyal.Ovizatri.metainfo.xml "$rpmsrc"/
+   packaging/linux/com.prithusanyal.Ovizatri.metainfo.xml \
+   packaging/linux/ovizatri-launcher.sh "$rpmsrc"/
 tar -cf "$rpmsrc/ovizatri-icons.tar" -C packaging/icons hicolor
 rpmbuild -bb packaging/rpm/ovizatri.spec \
   --define "_sourcedir $rpmsrc" --define "_rpmdir $root/dist" \

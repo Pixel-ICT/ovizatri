@@ -11,6 +11,11 @@
                 "private_browsing": true
             },
             "uBlock0@raymondhill.net": null
+        },
+        "SupportMenu": {
+            "Title": "Report a problem / সমস্যা জানান",
+            "URL": "https://ovizatri.prithusanyal.com/feedback/",
+            "AccessKey": "R"
         }
     }
 }

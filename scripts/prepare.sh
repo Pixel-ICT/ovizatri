@@ -163,6 +163,7 @@ cp -R "$root/l10n/bn/." lw/l10n/bn/
 
 log "Rebranding user-visible strings"
 find . -path '*/appstrings.properties' -exec sed -i 's/Firefox/Ovizatri/g' {} +
+python3 -I "$root/scripts/rebrand.py" "$root" "$src"
 
 log "Done. Source tree: $src"
 echo "Next: scripts/build.sh"

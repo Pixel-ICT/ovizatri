@@ -23,7 +23,9 @@ mkdir -p "$pkg/usr/lib/ovizatri" "$pkg/usr/bin" "$pkg/DEBIAN" \
          "$pkg/usr/share/applications" "$pkg/usr/share/metainfo" \
          "$pkg/usr/share/doc/ovizatri"
 tar -xf "$root/dist/ovizatri-$version.$arch.tar.xz" --strip-components=1 -C "$pkg/usr/lib/ovizatri"
-ln -s /usr/lib/ovizatri/ovizatri "$pkg/usr/bin/ovizatri"
+# Launcher script: moves 1.0a1 profiles from ~/.librewolf to ~/.ovizatri.
+sed "s#@LIBDIR@#/usr/lib/ovizatri#" "$root/packaging/linux/ovizatri-launcher.sh" > "$pkg/usr/bin/ovizatri"
+chmod 755 "$pkg/usr/bin/ovizatri"
 install -m644 "$root/packaging/linux/com.prithusanyal.Ovizatri.desktop" "$pkg/usr/share/applications/"
 install -m644 "$root/packaging/linux/com.prithusanyal.Ovizatri.metainfo.xml" "$pkg/usr/share/metainfo/"
 # Same icon set as the .rpm: every PNG size plus scalable and symbolic SVGs.
@@ -48,8 +50,8 @@ Priority: optional
 Homepage: https://ovizatri.prithusanyal.com
 Description: Light, private web browser (অভিযাত্রী)
  Ovizatri is a web browser built on Firefox ESR and LibreWolf's privacy
- patches: light on memory, uBlock Origin built in, encrypted DNS, no
- telemetry, in English and Bengali.
+ patches: light on memory, ad blocking built in, encrypted DNS, no
+ telemetry, in English and Bengali. Not affiliated with Mozilla or LibreWolf.
 CTRL
 cat > "$pkg/DEBIAN/postinst" <<'POST'
 #!/bin/sh

@@ -20,6 +20,7 @@ Source2:        com.prithusanyal.Ovizatri.metainfo.xml
 Source3:        LICENSE
 # packaging/icons/hicolor from the repo, packed by the CI step.
 Source4:        ovizatri-icons.tar
+Source5:        ovizatri-launcher.sh
 ExclusiveArch:  x86_64 aarch64
 
 Requires:       gtk3
@@ -29,8 +30,9 @@ Recommends:     google-noto-sans-bengali-fonts
 
 %description
 Ovizatri (অভিযাত্রী, "explorer") is a web browser built on Firefox ESR and
-LibreWolf's privacy patches: light on memory, uBlock Origin built in,
-encrypted DNS, no telemetry, in English and Bengali.
+LibreWolf's privacy patches: light on memory, ad blocking built in,
+encrypted DNS, no telemetry, in English and Bengali. Not affiliated with
+Mozilla or LibreWolf.
 
 %prep
 %setup -q -n ovizatri
@@ -42,7 +44,9 @@ cp %{SOURCE3} .
 mkdir -p %{buildroot}%{_libdir}/ovizatri %{buildroot}%{_bindir}
 cp -a . %{buildroot}%{_libdir}/ovizatri/
 rm -f %{buildroot}%{_libdir}/ovizatri/LICENSE
-ln -s %{_libdir}/ovizatri/ovizatri %{buildroot}%{_bindir}/ovizatri
+# Launcher script: moves 1.0a1 profiles from ~/.librewolf to ~/.ovizatri.
+sed "s#@LIBDIR@#%{_libdir}/ovizatri#" %{SOURCE5} > %{buildroot}%{_bindir}/ovizatri
+chmod 755 %{buildroot}%{_bindir}/ovizatri
 install -Dm644 %{SOURCE1} %{buildroot}%{_datadir}/applications/com.prithusanyal.Ovizatri.desktop
 install -Dm644 %{SOURCE2} %{buildroot}%{_datadir}/metainfo/com.prithusanyal.Ovizatri.metainfo.xml
 # Icons come from the repo (same set as the .deb), not from the tarball.
