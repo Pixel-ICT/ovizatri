@@ -43,6 +43,10 @@ main {
   outline: none;
 }
 
+/* main is a centred flex column: without a full width the section shrinks
+   to one tile and the grid stacks the sites top to bottom. */
+#top-sites { width: 100%; }
+
 #sites {
   list-style: none;
   margin: 0;

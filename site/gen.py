@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+# Builds Ovizatri's help, report-a-problem, privacy, terms and credits pages
+# (English + Bengali) for ovizatri.prithusanyal.com.
+#   python3 site/gen.py /srv/ovizatri/www
+# The browser links to /help/<topic-name>; nginx serves /help/index.html for
+# every topic and the page shows the matching answer first.
+#
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+import json
+import os
+import shutil
+import sys
+
+OUT = sys.argv[1]
+HERE = os.path.dirname(os.path.abspath(__file__))
+HEAD = '''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · Ovizatri</title><link rel="stylesheet" href="/assets/style.css"><script src="/assets/lang.js"></script>{extra}</head>
+<body><nav><a href="/">Ovizatri <span lang="bn">অভিযাত্রী</span></a>
+<span class="lang"><button data-l="en">English</button> <button data-l="bn">বাংলা</button></span></nav>
+'''
+FOOT = '''<p class="note"><span class="en"><a href="/help/">Help</a> · <a href="/feedback/">Report a problem</a> · <a href="/terms/">Terms of Use</a> · <a href="/privacy/">Privacy Notice</a> · <a href="/credits/">Credits</a></span><span class="bn" lang="bn"><a href="/help/">সাহায্য</a> · <a href="/feedback/">সমস্যা জানান</a> · <a href="/terms/">ব্যবহারের শর্তাবলি</a> · <a href="/privacy/">গোপনীয়তা নীতি</a> · <a href="/credits/">কৃতজ্ঞতা</a></span></p>
+</body></html>
+'''
+
+
+def page(path, title, body, extra=""):
+    os.makedirs(os.path.join(OUT, path), exist_ok=True)
+    with open(os.path.join(OUT, path, "index.html"), "w", encoding="utf-8") as f:
+        f.write(HEAD.format(title=title, extra=extra) + body + FOOT)
+
+
+def two(en, bn):
+    return f'<div class="en">{en}</div><div class="bn" lang="bn">{bn}</div>\n'
+
+
+os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
+for a in ("style.css", "lang.js"):
+    shutil.copy(os.path.join(HERE, "assets", a), os.path.join(OUT, "assets", a))
+
+# ---------------- Help ----------------
+T = [
+ ("start", [], "Getting started", "<p>On the first start Ovizatri asks you two things: which search engine to use, and how strong the fingerprinting protection should be (Lighter is the default; Strong can break some sites such as YouTube). To change them later, open the ⋯ menu, then Settings.</p><p>Click the active tab, or press Ctrl+L, to type an address or search. The grid button in the tab row (or Alt+Shift+O) shows all your tabs.</p>",
+  "শুরু করা", "<p>প্রথমবার চালু করলে Ovizatri দুটি জিনিস জানতে চায়: কোন সার্চ ইঞ্জিন ব্যবহার করবেন, আর ফিঙ্গারপ্রিন্টিং সুরক্ষা কতটা শক্ত হবে (স্বাভাবিকভাবে হালকা; শক্ত রাখলে YouTube-এর মতো কিছু সাইট ঠিকমতো চলে না)। পরে বদলাতে ⋯ মেনু, তারপর সেটিংস খুলুন।</p><p>ঠিকানা লিখতে বা খুঁজতে সক্রিয় ট্যাবে ক্লিক করুন, বা Ctrl+L চাপুন। ট্যাবের সারির গ্রিড বোতাম (বা Alt+Shift+O) সব ট্যাব একসাথে দেখায়।</p>"),
+ ("privacy-protection", ["tracking","tracker","content-blocking","cross-site","social-media","cryptominer","fingerprint","etp","protection","shield","bounce","redirect"],
+  "Tracking and fingerprinting protection", "<p>Ovizatri blocks trackers, ads, cryptominers and social-media trackers on every site. The shield icon in the address bar shows what was blocked on the current page. If a site does not work, click the shield and turn protection off for that site only.</p><p>Fingerprinting protection hides details that sites use to recognise your computer. Lighter (default) keeps sites working; Strong hides more but can break some sites.</p>",
+  "ট্র্যাকিং ও ফিঙ্গারপ্রিন্টিং সুরক্ষা", "<p>Ovizatri প্রতিটি সাইটে ট্র্যাকার, বিজ্ঞাপন, ক্রিপ্টোমাইনার আর সোশ্যাল মিডিয়া ট্র্যাকার আটকায়। ঠিকানা-বারের ঢাল চিহ্ন দেখায় এই পাতায় কী আটকানো হয়েছে। কোনো সাইট ঠিকমতো না চললে ঢালে ক্লিক করে শুধু সেই সাইটের জন্য সুরক্ষা বন্ধ করুন।</p><p>ফিঙ্গারপ্রিন্টিং সুরক্ষা সেই তথ্যগুলো লুকায় যা দিয়ে সাইট আপনার কম্পিউটার চিনে ফেলে। হালকা (স্বাভাবিক) সাইট সচল রাখে; শক্ত আরও বেশি লুকায় কিন্তু কিছু সাইট ভাঙতে পারে।</p>"),
+ ("cookies", ["cookie","site-data","clear","history","delete-browsing","storage","forget","sanitize","cache"],
+  "Cookies, history and site data", "<p>Cookies are small notes a website saves in your browser, for example to keep you signed in. Ovizatri keeps each site's cookies in a separate box, so one site can't follow you to another.</p><p>To delete history, cookies or cache: press Ctrl+Shift+Delete, choose what and from when, then click Clear. To remove data for one site only: click the lock icon in the address bar, then Clear cookies and site data.</p>",
+  "কুকি, ইতিহাস ও সাইটের তথ্য", "<p>কুকি হলো ছোট নোট যা কোনো ওয়েবসাইট আপনার ব্রাউজারে রাখে, যেমন আপনাকে লগইন রাখার জন্য। Ovizatri প্রতিটি সাইটের কুকি আলাদা বাক্সে রাখে, তাই এক সাইট আপনাকে অন্য সাইটে অনুসরণ করতে পারে না।</p><p>ইতিহাস, কুকি বা ক্যাশ মুছতে: Ctrl+Shift+Delete চাপুন, কী এবং কবে থেকে বেছে নিয়ে মুছুন। শুধু একটি সাইটের তথ্য মুছতে: ঠিকানা-বারের তালা চিহ্নে ক্লিক করে কুকি ও সাইটের তথ্য মুছুন।</p>"),
+ ("passwords", ["password","login","breach","lockwise","credential","primary-password","relay"],
+  "Saved passwords", "<p>Ovizatri can remember passwords for you. Open the ⋯ menu, then Passwords, to see, edit or delete them. Set a Primary Password in Settings, Privacy and Security, so nobody else using your computer can read them. If a site you use had a data leak, change that password.</p>",
+  "সংরক্ষিত পাসওয়ার্ড", "<p>Ovizatri আপনার পাসওয়ার্ড মনে রাখতে পারে। দেখতে, বদলাতে বা মুছতে ⋯ মেনু, তারপর পাসওয়ার্ড খুলুন। সেটিংস, গোপনীয়তা ও নিরাপত্তায় একটি মূল পাসওয়ার্ড দিন, যাতে আপনার কম্পিউটার ব্যবহারকারী অন্য কেউ সেগুলো পড়তে না পারে। আপনার ব্যবহার করা কোনো সাইটের তথ্য ফাঁস হলে সেই পাসওয়ার্ড বদলান।</p>"),
+ ("sync", ["sync","account","fxa","pair","send-tab","devices"],
+  "Sync between devices", "<p>Ovizatri can sync bookmarks, passwords, history and open tabs between your computer and phone. Sync uses a free Mozilla account (the same service Firefox uses), and your data is encrypted before it leaves your device. Open the ⋯ menu, then Sign in to sync.</p>",
+  "ডিভাইসের মধ্যে সিঙ্ক", "<p>Ovizatri আপনার কম্পিউটার আর ফোনের মধ্যে বুকমার্ক, পাসওয়ার্ড, ইতিহাস ও খোলা ট্যাব সিঙ্ক করতে পারে। সিঙ্ক একটি বিনামূল্যের Mozilla অ্যাকাউন্ট ব্যবহার করে (Firefox-ও একই সেবা ব্যবহার করে), আর আপনার তথ্য ডিভাইস ছাড়ার আগেই এনক্রিপ্ট হয়। ⋯ মেনু থেকে সিঙ্কের জন্য সাইন ইন করুন।</p>"),
+ ("addons", ["add-on","addon","extension","theme","recommended","plugin","permission-request","quarantine","blocklist","ublock","adblock"],
+  "Add-ons and ad blocking", "<p>Ad blocking is built in. You can also add extensions and themes from addons.mozilla.org (Mozilla's add-on store, which Ovizatri uses): open the ⋯ menu, then Add-ons and themes. Only install add-ons you trust: they can read the pages you visit. Add-ons that break the store's safety rules are switched off automatically.</p>",
+  "অ্যাড-অন ও বিজ্ঞাপন আটকানো", "<p>বিজ্ঞাপন আটকানো ভেতরেই আছে। addons.mozilla.org থেকে (Mozilla-র অ্যাড-অন দোকান, যা Ovizatri ব্যবহার করে) এক্সটেনশন ও থিমও যোগ করতে পারেন: ⋯ মেনু, তারপর অ্যাড-অন ও থিম। শুধু বিশ্বস্ত অ্যাড-অন ইনস্টল করুন: এগুলো আপনার দেখা পাতা পড়তে পারে। দোকানের নিরাপত্তা নিয়ম ভাঙা অ্যাড-অন নিজে থেকেই বন্ধ হয়ে যায়।</p>"),
+ ("connection-errors", ["certificate","secure-connection","connection","error","insecure","https","mixed-content","what-does-your-connection","sec_error","ssl","captive","portal","time","clock","antivirus","mitm","doh","dns"],
+  "Connection and security warnings", "<p>Ovizatri shows a warning page when it can't confirm a website is really who it says it is. Do not type passwords or card numbers on such a page.</p><p>Common causes: your computer's date and time are wrong; a public Wi-Fi wants you to sign in first (open any http:// page to see its login page); an antivirus program checks your connections. Ovizatri uses encrypted DNS (Quad9) and falls back to your normal DNS if it doesn't work.</p>",
+  "সংযোগ ও নিরাপত্তা সতর্কবার্তা", "<p>কোনো ওয়েবসাইট সত্যিই যা দাবি করছে তা নিশ্চিত করতে না পারলে Ovizatri সতর্কবার্তার পাতা দেখায়। এমন পাতায় পাসওয়ার্ড বা কার্ড নম্বর লিখবেন না।</p><p>সাধারণ কারণ: কম্পিউটারের তারিখ ও সময় ভুল; পাবলিক Wi-Fi আগে লগইন চায় (লগইন পাতা দেখতে যেকোনো http:// পাতা খুলুন); কোনো অ্যান্টিভাইরাস আপনার সংযোগ পরীক্ষা করে। Ovizatri এনক্রিপ্টেড DNS (Quad9) ব্যবহার করে, কাজ না করলে সাধারণ DNS-এ ফিরে যায়।</p>"),
+ ("permissions", ["permission","camera","microphone","location","geolocation","notification","autoplay","local-network","xr","vr","popup","pop-up","drm","eme","widevine","screen"],
+  "Site permissions", "<p>Websites must ask before they use your camera, microphone, location or send notifications. Click the icon left of the address to see and change what a site may do. Videos with sound don't play by themselves until you allow it. Netflix-style protected video (DRM) is off by default; turn it on in Settings if you need it.</p>",
+  "সাইটের অনুমতি", "<p>ক্যামেরা, মাইক্রোফোন, অবস্থান ব্যবহার বা নোটিফিকেশন পাঠানোর আগে ওয়েবসাইটকে জিজ্ঞেস করতে হয়। কোনো সাইট কী করতে পারবে দেখতে ও বদলাতে ঠিকানার বাঁ দিকের চিহ্নে ক্লিক করুন। শব্দসহ ভিডিও আপনি অনুমতি না দিলে নিজে থেকে চলে না। Netflix-এর মতো সুরক্ষিত ভিডিও (DRM) স্বাভাবিকভাবে বন্ধ; দরকার হলে সেটিংসে চালু করুন।</p>"),
+ ("troubleshooting", ["crash","hang","troubleshoot","refresh","reset","safe-mode","slow","not-responding","unresponsive","fix","problem","video","audio","sound","high-cpu","memory","performance"],
+  "When something goes wrong", "<p>If Ovizatri is slow, crashes or a site doesn't work: first restart Ovizatri and update your system (<code>sudo dnf upgrade --refresh</code> or <code>sudo apt update && sudo apt upgrade</code>). Then try the ⋯ menu, Help, Troubleshoot Mode, which starts without add-ons and custom settings. If it is still broken, <a href=\"/feedback/\">report the problem</a>.</p><p>Tabs you haven't used for 30 minutes are put to sleep to save memory; they reload when you click them.</p>",
+  "কিছু ঠিকমতো না চললে", "<p>Ovizatri ধীর হলে, বন্ধ হয়ে গেলে বা কোনো সাইট না চললে: প্রথমে Ovizatri আবার চালু করুন ও সিস্টেম আপডেট করুন (<code>sudo dnf upgrade --refresh</code> বা <code>sudo apt update && sudo apt upgrade</code>)। তারপর ⋯ মেনু, সাহায্য, ট্রাবলশুট মোড চেষ্টা করুন, যা অ্যাড-অন ও নিজস্ব সেটিং ছাড়া চালু হয়। তবুও না ঠিক হলে <a href=\"/feedback/\">সমস্যা জানান</a>।</p><p>৩০ মিনিট ব্যবহার না করা ট্যাব মেমরি বাঁচাতে ঘুমিয়ে পড়ে; ক্লিক করলে আবার লোড হয়।</p>"),
+ ("updates", ["update","upgrade","version","release","new","whats-new"],
+  "Updates", "<p>Ovizatri updates come with your normal system updates (Software app, or <code>sudo dnf upgrade --refresh</code> / <code>sudo apt upgrade</code>). After an update, restart Ovizatri. What changed is listed on the <a href=\"/releases/\">releases page</a>.</p>",
+  "আপডেট", "<p>Ovizatri-র আপডেট আসে সিস্টেমের সাধারণ আপডেটের সাথে (Software অ্যাপ, বা <code>sudo dnf upgrade --refresh</code> / <code>sudo apt upgrade</code>)। আপডেটের পরে Ovizatri আবার চালু করুন। কী বদলেছে তা <a href=\"/releases/\">রিলিজ পাতায়</a> আছে।</p>"),
+ ("search", ["search","suggest","engine","address-bar","urlbar","awesome"],
+  "Search and the address bar", "<p>You picked a search engine on the first start (DuckDuckGo, Brave Search, Startpage, Mojeek, Google or Bing). To change it: ⋯ menu, Settings, Search. Ovizatri doesn't send what you type to anyone except the search engine you chose.</p>",
+  "সার্চ ও ঠিকানা-বার", "<p>প্রথমবার চালু করার সময় আপনি একটি সার্চ ইঞ্জিন বেছে নিয়েছেন (DuckDuckGo, Brave Search, Startpage, Mojeek, Google বা Bing)। বদলাতে: ⋯ মেনু, সেটিংস, সার্চ। আপনি যা লেখেন তা Ovizatri আপনার বেছে নেওয়া সার্চ ইঞ্জিন ছাড়া কাউকে পাঠায় না।</p>"),
+ ("tabs", ["tab","container","new-tab","newtab","top-sites","widgets","home","window","bookmark","pin","group","view"],
+  "Tabs, new tab page and bookmarks", "<p>All tabs stay in one row; the grid button shows them as an overview. The new tab page shows a search box, your top sites and a daily quote from the 1971 Liberation War. Press Ctrl+D to bookmark a page and Ctrl+Shift+O to manage bookmarks.</p>",
+  "ট্যাব, নতুন ট্যাব পাতা ও বুকমার্ক", "<p>সব ট্যাব এক সারিতে থাকে; গ্রিড বোতাম সেগুলো একসাথে দেখায়। নতুন ট্যাব পাতায় আছে সার্চ বক্স, আপনার প্রিয় সাইট আর ১৯৭১-এর মুক্তিযুদ্ধের একটি দৈনিক উক্তি। পাতা বুকমার্ক করতে Ctrl+D, বুকমার্ক সাজাতে Ctrl+Shift+O চাপুন।</p>"),
+ ("pdf", ["pdf","viewer","document","print"],
+  "PDF files and printing", "<p>PDF files open right in Ovizatri. You can fill in forms, add text or signatures, and save. Press Ctrl+P to print a page or PDF.</p>",
+  "PDF ফাইল ও প্রিন্ট", "<p>PDF ফাইল সরাসরি Ovizatri-তে খোলে। ফর্ম পূরণ, লেখা বা স্বাক্ষর যোগ করে সংরক্ষণ করতে পারেন। পাতা বা PDF প্রিন্ট করতে Ctrl+P চাপুন।</p>"),
+ ("translations", ["translat","language","bengali","bangla","locale","spell","dictionar"],
+  "Languages and translation", "<p>Ovizatri follows your system language: Bengali or English. To change it: ⋯ menu, Settings, Language. Ovizatri can translate web pages on your own computer, so the text is not sent to a translation company.</p>",
+  "ভাষা ও অনুবাদ", "<p>Ovizatri আপনার সিস্টেমের ভাষা অনুসরণ করে: বাংলা বা ইংরেজি। বদলাতে: ⋯ মেনু, সেটিংস, ভাষা। Ovizatri আপনার নিজের কম্পিউটারেই ওয়েব পাতা অনুবাদ করতে পারে, তাই লেখা কোনো অনুবাদ কোম্পানির কাছে যায় না।</p>"),
+ ("data", ["backup","import","profile","migrat","export","restore","default-browser","set-default"],
+  "Your data, import and default browser", "<p>Your bookmarks, passwords and settings are kept in the <code>.ovizatri</code> folder in your home folder (older test versions used <code>.librewolf</code>; Ovizatri copies it over once). To bring bookmarks and passwords from another browser: ⋯ menu, Bookmarks, Manage bookmarks, Import. To make Ovizatri your default browser: Settings, General.</p>",
+  "আপনার তথ্য, ইমপোর্ট ও ডিফল্ট ব্রাউজার", "<p>আপনার বুকমার্ক, পাসওয়ার্ড ও সেটিং হোম ফোল্ডারের <code>.ovizatri</code> ফোল্ডারে থাকে (পুরোনো পরীক্ষামূলক সংস্করণে <code>.librewolf</code> ছিল; Ovizatri একবার সেটি কপি করে নেয়)। অন্য ব্রাউজার থেকে বুকমার্ক ও পাসওয়ার্ড আনতে: ⋯ মেনু, বুকমার্ক, বুকমার্ক পরিচালনা, ইমপোর্ট। Ovizatri-কে ডিফল্ট ব্রাউজার করতে: সেটিংস, সাধারণ।</p>"),
+ ("private", ["private","incognito"],
+  "Private windows", "<p>A private window (Ctrl+Shift+P) forgets your history, cookies and form data when you close it. It does not hide you from your internet provider or the websites themselves.</p>",
+  "প্রাইভেট উইন্ডো", "<p>প্রাইভেট উইন্ডো (Ctrl+Shift+P) বন্ধ করলে ইতিহাস, কুকি ও ফর্মের তথ্য ভুলে যায়। তবে এটি আপনাকে ইন্টারনেট সেবাদাতা বা ওয়েবসাইটের কাছ থেকে লুকায় না।</p>"),
+]
+idx = {t[0]: t[1] for t in T}
+body = two('<h1>Help</h1><p>Short answers about Ovizatri. Can\'t find yours? <a href="/feedback/">Ask or report a problem</a>.</p>',
+           '<h1>সাহায্য</h1><p>Ovizatri নিয়ে ছোট উত্তর। আপনারটা না পেলে <a href="/feedback/">প্রশ্ন করুন বা সমস্যা জানান</a>।</p>')
+for tid, kw, et, eb, bt, bb in T:
+    body += f'<section class="topic" id="{tid}">' + two(f"<h2>{et}</h2>{eb}", f"<h2>{bt}</h2>{bb}") + "</section>\n"
+script = '''<script>
+// Links from inside Ovizatri come as /help/<topic-name>: show the matching answer first.
+document.addEventListener('DOMContentLoaded',function(){
+  var K=%s;
+  var slug=decodeURIComponent(location.pathname.replace(/^\\/help\\/?/,'')+' '+location.hash).toLowerCase();
+  if(!slug.trim())return;
+  var best=null,score=0;
+  Object.keys(K).forEach(function(id){var s=0;K[id].forEach(function(k){if(slug.indexOf(k)>=0)s+=k.length});if(s>score){score=s;best=id}});
+  var el=document.getElementById(best||'start');
+  el.classList.add('hit');
+  el.parentNode.insertBefore(el,document.querySelector('section.topic'));
+  el.scrollIntoView();
+});
+</script>''' % json.dumps(idx)
+page("help", "Help", body + script)
+
+# ---------------- Report a problem ----------------
+page("feedback", "Report a problem", two(
+ '<h1>Report a problem</h1><p>Ovizatri is in alpha. A public place to report problems and share ideas is coming soon. When you report something, it helps to say:</p><ul><li>what you did, what you expected, and what happened instead;</li><li>the website address, if it is about a website;</li><li>your Ovizatri version (⋯ menu, Help, About Ovizatri) and your system (for example Fedora 44).</li></ul><p>Meanwhile, the <a href="/help/">help pages</a> answer common questions.</p>',
+ '<h1>সমস্যা জানান</h1><p>Ovizatri এখন আলফা পর্যায়ে। সমস্যা জানানো ও ভাবনা ভাগ করার একটি উন্মুক্ত জায়গা শিগগিরই আসছে। কিছু জানানোর সময় লিখলে সুবিধা হয়:</p><ul><li>আপনি কী করেছিলেন, কী আশা করেছিলেন, আর কী ঘটেছে;</li><li>কোনো ওয়েবসাইট নিয়ে হলে তার ঠিকানা;</li><li>আপনার Ovizatri সংস্করণ (⋯ মেনু, সাহায্য, Ovizatri সম্পর্কে) ও সিস্টেম (যেমন Fedora 44)।</li></ul><p>ততদিন সাধারণ প্রশ্নের উত্তর <a href="/help/">সাহায্য পাতায়</a> আছে।</p>'))
+
+# ---------------- Privacy ----------------
+page("privacy", "Privacy Notice", two(
+ '''<h1>Privacy Notice</h1><p class="note">Last updated 17 December 2026</p>
+<p><b>Ovizatri collects nothing about you.</b> It has no telemetry, no usage statistics, no advertising and no account of its own. Your history, bookmarks, passwords and settings stay on your computer.</p>
+<h2>What leaves your computer, and why</h2><ul>
+<li><b>Websites you visit</b> get what any browser sends them. Ovizatri blocks trackers and hides fingerprinting details.</li>
+<li><b>Search</b>: what you type in the address bar goes only to the search engine you chose.</li>
+<li><b>Encrypted DNS</b>: website names are looked up through Quad9 (dns.quad9.net), a non-profit that does not keep your IP address. If it fails, your normal DNS is used.</li>
+<li><b>Updates</b>: your system's package manager downloads updates from ovizatri.prithusanyal.com. The server sees your IP address, like any website, and keeps no profile of you.</li>
+<li><b>Safe-browsing and certificate checks</b> and <b>add-on updates</b> use Mozilla's services, as in Firefox.</li>
+<li><b>Sync</b> (only if you sign in) uses a Mozilla account; your data is encrypted on your device first. Mozilla's own privacy notice applies to that service.</li></ul>
+<h2>Crash reports</h2><p>Ovizatri never sends crash reports unless a future version asks you first and you say yes.</p>
+<h2>Questions</h2><p>See <a href="/feedback/">Report a problem</a>.</p>''',
+ '''<h1>গোপনীয়তা নীতি</h1><p class="note">সর্বশেষ হালনাগাদ ১৭ ডিসেম্বর ২০২৬</p>
+<p><b>Ovizatri আপনার সম্পর্কে কিছুই সংগ্রহ করে না।</b> এতে কোনো টেলিমেট্রি, ব্যবহারের পরিসংখ্যান, বিজ্ঞাপন বা নিজস্ব অ্যাকাউন্ট নেই। আপনার ইতিহাস, বুকমার্ক, পাসওয়ার্ড ও সেটিং আপনার কম্পিউটারেই থাকে।</p>
+<h2>কী আপনার কম্পিউটারের বাইরে যায়, আর কেন</h2><ul>
+<li><b>যে ওয়েবসাইটে যান</b> সেগুলো যেকোনো ব্রাউজারের মতোই তথ্য পায়। Ovizatri ট্র্যাকার আটকায় ও ফিঙ্গারপ্রিন্টিংয়ের তথ্য লুকায়।</li>
+<li><b>সার্চ</b>: ঠিকানা-বারে যা লেখেন তা শুধু আপনার বেছে নেওয়া সার্চ ইঞ্জিনে যায়।</li>
+<li><b>এনক্রিপ্টেড DNS</b>: ওয়েবসাইটের নাম খোঁজা হয় Quad9 (dns.quad9.net) দিয়ে, একটি অলাভজনক প্রতিষ্ঠান যা আপনার IP ঠিকানা রাখে না। কাজ না করলে আপনার সাধারণ DNS ব্যবহার হয়।</li>
+<li><b>আপডেট</b>: আপনার সিস্টেম ovizatri.prithusanyal.com থেকে আপডেট নামায়। যেকোনো ওয়েবসাইটের মতো সার্ভার আপনার IP ঠিকানা দেখে, কিন্তু আপনার সম্পর্কে কিছু জমা রাখে না।</li>
+<li><b>নিরাপদ ব্রাউজিং ও সার্টিফিকেট যাচাই</b> এবং <b>অ্যাড-অন আপডেট</b> Firefox-এর মতোই Mozilla-র সেবা ব্যবহার করে।</li>
+<li><b>সিঙ্ক</b> (শুধু সাইন ইন করলে) একটি Mozilla অ্যাকাউন্ট ব্যবহার করে; তথ্য আগে আপনার ডিভাইসেই এনক্রিপ্ট হয়। সেই সেবায় Mozilla-র নিজস্ব গোপনীয়তা নীতি প্রযোজ্য।</li></ul>
+<h2>ক্র্যাশ রিপোর্ট</h2><p>ভবিষ্যতের কোনো সংস্করণ আগে আপনাকে জিজ্ঞেস না করলে এবং আপনি রাজি না হলে Ovizatri কখনো ক্র্যাশ রিপোর্ট পাঠায় না।</p>
+<h2>প্রশ্ন</h2><p><a href="/feedback/">সমস্যা জানান</a> পাতা দেখুন।</p>'''))
+
+# ---------------- Terms ----------------
+page("terms", "Terms of Use", two(
+ '''<h1>Terms of Use</h1><p class="note">Last updated 17 December 2026</p>
+<p>Ovizatri is free and open-source software. You may use it for any purpose, share it and change it under the <a href="https://www.mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>. Parts of Ovizatri come from other open-source projects under their own licenses; in Ovizatri open <code>about:license</code> to read them.</p>
+<h2>No warranty</h2><p>Ovizatri is provided "as is", without any warranty, as the license says. We work hard to keep it safe, but we can't promise it is free of errors.</p>
+<h2>Names and logo</h2><p>The name Ovizatri (অভিযাত্রী) and its logo identify this browser. If you change the code and share your own version, please give it a different name and logo so people don't mix them up.</p>
+<h2>Other services</h2><p>Websites, search engines and services you use through Ovizatri (for example Mozilla's Sync and add-on store) have their own terms.</p>
+<h2>Built on Firefox and LibreWolf</h2><p>Ovizatri is built on Firefox by Mozilla and on LibreWolf. It is not made by or affiliated with Mozilla or the LibreWolf project. Firefox and Mozilla are trademarks of the Mozilla Foundation.</p>''',
+ '''<h1>ব্যবহারের শর্তাবলি</h1><p class="note">সর্বশেষ হালনাগাদ ১৭ ডিসেম্বর ২০২৬</p>
+<p>Ovizatri বিনামূল্যের ও মুক্ত-উৎসের সফটওয়্যার। <a href="https://www.mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>-এর অধীনে আপনি যেকোনো কাজে এটি ব্যবহার, বিতরণ ও পরিবর্তন করতে পারেন। Ovizatri-র কিছু অংশ অন্য মুক্ত-উৎস প্রকল্প থেকে এসেছে, তাদের নিজস্ব লাইসেন্সে; Ovizatri-তে <code>about:license</code> খুলে সেগুলো পড়ুন।</p>
+<h2>কোনো ওয়ারেন্টি নেই</h2><p>লাইসেন্স অনুযায়ী Ovizatri "যেমন আছে তেমন" দেওয়া হয়, কোনো ওয়ারেন্টি ছাড়া। আমরা একে নিরাপদ রাখতে যত্ন নিই, কিন্তু এটি ভুলমুক্ত হওয়ার প্রতিশ্রুতি দিতে পারি না।</p>
+<h2>নাম ও লোগো</h2><p>Ovizatri (অভিযাত্রী) নাম ও লোগো এই ব্রাউজারকে চেনায়। কোড বদলে নিজের সংস্করণ বিতরণ করলে দয়া করে আলাদা নাম ও লোগো দিন, যাতে মানুষ গুলিয়ে না ফেলে।</p>
+<h2>অন্যান্য সেবা</h2><p>Ovizatri দিয়ে ব্যবহার করা ওয়েবসাইট, সার্চ ইঞ্জিন ও সেবার (যেমন Mozilla-র সিঙ্ক ও অ্যাড-অন দোকান) নিজস্ব শর্ত আছে।</p>
+<h2>Firefox ও LibreWolf-এর ভিত্তিতে তৈরি</h2><p>Ovizatri, Mozilla-র Firefox এবং LibreWolf-এর ভিত্তিতে তৈরি। এটি Mozilla বা LibreWolf প্রকল্পের তৈরি নয়, তাদের সাথে যুক্তও নয়। Firefox ও Mozilla, Mozilla Foundation-এর ট্রেডমার্ক।</p>'''))
+
+# ---------------- Credits ----------------
+page("credits", "Credits", two(
+ '''<h1>Credits</h1><p>Ovizatri stands on the work of many people. Thank you:</p><ul>
+<li><b>Mozilla</b> and the thousands of contributors to <a href="https://www.mozilla.org/credits/">Firefox</a>, the engine and most of the browser.</li>
+<li>The <b><a href="https://librewolf.net/">LibreWolf</a></b> project, for its privacy settings and patches.</li>
+<li><b>Raymond Hill</b> and contributors of uBlock Origin, and the authors of the filter lists.</li>
+<li>The translators of <b>Mozilla's Bengali localisation</b>.</li>
+<li><b>Quad9</b> for free encrypted DNS, and the search engines in the first-run picker.</li>
+<li>The designers of the <b>Noto Sans Bengali</b> and <b>Outfit</b> fonts used in the logo.</li></ul>
+<p>The full list of licenses is inside Ovizatri at <code>about:license</code>.</p>''',
+ '''<h1>কৃতজ্ঞতা</h1><p>Ovizatri অনেক মানুষের কাজের ওপর দাঁড়িয়ে আছে। ধন্যবাদ:</p><ul>
+<li><b>Mozilla</b> ও <a href="https://www.mozilla.org/credits/">Firefox</a>-এর হাজারো অবদানকারীকে, যাঁদের তৈরি ইঞ্জিন ও ব্রাউজারের বেশিরভাগ অংশ।</li>
+<li><b><a href="https://librewolf.net/">LibreWolf</a></b> প্রকল্পকে, এর গোপনীয়তা সেটিং ও প্যাচের জন্য।</li>
+<li>uBlock Origin-এর <b>Raymond Hill</b> ও অবদানকারীদের, আর ফিল্টার তালিকার লেখকদের।</li>
+<li><b>Mozilla-র বাংলা অনুবাদের</b> অনুবাদকদের।</li>
+<li>বিনামূল্যের এনক্রিপ্টেড DNS-এর জন্য <b>Quad9</b>-কে, আর প্রথমবারের তালিকার সার্চ ইঞ্জিনগুলোকে।</li>
+<li>লোগোর <b>Noto Sans Bengali</b> ও <b>Outfit</b> ফন্টের নকশাকারদের।</li></ul>
+<p>সব লাইসেন্সের পূর্ণ তালিকা Ovizatri-র ভেতরে <code>about:license</code>-এ আছে।</p>'''))
+print("site pages written to", OUT)

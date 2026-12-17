@@ -1,0 +1,10 @@
+body{font-family:system-ui,"Noto Sans Bengali",sans-serif;background:#F7F2E8;color:#222;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.55}
+h1{color:#006A4E}h2{color:#F42A41;font-size:1.15rem;margin-top:1.6rem}a{color:#006A4E}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.lang button{background:none;border:1px solid #006A4E;color:#006A4E;border-radius:6px;padding:.2rem .6rem;cursor:pointer}
+.lang button[aria-pressed=true]{background:#006A4E;color:#fff}
+section.topic{background:#fff;border:1px solid #e3dccd;border-radius:10px;padding:.2rem 1rem .8rem;margin:1rem 0}
+section.topic.hit{border:2px solid #F42A41}
+.note{color:#555;font-size:.92rem}
+[lang=bn]{font-family:"Noto Sans Bengali",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){body{background:#1d1f1e;color:#eee}section.topic{background:#262a28;border-color:#3a3f3c}a,h1{color:#4fc39b}.note{color:#aaa}}
