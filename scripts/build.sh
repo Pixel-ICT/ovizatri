@@ -116,10 +116,10 @@ fi
 
 if [ "$arch" = win64 ]; then
   # Packaging for Windows makes the portable zip and, from that same zip,
-  # the NSIS installer (dist/install/sea/).
+  # the NSIS installer (obj-*/dist/*.installer.exe).
   base="$root/dist/ovizatri-${OVIZATRI_VERSION}.win64"
   zip=$(ls obj-*/dist/ovizatri-*.win64.zip | head -n 1)
-  exe=$(find obj-*/dist/install/sea -name '*.installer.exe' | head -n 1)
+  exe=$(find obj-*/dist -maxdepth 3 -name '*.installer.exe' | head -n 1)
   [ -n "$zip" ] && [ -n "$exe" ] || { ls -R obj-*/dist | head -50; exit 1; }
   cp "$zip" "$base.zip"
   cp "$exe" "$base.installer.exe"
