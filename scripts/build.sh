@@ -16,8 +16,8 @@
 #
 # --arch win64 cross-compiles for 64-bit Windows from Linux, the way Mozilla
 # builds Firefox for Windows. It needs the Visual Studio/Windows SDK files in
-# $WINSYSROOT (default ~/.mozbuild/vs; .github/workflows/windows.yml fetches
-# them with Mozilla's get_vs.py). Output: dist/ovizatri-<version>.win64.zip
+# $WINSYSROOT (default ~/.mozbuild/vs) and the Windows App SDK DLLs; run
+# scripts/get-windows-toolchain.sh first. Output: dist/ovizatri-<version>.win64.zip
 # (portable) and dist/ovizatri-<version>.win64.installer.exe.
 #
 # This Source Code Form is subject to the terms of the Mozilla Public
@@ -54,9 +54,11 @@ if [ "$arch" = win64 ]; then
   [ -d "$winsysroot" ] || { echo "no Windows SDK in $winsysroot (see windows.yml)" >&2; exit 1; }
   # clang-cl takes GCC-style -f options only behind /clang:.
   sed -i -e 's|-ftrivial-auto-var-init=zero -fwrapv|/clang:-ftrivial-auto-var-init=zero /clang:-fwrapv|' mozconfig
+  appsdk=${MOZ_WINDOWS_APP_SDK_DIR:-$HOME/.mozbuild/winappsdk-x86_64-pc-windows-msvc}
   cat >> mozconfig <<MOZ
 ac_add_options --target=x86_64-pc-windows-msvc
 export WINSYSROOT=$winsysroot
+export MOZ_WINDOWS_APP_SDK_DIR=$appsdk
 MOZ
 elif [ "$arch" != "$(uname -m)" ]; then
   echo "ac_add_options --target=${arch}-unknown-linux-gnu" >> mozconfig

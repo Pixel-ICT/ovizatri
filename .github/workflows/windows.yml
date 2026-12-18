@@ -25,19 +25,17 @@ jobs:
       - name: Rust target for Windows, msitools (unpacks the Windows SDK)
         run: |
           rustup target add x86_64-pc-windows-msvc
-          sudo apt-get install -y msitools
+          sudo apt-get install -y msitools unzip
 
       - name: Prepare source
         run: scripts/prepare.sh
 
-      # Visual Studio's C runtime and the Windows SDK (headers and import
-      # libraries), downloaded from Microsoft with Mozilla's own script.
-      - name: Windows SDK and MSVC files (get_vs.py)
+      # Visual Studio's C runtime, the Windows SDK and the Windows App SDK
+      # DLLs, downloaded from Microsoft (Mozilla's copies are not public).
+      - name: Windows SDK and MSVC files (get-windows-toolchain.sh)
         run: |
-          cd work/ovizatri-*/
-          ./mach --no-interactive python --virtualenv build \
-            taskcluster/scripts/misc/get_vs.py build/vs/vs2026.yaml "$HOME/.mozbuild/vs"
-          du -sh "$HOME/.mozbuild/vs"
+          scripts/get-windows-toolchain.sh
+          du -sh ~/.mozbuild/vs ~/.mozbuild/winappsdk-*
 
       - name: Compile cache (sccache)
         uses: mozilla-actions/sccache-action@v0.0.11
