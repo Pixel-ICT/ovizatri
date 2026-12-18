@@ -1,7 +1,7 @@
 #!/bin/sh
 # Build and package Ovizatri from the tree made by scripts/prepare.sh.
 #
-# usage: scripts/build.sh [--arch x86_64|aarch64] [--release]
+# usage: scripts/build.sh [--arch x86_64|aarch64|win64] [--release]
 #                         [--pgo-generate | --pgo-use DIR]
 #   --release       LTO + PGO in one go (instrumented build, profile run,
 #                   final build). Needs ~32 GB RAM and many hours.
@@ -13,6 +13,12 @@
 #   Splitting lets each step fit in GitHub's 6 h job limit.
 #
 # Output: dist/ovizatri-<version>.<arch>.tar.xz (+ .sha256)
+#
+# --arch win64 cross-compiles for 64-bit Windows from Linux, the way Mozilla
+# builds Firefox for Windows. It needs the Visual Studio/Windows SDK files in
+# $WINSYSROOT (default ~/.mozbuild/vs; .github/workflows/windows.yml fetches
+# them with Mozilla's get_vs.py). Output: dist/ovizatri-<version>.win64.zip
+# (portable) and dist/ovizatri-<version>.win64.installer.exe.
 #
 # This Source Code Form is subject to the terms of the Mozilla Public
 # License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -43,7 +49,16 @@ cd "$src"
 # Fresh mozconfig each time, then machine-specific options.
 cp "$root/build/mozconfig" mozconfig
 sed -i "s/^export MOZ_PKG_VERSION=.*/export MOZ_PKG_VERSION=${OVIZATRI_VERSION}/" mozconfig
-if [ "$arch" != "$(uname -m)" ]; then
+if [ "$arch" = win64 ]; then
+  winsysroot=${WINSYSROOT:-$HOME/.mozbuild/vs}
+  [ -d "$winsysroot" ] || { echo "no Windows SDK in $winsysroot (see windows.yml)" >&2; exit 1; }
+  # clang-cl takes GCC-style -f options only behind /clang:.
+  sed -i -e 's|-ftrivial-auto-var-init=zero -fwrapv|/clang:-ftrivial-auto-var-init=zero /clang:-fwrapv|' mozconfig
+  cat >> mozconfig <<MOZ
+ac_add_options --target=x86_64-pc-windows-msvc
+export WINSYSROOT=$winsysroot
+MOZ
+elif [ "$arch" != "$(uname -m)" ]; then
   echo "ac_add_options --target=${arch}-unknown-linux-gnu" >> mozconfig
 fi
 if [ "$release" = 1 ]; then
@@ -93,6 +108,20 @@ if [ "$pgo" = generate ]; then
   exit 0
 fi
 ./mach package-multi-locale --locales en-US bn
+
+if [ "$arch" = win64 ]; then
+  # Packaging for Windows makes the portable zip and, from that same zip,
+  # the NSIS installer (dist/install/sea/).
+  base="$root/dist/ovizatri-${OVIZATRI_VERSION}.win64"
+  zip=$(ls obj-*/dist/ovizatri-*.win64.zip | head -n 1)
+  exe=$(find obj-*/dist/install/sea -name '*.installer.exe' | head -n 1)
+  [ -n "$zip" ] && [ -n "$exe" ] || { ls -R obj-*/dist | head -50; exit 1; }
+  cp "$zip" "$base.zip"
+  cp "$exe" "$base.installer.exe"
+  (cd "$root/dist" && sha256sum "${base##*/}.zip" "${base##*/}.installer.exe" > SHA256SUMS-win64)
+  echo "Built $base.zip and $base.installer.exe"
+  exit 0
+fi
 
 out="$root/dist/ovizatri-${OVIZATRI_VERSION}.${arch}.tar.xz"
 cp obj-*/dist/ovizatri-*.tar.xz "$out"

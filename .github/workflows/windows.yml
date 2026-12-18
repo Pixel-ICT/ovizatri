@@ -1,0 +1,123 @@
+# Windows x64 test build: cross-compiled on a Linux runner (as Mozilla
+# builds Firefox for Windows), then smoke-tested on a real Windows runner.
+# Output: portable .zip and NSIS installer .exe (unsigned until a business
+# and a code-signing certificate exist).
+name: windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [windows]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/runner-setup
+
+      - name: Rust target for Windows
+        run: rustup target add x86_64-pc-windows-msvc
+
+      - name: Prepare source
+        run: scripts/prepare.sh
+
+      # Visual Studio's C runtime and the Windows SDK (headers and import
+      # libraries), downloaded from Microsoft with Mozilla's own script.
+      - name: Windows SDK and MSVC files (get_vs.py)
+        run: |
+          cd work/ovizatri-*/
+          ./mach --no-interactive python --virtualenv build \
+            taskcluster/scripts/misc/get_vs.py build/vs/vs2026.yaml "$HOME/.mozbuild/vs"
+          du -sh "$HOME/.mozbuild/vs"
+
+      - name: Compile cache (sccache)
+        uses: mozilla-actions/sccache-action@v0.0.11
+        with:
+          disable_annotations: true
+
+      - name: Build (cross-compile for Windows)
+        env:
+          OVIZATRI_JOBS: '3'
+          SCCACHE_GHA_ENABLED: 'true'
+        run: |
+          scripts/build.sh --arch win64
+          sccache --start-server || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ovizatri-win64
+          path: |
+            dist/*.win64.zip
+            dist/*.win64.installer.exe
+            dist/SHA256SUMS-win64
+          retention-days: 14
+
+  # Does it install and start on real Windows? Installs silently, starts
+  # the browser with a fresh profile and takes a screenshot of the desktop.
+  smoke-test:
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ovizatri-win64
+          path: dist
+
+      - name: Silent install
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem dist\*.installer.exe | Select-Object -First 1
+          Start-Process $exe.FullName -ArgumentList '/S' -Wait
+          Get-ChildItem "$env:ProgramFiles\Ovizatri" | Select-Object -First 15
+          if (-not (Test-Path "$env:ProgramFiles\Ovizatri\ovizatri.exe")) { throw "ovizatri.exe not installed" }
+          (Get-Item "$env:ProgramFiles\Ovizatri\ovizatri.exe").VersionInfo | Format-List ProductName,CompanyName,ProductVersion,FileDescription
+
+      - name: Headless start (page screenshot)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory shots -Force | Out-Null
+          $p = Start-Process "$env:ProgramFiles\Ovizatri\ovizatri.exe" -PassThru -ArgumentList @(
+            '--headless', '--no-remote', '--profile', "$env:RUNNER_TEMP\p1",
+            '--screenshot', "$pwd\shots\headless-about.png", '--window-size=1280,800', 'about:license')
+          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "headless start timed out" }
+          if (-not (Test-Path shots\headless-about.png)) { throw "no headless screenshot" }
+
+      - name: Window screenshot (real window)
+        shell: pwsh
+        run: |
+          $p = Start-Process "$env:ProgramFiles\Ovizatri\ovizatri.exe" -PassThru -ArgumentList @(
+            '--no-remote', '--profile', "$env:RUNNER_TEMP\p2", '--new-window', 'about:home')
+          Start-Sleep -Seconds 40
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("$pwd\shots\window.png")
+          if ($p.HasExited) { throw "Ovizatri exited early with code $($p.ExitCode)" }
+          Get-Process ovizatri | Format-Table Id, WorkingSet64, CPU
+          Stop-Process -Name ovizatri -Force
+
+      - name: Portable zip starts too
+        shell: pwsh
+        run: |
+          Expand-Archive (Get-ChildItem dist\*.win64.zip | Select-Object -First 1).FullName portable
+          $exe = Get-ChildItem portable -Recurse -Filter ovizatri.exe | Select-Object -First 1
+          $p = Start-Process $exe.FullName -PassThru -ArgumentList @(
+            '--headless', '--no-remote', '--profile', "$env:RUNNER_TEMP\p3",
+            '--screenshot', "$pwd\shots\portable.png", 'about:blank')
+          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "portable start timed out" }
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-screenshots
+          path: shots
