@@ -9,14 +9,12 @@
 # Then .deb/.rpm packages are made from the optimised tarball.
 #
 # Runs on demand; build.yml stays the quick (unoptimised) test build.
+# First full run (2026-12-18): x86_64 2h20m, ARM64 2h40m in total with a
+# warm compile cache; every job well inside the 6 h limit.
 name: release
 
 on:
   workflow_dispatch:
-  # Test runs while this is being set up on its own branch.
-  push:
-    branches: [pgo-lto]
-    paths: ['.github/workflows/release.yml', '.github/actions/**', 'scripts/build.sh', 'scripts/pgo-profile.sh']
 
 permissions:
   contents: read
