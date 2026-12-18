@@ -40,7 +40,7 @@ cat > "$pkg/DEBIAN/control" <<CTRL
 Package: ovizatri
 Version: $debversion
 Architecture: $debarch
-Maintainer: Prithu Sanyal <security@ovizatri.prithusanyal.com>
+Maintainer: Pixel-ICT (Prithu Sanyal) <security@ovizatri.prithusanyal.com>
 Installed-Size: $size_kb
 Depends: libgtk-3-0 | libgtk-3-0t64, libdbus-glib-1-2, libasound2 | libasound2t64, libx11-xcb1
 Recommends: fonts-noto-core

@@ -294,7 +294,7 @@ sub(about, 'href="https://www.mozilla.org/?utm_source=firefox-browser&#38;utm_me
     f'href="{SITE}/"', count=2)
 sub(about, 'href="https://foundation.mozilla.org/?form=firefox-about"', f'href="{SITE}/feedback/"')
 sub(about, 'href="https://www.mozilla.org/contribute/?utm_source=firefox-browser&#38;utm_medium=firefox-desktop&#38;utm_campaign=about-dialog"',
-    f'href="{SITE}/"')
+    f'href="{SITE}/contact/"')
 s = read(about)
 bad = re.findall(r'href="https?://[^"]*(?:mozilla|firefox)[^"]*"', s)
 if bad:

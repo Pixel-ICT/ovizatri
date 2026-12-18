@@ -8,3 +8,14 @@ section.topic.hit{border:2px solid #F42A41}
 .note{color:#555;font-size:.92rem}
 [lang=bn]{font-family:"Noto Sans Bengali",system-ui,sans-serif}
 @media (prefers-color-scheme:dark){body{background:#1d1f1e;color:#eee}section.topic{background:#262a28;border-color:#3a3f3c}a,h1{color:#4fc39b}.note{color:#aaa}}
+
+/* Contact form */
+form.contact{display:grid;gap:14px;max-width:560px;margin:18px 0}
+form.contact label{display:grid;gap:6px;font-weight:600}
+form.contact input,form.contact select,form.contact textarea{font:inherit;font-weight:400;padding:9px 11px;border:1px solid #b9bcc2;border-radius:8px;background:#fff;color:inherit}
+form.contact textarea{resize:vertical}
+form.contact button,a.button{justify-self:start;display:inline-block;font:inherit;font-weight:600;padding:10px 20px;border:0;border-radius:8px;background:#006A4E;color:#fff;text-decoration:none;cursor:pointer}
+form.contact button:hover,a.button:hover{background:#00553e}
+form.contact .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+p.result{padding:12px 14px;border-radius:8px;background:#e3f1ea;border-left:4px solid #006A4E}
+p.result.err{background:#fdecee;border-left-color:#F42A41}

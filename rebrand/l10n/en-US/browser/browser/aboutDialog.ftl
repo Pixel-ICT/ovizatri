@@ -3,6 +3,6 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 # Ovizatri: these messages replace the upstream ones (scripts/rebrand.py).
 
-community-exp = { -brand-short-name } is an independent browser from <label data-l10n-name="community-exp-mozillaLink">ovizatri.prithusanyal.com</label>, built on Firefox by Mozilla and on LibreWolf. Thank you to <label data-l10n-name="community-exp-creditsLink">everyone whose work it uses</label>.
-community-2 = { -brand-short-name } is an independent browser from <label data-l10n-name="community-mozillaLink">ovizatri.prithusanyal.com</label>, built on Firefox by Mozilla and on LibreWolf. Thank you to <label data-l10n-name="community-creditsLink">everyone whose work it uses</label>.
-helpus = Want to help? <label data-l10n-name="helpus-donateLink">Report a problem</label> or <label data-l10n-name="helpus-getInvolvedLink">tell a friend about { -brand-short-name }</label>.
+community-exp = { -brand-short-name } is published by Pixel-ICT and developed and built by Prithu Sanyal. Website: <label data-l10n-name="community-exp-mozillaLink">ovizatri.prithusanyal.com</label>. Built on Firefox by Mozilla and on LibreWolf; thank you to <label data-l10n-name="community-exp-creditsLink">everyone whose work it uses</label>.
+community-2 = { -brand-short-name } is published by Pixel-ICT and developed and built by Prithu Sanyal. Website: <label data-l10n-name="community-mozillaLink">ovizatri.prithusanyal.com</label>. Built on Firefox by Mozilla and on LibreWolf; thank you to <label data-l10n-name="community-creditsLink">everyone whose work it uses</label>.
+helpus = Questions or ideas? <label data-l10n-name="helpus-getInvolvedLink">Contact us</label> or <label data-l10n-name="helpus-donateLink">report a problem</label>.

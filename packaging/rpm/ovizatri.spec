@@ -14,6 +14,8 @@ Release:        %{?ovz_release}%{!?ovz_release:1}%{?dist}
 Summary:        A light, private web browser (অভিযাত্রী)
 License:        MPL-2.0 AND GPL-3.0-or-later
 URL:            https://ovizatri.prithusanyal.com
+Vendor:         Pixel-ICT
+Packager:       Prithu Sanyal (Pixel-ICT)
 Source0:        ovizatri-%{ovz_version}.%{ovz_arch}.tar.xz
 Source1:        com.prithusanyal.Ovizatri.desktop
 Source2:        com.prithusanyal.Ovizatri.metainfo.xml

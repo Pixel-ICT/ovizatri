@@ -1,0 +1,22 @@
+[Unit]
+Description=Ovizatri website contact form
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+User=prithu
+Environment=LISTEN=172.17.0.1:8096
+Environment=CONTACT_TO=mail@prithusanyal.com
+Environment=MAIL_FROM=mail@prithusanyal.com
+EnvironmentFile=-/etc/ovizatri-contact.env
+ExecStart=/usr/bin/python3 -I /srv/ovizatri/bin/contact_server.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/srv/ovizatri/contact
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

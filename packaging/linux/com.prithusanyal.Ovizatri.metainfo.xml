@@ -8,7 +8,7 @@
   <summary>A light, private web browser</summary>
   <summary xml:lang="bn">হালকা, গোপনীয়তা-রক্ষাকারী ওয়েব ব্রাউজার</summary>
   <developer id="com.prithusanyal">
-    <name>Prithu Sanyal</name>
+    <name>Pixel-ICT (Prithu Sanyal)</name>
   </developer>
   <description>
     <p>
@@ -21,6 +21,7 @@
   </description>
   <launchable type="desktop-id">com.prithusanyal.Ovizatri.desktop</launchable>
   <url type="homepage">https://ovizatri.prithusanyal.com</url>
+  <url type="contact">https://ovizatri.prithusanyal.com/contact/</url>
   <url type="vcs-browser">https://github.com/Pixel-ICT/ovizatri</url>
   <content_rating type="oars-1.1"/>
   <releases>

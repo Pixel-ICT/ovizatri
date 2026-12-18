@@ -21,7 +21,7 @@ HEAD = '''<!DOCTYPE html>
 <body><nav><a href="/">Ovizatri <span lang="bn">অভিযাত্রী</span></a>
 <span class="lang"><button data-l="en">English</button> <button data-l="bn">বাংলা</button></span></nav>
 '''
-FOOT = '''<p class="note"><span class="en"><a href="/help/">Help</a> · <a href="/feedback/">Report a problem</a> · <a href="/terms/">Terms of Use</a> · <a href="/privacy/">Privacy Notice</a> · <a href="/credits/">Credits</a></span><span class="bn" lang="bn"><a href="/help/">সাহায্য</a> · <a href="/feedback/">সমস্যা জানান</a> · <a href="/terms/">ব্যবহারের শর্তাবলি</a> · <a href="/privacy/">গোপনীয়তা নীতি</a> · <a href="/credits/">কৃতজ্ঞতা</a></span></p>
+FOOT = '''<p class="note"><span class="en"><a href="/help/">Help</a> · <a href="/feedback/">Report a problem</a> · <a href="/terms/">Terms of Use</a> · <a href="/privacy/">Privacy Notice</a> · <a href="/credits/">Credits</a> · <a href="/contact/">Contact</a><br>Ovizatri is published by Pixel-ICT and developed by Prithu Sanyal. <a href="https://github.com/Pixel-ICT/ovizatri">Source code</a></span><span class="bn" lang="bn"><a href="/help/">সাহায্য</a> · <a href="/feedback/">সমস্যা জানান</a> · <a href="/terms/">ব্যবহারের শর্তাবলি</a> · <a href="/privacy/">গোপনীয়তা নীতি</a> · <a href="/credits/">কৃতজ্ঞতা</a> · <a href="/contact/">যোগাযোগ</a><br>Ovizatri প্রকাশ করেছে Pixel-ICT, তৈরি করেছেন পৃথু সান্যাল। <a href="https://github.com/Pixel-ICT/ovizatri">সোর্স কোড</a></span></p>
 </body></html>
 '''
 
@@ -113,8 +113,8 @@ page("help", "Help", body + script)
 
 # ---------------- Report a problem ----------------
 page("feedback", "Report a problem", two(
- '<h1>Report a problem</h1><p>Ovizatri is in alpha. A public place to report problems and share ideas is coming soon. When you report something, it helps to say:</p><ul><li>what you did, what you expected, and what happened instead;</li><li>the website address, if it is about a website;</li><li>your Ovizatri version (⋯ menu, Help, About Ovizatri) and your system (for example Fedora 44).</li></ul><p>Meanwhile, the <a href="/help/">help pages</a> answer common questions.</p>',
- '<h1>সমস্যা জানান</h1><p>Ovizatri এখন আলফা পর্যায়ে। সমস্যা জানানো ও ভাবনা ভাগ করার একটি উন্মুক্ত জায়গা শিগগিরই আসছে। কিছু জানানোর সময় লিখলে সুবিধা হয়:</p><ul><li>আপনি কী করেছিলেন, কী আশা করেছিলেন, আর কী ঘটেছে;</li><li>কোনো ওয়েবসাইট নিয়ে হলে তার ঠিকানা;</li><li>আপনার Ovizatri সংস্করণ (⋯ মেনু, সাহায্য, Ovizatri সম্পর্কে) ও সিস্টেম (যেমন Fedora 44)।</li></ul><p>ততদিন সাধারণ প্রশ্নের উত্তর <a href="/help/">সাহায্য পাতায়</a> আছে।</p>'))
+ '<h1>Report a problem</h1><p>Ovizatri is in alpha. To report a problem or share an idea, use the <a href="/contact/">contact form</a>. It helps to say:</p><ul><li>what you did, what you expected, and what happened instead;</li><li>the website address, if it is about a website;</li><li>your Ovizatri version (⋯ menu, Help, About Ovizatri) and your system (for example Fedora 44).</li></ul><p><a href="/contact/" class="button">Open the contact form</a></p><p>The <a href="/help/">help pages</a> answer common questions.</p>',
+ '<h1>সমস্যা জানান</h1><p>Ovizatri এখন আলফা পর্যায়ে। সমস্যা জানাতে বা ভাবনা ভাগ করতে <a href="/contact/">যোগাযোগ ফর্ম</a> ব্যবহার করুন। লিখলে সুবিধা হয়:</p><ul><li>আপনি কী করেছিলেন, কী আশা করেছিলেন, আর কী ঘটেছে;</li><li>কোনো ওয়েবসাইট নিয়ে হলে তার ঠিকানা;</li><li>আপনার Ovizatri সংস্করণ (⋯ মেনু, সাহায্য, Ovizatri সম্পর্কে) ও সিস্টেম (যেমন Fedora 44)।</li></ul><p><a href="/contact/" class="button">যোগাযোগ ফর্ম খুলুন</a></p><p>সাধারণ প্রশ্নের উত্তর <a href="/help/">সাহায্য পাতায়</a> আছে।</p>'))
 
 # ---------------- Privacy ----------------
 page("privacy", "Privacy Notice", two(
@@ -127,8 +127,9 @@ page("privacy", "Privacy Notice", two(
 <li><b>Updates</b>: your system's package manager downloads updates from ovizatri.prithusanyal.com. The server sees your IP address, like any website, and keeps no profile of you.</li>
 <li><b>Safe-browsing and certificate checks</b> and <b>add-on updates</b> use Mozilla's services, as in Firefox.</li>
 <li><b>Sync</b> (only if you sign in) uses a Mozilla account; your data is encrypted on your device first. Mozilla's own privacy notice applies to that service.</li></ul>
+<h2>Contact form</h2><p>If you write to us through the <a href="/contact/">contact form</a>, we receive your message, the name and reply address you give (both optional) and the time. We use them only to answer you, and we don't share them. The form uses no cookies and no outside services.</p>
 <h2>Crash reports</h2><p>Ovizatri never sends crash reports unless a future version asks you first and you say yes.</p>
-<h2>Questions</h2><p>See <a href="/feedback/">Report a problem</a>.</p>''',
+<h2>Who is responsible</h2><p>Ovizatri is published by Pixel-ICT and developed by Prithu Sanyal. Questions about privacy: <a href="/contact/">contact form</a>.</p>''',
  '''<h1>গোপনীয়তা নীতি</h1><p class="note">সর্বশেষ হালনাগাদ ১৭ ডিসেম্বর ২০২৬</p>
 <p><b>Ovizatri আপনার সম্পর্কে কিছুই সংগ্রহ করে না।</b> এতে কোনো টেলিমেট্রি, ব্যবহারের পরিসংখ্যান, বিজ্ঞাপন বা নিজস্ব অ্যাকাউন্ট নেই। আপনার ইতিহাস, বুকমার্ক, পাসওয়ার্ড ও সেটিং আপনার কম্পিউটারেই থাকে।</p>
 <h2>কী আপনার কম্পিউটারের বাইরে যায়, আর কেন</h2><ul>
@@ -138,8 +139,9 @@ page("privacy", "Privacy Notice", two(
 <li><b>আপডেট</b>: আপনার সিস্টেম ovizatri.prithusanyal.com থেকে আপডেট নামায়। যেকোনো ওয়েবসাইটের মতো সার্ভার আপনার IP ঠিকানা দেখে, কিন্তু আপনার সম্পর্কে কিছু জমা রাখে না।</li>
 <li><b>নিরাপদ ব্রাউজিং ও সার্টিফিকেট যাচাই</b> এবং <b>অ্যাড-অন আপডেট</b> Firefox-এর মতোই Mozilla-র সেবা ব্যবহার করে।</li>
 <li><b>সিঙ্ক</b> (শুধু সাইন ইন করলে) একটি Mozilla অ্যাকাউন্ট ব্যবহার করে; তথ্য আগে আপনার ডিভাইসেই এনক্রিপ্ট হয়। সেই সেবায় Mozilla-র নিজস্ব গোপনীয়তা নীতি প্রযোজ্য।</li></ul>
+<h2>যোগাযোগ ফর্ম</h2><p><a href="/contact/">যোগাযোগ ফর্ম</a> দিয়ে লিখলে আমরা পাই আপনার বার্তা, আপনার দেওয়া নাম ও উত্তরের ঠিকানা (দুটোই ঐচ্ছিক) এবং সময়। এগুলো শুধু আপনাকে উত্তর দিতে ব্যবহার হয়, কাউকে দেওয়া হয় না। ফর্মে কোনো কুকি বা বাইরের সেবা নেই।</p>
 <h2>ক্র্যাশ রিপোর্ট</h2><p>ভবিষ্যতের কোনো সংস্করণ আগে আপনাকে জিজ্ঞেস না করলে এবং আপনি রাজি না হলে Ovizatri কখনো ক্র্যাশ রিপোর্ট পাঠায় না।</p>
-<h2>প্রশ্ন</h2><p><a href="/feedback/">সমস্যা জানান</a> পাতা দেখুন।</p>'''))
+<h2>দায়িত্বে কে</h2><p>Ovizatri প্রকাশ করেছে Pixel-ICT, তৈরি করেছেন পৃথু সান্যাল। গোপনীয়তা নিয়ে প্রশ্ন: <a href="/contact/">যোগাযোগ ফর্ম</a>।</p>'''))
 
 # ---------------- Terms ----------------
 page("terms", "Terms of Use", two(
@@ -148,17 +150,23 @@ page("terms", "Terms of Use", two(
 <h2>No warranty</h2><p>Ovizatri is provided "as is", without any warranty, as the license says. We work hard to keep it safe, but we can't promise it is free of errors.</p>
 <h2>Names and logo</h2><p>The name Ovizatri (অভিযাত্রী) and its logo identify this browser. If you change the code and share your own version, please give it a different name and logo so people don't mix them up.</p>
 <h2>Other services</h2><p>Websites, search engines and services you use through Ovizatri (for example Mozilla's Sync and add-on store) have their own terms.</p>
+<h2>Who makes Ovizatri</h2><p>Ovizatri is published by Pixel-ICT and developed and built by Prithu Sanyal. Contact: <a href="/contact/">contact form</a>.</p>
 <h2>Built on Firefox and LibreWolf</h2><p>Ovizatri is built on Firefox by Mozilla and on LibreWolf. It is not made by or affiliated with Mozilla or the LibreWolf project. Firefox and Mozilla are trademarks of the Mozilla Foundation.</p>''',
  '''<h1>ব্যবহারের শর্তাবলি</h1><p class="note">সর্বশেষ হালনাগাদ ১৭ ডিসেম্বর ২০২৬</p>
 <p>Ovizatri বিনামূল্যের ও মুক্ত-উৎসের সফটওয়্যার। <a href="https://www.mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>-এর অধীনে আপনি যেকোনো কাজে এটি ব্যবহার, বিতরণ ও পরিবর্তন করতে পারেন। Ovizatri-র কিছু অংশ অন্য মুক্ত-উৎস প্রকল্প থেকে এসেছে, তাদের নিজস্ব লাইসেন্সে; Ovizatri-তে <code>about:license</code> খুলে সেগুলো পড়ুন।</p>
 <h2>কোনো ওয়ারেন্টি নেই</h2><p>লাইসেন্স অনুযায়ী Ovizatri "যেমন আছে তেমন" দেওয়া হয়, কোনো ওয়ারেন্টি ছাড়া। আমরা একে নিরাপদ রাখতে যত্ন নিই, কিন্তু এটি ভুলমুক্ত হওয়ার প্রতিশ্রুতি দিতে পারি না।</p>
 <h2>নাম ও লোগো</h2><p>Ovizatri (অভিযাত্রী) নাম ও লোগো এই ব্রাউজারকে চেনায়। কোড বদলে নিজের সংস্করণ বিতরণ করলে দয়া করে আলাদা নাম ও লোগো দিন, যাতে মানুষ গুলিয়ে না ফেলে।</p>
 <h2>অন্যান্য সেবা</h2><p>Ovizatri দিয়ে ব্যবহার করা ওয়েবসাইট, সার্চ ইঞ্জিন ও সেবার (যেমন Mozilla-র সিঙ্ক ও অ্যাড-অন দোকান) নিজস্ব শর্ত আছে।</p>
+<h2>Ovizatri কারা তৈরি করে</h2><p>Ovizatri প্রকাশ করেছে Pixel-ICT, তৈরি ও নির্মাণ করেছেন পৃথু সান্যাল। যোগাযোগ: <a href="/contact/">যোগাযোগ ফর্ম</a>।</p>
 <h2>Firefox ও LibreWolf-এর ভিত্তিতে তৈরি</h2><p>Ovizatri, Mozilla-র Firefox এবং LibreWolf-এর ভিত্তিতে তৈরি। এটি Mozilla বা LibreWolf প্রকল্পের তৈরি নয়, তাদের সাথে যুক্তও নয়। Firefox ও Mozilla, Mozilla Foundation-এর ট্রেডমার্ক।</p>'''))
 
 # ---------------- Credits ----------------
 page("credits", "Credits", two(
- '''<h1>Credits</h1><p>Ovizatri stands on the work of many people. Thank you:</p><ul>
+ '''<h1>Credits</h1>
+<h2>Made by</h2><ul><li>Publisher: <b>Pixel-ICT</b></li><li>Developer and builder: <b>Prithu Sanyal</b></li>
+<li>Website: <a href="/">ovizatri.prithusanyal.com</a></li><li>Source code: <a href="https://github.com/Pixel-ICT/ovizatri">github.com/Pixel-ICT/ovizatri</a></li></ul>
+<p><a href="/contact/" class="button">Contact us</a></p>
+<h2>Thank you</h2><p>Ovizatri stands on the work of many people. Thank you:</p><ul>
 <li><b>Mozilla</b> and the thousands of contributors to <a href="https://www.mozilla.org/credits/">Firefox</a>, the engine and most of the browser.</li>
 <li>The <b><a href="https://librewolf.net/">LibreWolf</a></b> project, for its privacy settings and patches.</li>
 <li><b>Raymond Hill</b> and contributors of uBlock Origin, and the authors of the filter lists.</li>
@@ -166,7 +174,11 @@ page("credits", "Credits", two(
 <li><b>Quad9</b> for free encrypted DNS, and the search engines in the first-run picker.</li>
 <li>The designers of the <b>Noto Sans Bengali</b> and <b>Outfit</b> fonts used in the logo.</li></ul>
 <p>The full list of licenses is inside Ovizatri at <code>about:license</code>.</p>''',
- '''<h1>কৃতজ্ঞতা</h1><p>Ovizatri অনেক মানুষের কাজের ওপর দাঁড়িয়ে আছে। ধন্যবাদ:</p><ul>
+ '''<h1>কৃতজ্ঞতা</h1>
+<h2>নির্মাতা</h2><ul><li>প্রকাশক: <b>Pixel-ICT</b></li><li>ডেভেলপার ও নির্মাতা: <b>পৃথু সান্যাল (Prithu Sanyal)</b></li>
+<li>ওয়েবসাইট: <a href="/">ovizatri.prithusanyal.com</a></li><li>সোর্স কোড: <a href="https://github.com/Pixel-ICT/ovizatri">github.com/Pixel-ICT/ovizatri</a></li></ul>
+<p><a href="/contact/" class="button">যোগাযোগ করুন</a></p>
+<h2>ধন্যবাদ</h2><p>Ovizatri অনেক মানুষের কাজের ওপর দাঁড়িয়ে আছে। ধন্যবাদ:</p><ul>
 <li><b>Mozilla</b> ও <a href="https://www.mozilla.org/credits/">Firefox</a>-এর হাজারো অবদানকারীকে, যাঁদের তৈরি ইঞ্জিন ও ব্রাউজারের বেশিরভাগ অংশ।</li>
 <li><b><a href="https://librewolf.net/">LibreWolf</a></b> প্রকল্পকে, এর গোপনীয়তা সেটিং ও প্যাচের জন্য।</li>
 <li>uBlock Origin-এর <b>Raymond Hill</b> ও অবদানকারীদের, আর ফিল্টার তালিকার লেখকদের।</li>
@@ -174,4 +186,46 @@ page("credits", "Credits", two(
 <li>বিনামূল্যের এনক্রিপ্টেড DNS-এর জন্য <b>Quad9</b>-কে, আর প্রথমবারের তালিকার সার্চ ইঞ্জিনগুলোকে।</li>
 <li>লোগোর <b>Noto Sans Bengali</b> ও <b>Outfit</b> ফন্টের নকশাকারদের।</li></ul>
 <p>সব লাইসেন্সের পূর্ণ তালিকা Ovizatri-র ভেতরে <code>about:license</code>-এ আছে।</p>'''))
+
+# ---------------- Contact ----------------
+FORM = """<form class="contact" method="post" action="/api/contact">
+<input type="hidden" name="lang" value="{lang}"><input type="hidden" name="t" value="">
+<label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+<label>{l_name}<input name="name" maxlength="100" autocomplete="name"></label>
+<label>{l_reply}<input name="reply" maxlength="200" autocomplete="email" placeholder="{p_reply}"></label>
+<label>{l_topic}<select name="topic">{opts}</select></label>
+<label>{l_msg}<textarea name="message" rows="8" maxlength="5000" required minlength="5"></textarea></label>
+<button type="submit">{send}</button></form>"""
+def opts(names):
+    return "".join(f'<option value="{v}">{n}</option>' for v, n in zip(("question","problem","idea","press","other"), names))
+MSG = {"sent": ("Thank you! Your message was sent. If you gave a reply address, we'll answer you there.", "ধন্যবাদ! আপনার বার্তা পাঠানো হয়েছে। উত্তরের ঠিকানা দিলে সেখানে উত্তর দেব।"),
+       "slow": ("Please wait a few seconds before sending, then try again.", "পাঠানোর আগে কয়েক সেকেন্ড অপেক্ষা করে আবার চেষ্টা করুন।"),
+       "empty": ("Please write a message.", "অনুগ্রহ করে একটি বার্তা লিখুন।"),
+       "limit": ("Too many messages right now. Please try again later.", "এই মুহূর্তে অনেক বার্তা এসেছে। পরে আবার চেষ্টা করুন।"),
+       "error": ("Something went wrong. Please try again.", "কিছু ভুল হয়েছে। আবার চেষ্টা করুন।")}
+en = ('<h1>Contact</h1><p>Questions, problems, ideas or press: write to the Ovizatri team here. '
+      'Name and reply address are optional; without a reply address we can read your message but can\'t answer it.</p>'
+      '<p class="result" data-r="sent" hidden>%s</p>' % MSG["sent"][0]
+      + "".join('<p class="result err" data-r="%s" hidden>%s</p>' % (k, v[0]) for k, v in MSG.items() if k != "sent")
+      + FORM.format(lang="en", l_name="Your name (optional)", l_reply="Reply e-mail (optional)", p_reply="so we can answer you",
+                    l_topic="About", opts=opts(("A question", "A problem or bug", "An idea", "Press or partnership", "Something else")),
+                    l_msg="Message", send="Send message")
+      + '<p class="note">Ovizatri is published by Pixel-ICT and developed by Prithu Sanyal. This form uses no cookies and no outside services. See the <a href="/privacy/">Privacy Notice</a>.</p>')
+bn = ('<h1>যোগাযোগ</h1><p>প্রশ্ন, সমস্যা, ভাবনা বা সংবাদমাধ্যম: এখানে Ovizatri দলকে লিখুন। '
+      'নাম ও উত্তরের ঠিকানা ঐচ্ছিক; উত্তরের ঠিকানা না দিলে আমরা বার্তা পড়তে পারি, কিন্তু উত্তর দিতে পারি না।</p>'
+      '<p class="result" data-r="sent" hidden>%s</p>' % MSG["sent"][1]
+      + "".join('<p class="result err" data-r="%s" hidden>%s</p>' % (k, v[1]) for k, v in MSG.items() if k != "sent")
+      + FORM.format(lang="bn", l_name="আপনার নাম (ঐচ্ছিক)", l_reply="উত্তরের ই-মেইল (ঐচ্ছিক)", p_reply="যাতে আমরা উত্তর দিতে পারি",
+                    l_topic="বিষয়", opts=opts(("প্রশ্ন", "সমস্যা বা ত্রুটি", "ভাবনা", "সংবাদমাধ্যম বা অংশীদারি", "অন্য কিছু")),
+                    l_msg="বার্তা", send="বার্তা পাঠান")
+      + '<p class="note">Ovizatri প্রকাশ করেছে Pixel-ICT, তৈরি করেছেন পৃথু সান্যাল। এই ফর্মে কোনো কুকি বা বাইরের সেবা নেই। <a href="/privacy/">গোপনীয়তা নীতি</a> দেখুন।</p>')
+cscript = """<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var t=Date.now();document.querySelectorAll('form.contact input[name=t]').forEach(function(e){e.value=t});
+  var r=new URLSearchParams(location.search).get('r');
+  if(r)document.querySelectorAll('.result[data-r="'+r+'"]').forEach(function(e){e.hidden=false});
+  if(r==='sent')document.querySelectorAll('form.contact').forEach(function(f){f.hidden=true});
+});
+</script>"""
+page("contact", "Contact", two(en, bn) + cscript)
 print("site pages written to", OUT)
