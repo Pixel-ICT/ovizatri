@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Ovizatri",
   "description": "Ovizatri's default theme: silver or dark graphite, following the system, with Bangladesh flag accents.",
-  "version": "1.1",
+  "version": "1.2",
   "browser_specific_settings": {
     "gecko": { "id": "ovizatri-theme@ovizatri.prithusanyal.com" }
   },
@@ -38,7 +38,7 @@
       "sidebar_text": "#1C1D20",
       "sidebar_highlight": "#006A4E",
       "sidebar_highlight_text": "#FFFFFF",
-      "ntp_background": "#ECEDEF",
+      "ntp_background": "#D6D8DC",
       "ntp_text": "#1C1D20",
       "focus_outline": "#006A4E"
     },

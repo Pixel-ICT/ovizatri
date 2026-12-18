@@ -56,13 +56,15 @@
   #tabbrowser-tabs {
     --tab-min-width: 90px;
   }
-  .tabbrowser-tab:not([pinned]) {
+  /* Only open tabs ([fadein]): a closing tab loses [fadein] and must be
+     free to shrink, or it stays behind as an empty gap in the row. */
+  .tabbrowser-tab:not([pinned])[fadein] {
     flex: 1 1 0 !important;
     max-width: none !important;
   }
-  /* The active tab is the address field, so it gets more room. */
-  .tabbrowser-tab[selected]:not([pinned]) {
-    flex-grow: 2.5 !important;
+  /* The active tab is the address field, so it gets a little more room. */
+  .tabbrowser-tab[selected]:not([pinned])[fadein] {
+    flex-grow: 1.6 !important;
   }
 
   /* Every tab stays in view, like the reference layout: tabs get narrower,

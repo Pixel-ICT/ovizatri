@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Ovizatri",
   "description": "Ovizatri's new tab page, first-run setup, tab overview and idle-tab unloading.",
-  "version": "1.0",
+  "version": "1.1",
   "browser_specific_settings": {
     "gecko": {
       "id": "ovizatri@ovizatri.prithusanyal.com"

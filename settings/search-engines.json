@@ -1,7 +1,7 @@
 {
   "__comment": "Search engines Ovizatri ships, in first-run picker order. 'from' says where the engine record comes from: 'librewolf' (LibreWolf's config, no partner codes), 'firefox' (Firefox ESR's config, partner codes stripped) or 'ovizatri' (record below).",
-  "default": "ddg",
-  "order": ["ddg", "brave", "startpage", "mojeek", "google", "bing"],
+  "default": "google",
+  "order": ["google", "ddg", "brave", "startpage", "mojeek", "bing"],
   "engines": {
     "ddg":       { "from": "librewolf" },
     "brave":     { "from": "ovizatri" },

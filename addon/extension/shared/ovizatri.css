@@ -7,9 +7,9 @@
   color-scheme: light dark;
   --flag-green: #006A4E;
   --flag-red: #F42A41;
-  --bg: #ECEDEF;
+  --bg: #D6D8DC; /* same silver as the title bar (theme "frame") */
   --surface: #FFFFFF;
-  --surface-hover: #E3E5E8;
+  --surface-hover: #CACDD2;
   --border: #C9CDD2;
   --text: #1C1D20;
   --text-muted: #5F636A;
