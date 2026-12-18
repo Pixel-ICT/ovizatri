@@ -74,3 +74,145 @@ browser.alarms.onAlarm.addListener(async alarm => {
     await browser.tabs.discard(idle.map(t => t.id));
   }
 });
+
+// --- Daily 1971 quotes: fetch new ones from the Ovizatri website ----------------
+// The list that ships with the browser (quotes/quotes.json) always works on its
+// own. Once a day we also download the current list from the Ovizatri website,
+// so new quotes appear without a browser update. The request sends no cookies
+// and no data about the user; it is a plain download of one public file. If it
+// fails or looks wrong, the saved or built-in list is used instead.
+const QUOTES_URL = "https://ovizatri.prithusanyal.com/quotes/quotes.json";
+const QUOTES_MAX_BYTES = 4 * 1024 * 1024;
+const QUOTES_CHECK_MINUTES = 24 * 60;
+
+function validQuotes(data) {
+  if (!data || !Array.isArray(data.quotes) || !data.quotes.length) {
+    return null;
+  }
+  const ok = data.quotes.filter(
+    q =>
+      q &&
+      typeof q.bn === "string" && q.bn.length > 0 && q.bn.length <= 2000 &&
+      typeof q.en === "string" && q.en.length > 0 && q.en.length <= 2000 &&
+      typeof q.source === "string" && q.source.length <= 500
+  );
+  return ok.length ? ok.map(q => ({ bn: q.bn, en: q.en, source: q.source })) : null;
+}
+
+async function updateQuotes() {
+  try {
+    // At most about once a day, also when the browser is restarted often.
+    const { quotesFetched = 0 } = await browser.storage.local.get("quotesFetched");
+    if (Date.now() - quotesFetched < 20 * 60 * 60 * 1000) {
+      return;
+    }
+    const response = await fetch(QUOTES_URL, {
+      credentials: "omit",
+      cache: "no-cache",
+      referrerPolicy: "no-referrer",
+    });
+    if (!response.ok) {
+      return;
+    }
+    const text = await response.text();
+    if (text.length > QUOTES_MAX_BYTES) {
+      return;
+    }
+    const data = JSON.parse(text);
+    const quotes = validQuotes(data);
+    if (quotes) {
+      await browser.storage.local.set({ quotes, quotesFetched: Date.now() });
+    }
+    await updatePictures(data);
+  } catch (e) {
+    // Offline or site down: keep what we have.
+  }
+}
+
+// Pictures: the same file may list pictures ({url, caption, credit}, url
+// relative to the file). We keep the list and download only today's and
+// tomorrow's picture, stored on the device so the new tab page never loads
+// anything from the internet itself.
+const PICTURE_MAX_BYTES = 1024 * 1024;
+const PICTURE_TYPES = ["image/svg+xml", "image/jpeg", "image/png", "image/webp"];
+
+function validPictures(data) {
+  if (!data || !Array.isArray(data.pictures)) {
+    return null;
+  }
+  const out = [];
+  for (const p of data.pictures) {
+    if (!p || typeof p.url !== "string") {
+      continue;
+    }
+    let url;
+    try {
+      url = new URL(p.url, QUOTES_URL);
+    } catch (e) {
+      continue;
+    }
+    if (url.origin !== new URL(QUOTES_URL).origin) {
+      continue; // only pictures from the Ovizatri website
+    }
+    out.push({
+      url: url.href,
+      caption: typeof p.caption === "string" ? p.caption.slice(0, 300) : "",
+      credit: typeof p.credit === "string" ? p.credit.slice(0, 200) : "",
+    });
+  }
+  return out.length ? out : null;
+}
+
+async function fetchPicture(url) {
+  const response = await fetch(url, { credentials: "omit", referrerPolicy: "no-referrer" });
+  const type = (response.headers.get("content-type") || "").split(";")[0].trim();
+  if (!response.ok || !PICTURE_TYPES.includes(type)) {
+    return null;
+  }
+  const blob = await response.blob();
+  if (blob.size > PICTURE_MAX_BYTES) {
+    return null;
+  }
+  if (type === "image/svg+xml") {
+    // Shown with <img>, so scripts in an SVG never run; still refuse obvious ones.
+    const text = await blob.text();
+    if (/<script|\son\w+\s*=|javascript:/i.test(text)) {
+      return null;
+    }
+  }
+  return new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => resolve(null);
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function updatePictures(data) {
+  const pictures = validPictures(data);
+  if (!pictures) {
+    return;
+  }
+  const now = new Date();
+  const day = Math.max(
+    0,
+    Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 0, 1)) / 86400000)
+  );
+  const wanted = [pictures[day % pictures.length].url, pictures[(day + 1) % pictures.length].url];
+  const { pictureCache = {} } = await browser.storage.local.get("pictureCache");
+  const cache = {};
+  for (const url of wanted) {
+    cache[url] = pictureCache[url] || (await fetchPicture(url).catch(() => null));
+    if (!cache[url]) {
+      delete cache[url];
+    }
+  }
+  await browser.storage.local.set({ pictures, pictureCache: cache });
+}
+
+browser.alarms.create("update-quotes", { delayInMinutes: 1, periodInMinutes: QUOTES_CHECK_MINUTES });
+browser.alarms.onAlarm.addListener(alarm => {
+  if (alarm.name === "update-quotes") {
+    updateQuotes();
+  }
+});
