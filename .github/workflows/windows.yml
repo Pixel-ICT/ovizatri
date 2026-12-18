@@ -22,8 +22,10 @@ jobs:
 
       - uses: ./.github/actions/runner-setup
 
-      - name: Rust target for Windows
-        run: rustup target add x86_64-pc-windows-msvc
+      - name: Rust target for Windows, msitools (unpacks the Windows SDK)
+        run: |
+          rustup target add x86_64-pc-windows-msvc
+          sudo apt-get install -y msitools
 
       - name: Prepare source
         run: scripts/prepare.sh
