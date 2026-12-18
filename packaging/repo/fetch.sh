@@ -1,5 +1,6 @@
 #!/bin/sh
-# Publish the newest successful CI packages to the repositories.
+# Publish the newest successful CI packages to the repositories
+# (from build.yml, package.yml or the optimised release.yml, newest wins).
 # Run by ovizatri-fetch.timer on the web server; needs `gh` logged in with
 # read access to the GitHub repository.
 #
@@ -11,7 +12,7 @@ repo=${OVZ_REPO:-Pixel-ICT/ovizatri}
 base=/srv/ovizatri
 state=$base/last-published-run
 latest=""
-for wf in build.yml package.yml; do
+for wf in build.yml package.yml release.yml; do
   gh run list -R "$repo" -w "$wf" -b main -s success -L 1 \
     --json databaseId,createdAt --jq '.[] | "\(.createdAt) \(.databaseId)"' 2>/dev/null
 done | sort | tail -1 > /tmp/ovz-latest || true
