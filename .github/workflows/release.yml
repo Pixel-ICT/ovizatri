@@ -1,0 +1,128 @@
+# Optimised build: PGO (profile-guided optimisation) + LTO (link-time
+# optimisation), Linux x86_64 and ARM64. This is the fast build for users.
+#
+# A PGO build is three steps; each one is its own job so that every job
+# fits in GitHub's 6 hour limit on the free runners:
+#   1. instrument: a build that records which code runs most
+#   2. profile:    run it on Mozilla's training pages (Speedometer 3 etc.)
+#   3. optimise:   the real build, tuned with that profile, plus LTO
+# Then .deb/.rpm packages are made from the optimised tarball.
+#
+# Runs on demand; build.yml stays the quick (unoptimised) test build.
+# First full run (2026-12-18): x86_64 2h20m, ARM64 2h40m in total with a
+# warm compile cache; every job well inside the 6 h limit.
+name: release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OVIZATRI_JOBS: '3'
+  SCCACHE_GHA_ENABLED: 'true'
+
+jobs:
+  instrument:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, runner: ubuntu-24.04 }
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/runner-setup
+      - name: Prepare source (prepare.sh)
+        run: scripts/prepare.sh
+      - uses: mozilla-actions/sccache-action@v0.0.11
+        with:
+          disable_annotations: true
+      - name: Instrumented build (build.sh --pgo-generate)
+        run: |
+          scripts/build.sh --arch ${{ matrix.arch }} --pgo-generate
+          sccache --start-server || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instrumented-${{ matrix.arch }}
+          path: dist/ovizatri-instrumented.${{ matrix.arch }}.tar.xz
+          retention-days: 3
+
+  profile:
+    needs: instrument
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, runner: ubuntu-24.04 }
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/runner-setup
+      - name: Prepare source (prepare.sh)
+        run: scripts/prepare.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: instrumented-${{ matrix.arch }}
+          path: instr
+      - name: Profile run (pgo-profile.sh)
+        run: |
+          # Let the browser's sandbox work as on a normal desktop (Ubuntu
+          # 24.04 runners block unprivileged user namespaces by default).
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          xvfb-run -a -s "-screen 0 1920x1080x24" scripts/pgo-profile.sh instr/ovizatri-instrumented.${{ matrix.arch }}.tar.xz pgo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: profile-${{ matrix.arch }}
+          path: pgo
+          retention-days: 7
+
+  optimise:
+    needs: profile
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, runner: ubuntu-24.04 }
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/runner-setup
+      - name: Prepare source (prepare.sh)
+        run: scripts/prepare.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: profile-${{ matrix.arch }}
+          path: pgo
+      - uses: mozilla-actions/sccache-action@v0.0.11
+        with:
+          disable_annotations: true
+      - name: Optimised build, PGO + LTO (build.sh --pgo-use)
+        run: |
+          scripts/build.sh --arch ${{ matrix.arch }} --pgo-use pgo
+          sccache --start-server || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ovizatri-${{ matrix.arch }}-tarball
+          path: |
+            dist/*.tar.xz
+            dist/*.sha256
+          retention-days: 14
+      - name: Packages (package.sh)
+        run: scripts/package.sh ${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ovizatri-${{ matrix.arch }}-packages
+          path: |
+            dist/*.deb
+            dist/*.rpm
+            dist/SHA256SUMS-*
+          retention-days: 14
