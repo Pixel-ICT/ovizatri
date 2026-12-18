@@ -7,7 +7,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 set -eu
-repo=${OVZ_REPO:-prithuzserver-glitch/ovizatri}
+repo=${OVZ_REPO:-Pixel-ICT/ovizatri}
 base=/srv/ovizatri
 state=$base/last-published-run
 latest=""
