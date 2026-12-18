@@ -34,7 +34,9 @@ const OVIZATRI_MESSAGES = {
     "overviewClose": "Close tab",
     "overviewNewTab": "New tab",
     "overviewCount": "$1 tabs",
-    "overviewUnloaded": "Unloaded to save memory"
+    "overviewUnloaded": "Unloaded to save memory",
+    "updateTitle": "A new Ovizatri is ready",
+    "updateBody": "Version $1 is available. Click here to download it; your bookmarks and settings stay."
   },
   "bn": {
     "extName": "অভিযাত্রী",
@@ -60,7 +62,9 @@ const OVIZATRI_MESSAGES = {
     "overviewClose": "ট্যাব বন্ধ করুন",
     "overviewNewTab": "নতুন ট্যাব",
     "overviewCount": "$1টি ট্যাব",
-    "overviewUnloaded": "মেমরি বাঁচাতে আনলোড করা"
+    "overviewUnloaded": "মেমরি বাঁচাতে আনলোড করা",
+    "updateTitle": "নতুন Ovizatri এসেছে",
+    "updateBody": "সংস্করণ $1 পাওয়া যাচ্ছে। ডাউনলোড করতে এখানে ক্লিক করুন; আপনার বুকমার্ক ও সেটিংস থেকে যাবে।"
   }
 };
 

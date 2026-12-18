@@ -16,6 +16,11 @@ zip=$(ls "$IN"/ovizatri-*.win64.zip | head -n 1)
 exe=$(ls "$IN"/ovizatri-*.win64.installer.exe | head -n 1)
 ( cd "$IN" && sha256sum -c SHA256SUMS-win64 )
 ver=$(basename "$zip" .win64.zip); ver=${ver#ovizatri-}
+# BuildID of this build (the browser compares it with its own).
+bid=$(python3 -I -c 'import sys,zipfile,re
+z=zipfile.ZipFile(sys.argv[1])
+n=[x for x in z.namelist() if x.endswith("/application.ini")][0]
+print(re.search(r"^BuildID=([0-9]{14})", z.read(n).decode(), re.M).group(1))' "$zip" 2>/dev/null || echo "")
 SETUP="Ovizatri-$ver-$L-setup-win64.exe"
 PORT="Ovizatri-$ver-$L-portable-win64.zip"
 
@@ -33,7 +38,7 @@ now=$(date -u '+%Y-%m-%d %H:%M UTC')
 
 # Update notice feed for the browser (see the Windows updates plan).
 cat > "$WWW/latest.json.tmp" <<EOF
-{"version": "$ver", "label": "$L", "date": "$now",
+{"version": "$ver", "label": "$L", "buildID": "$bid", "date": "$now",
  "installer": "https://ovizatri.prithusanyal.com/windows/$SETUP",
  "portable": "https://ovizatri.prithusanyal.com/windows/$PORT",
  "sha256": {"installer": "$(sum "$SETUP")", "portable": "$(sum "$PORT")"}}
@@ -52,7 +57,7 @@ cat > "$WWW/index.html" <<EOF
 <p><a href="$SETUP"><b>Download the installer</b></a> ($(size "$SETUP") MB) &nbsp;·&nbsp; <a href="$PORT">Portable zip</a> ($(size "$PORT") MB, runs without installing: unzip it and open <code>ovizatri.exe</code>)</p>
 <h2>"Windows protected your PC"</h2>
 <p>This test version is not code-signed yet, so Windows shows a blue warning the first time you open it. Click <b>More info</b>, then <b>Run anyway</b>.</p>
-<p>Updates: open this page again for a newer test version. The installer keeps your bookmarks, passwords and settings.</p>
+<p>Updates: Ovizatri checks this page once a day and shows a notice when a newer version is ready. Installing it keeps your bookmarks, passwords and settings.</p>
 <p class="note">Check the download: <a href="SHA256SUMS-$L.txt">SHA-256 checksums</a>.</p>
 </div>
 <div class="bn" lang="bn">
@@ -61,7 +66,7 @@ cat > "$WWW/index.html" <<EOF
 <p><a href="$SETUP"><b>ইনস্টলার ডাউনলোড করুন</b></a> ($(size "$SETUP") MB) &nbsp;·&nbsp; <a href="$PORT">পোর্টেবল zip</a> ($(size "$PORT") MB, ইনস্টল ছাড়াই চলে: আনজিপ করে <code>ovizatri.exe</code> খুলুন)</p>
 <h2>"Windows protected your PC"</h2>
 <p>এই পরীক্ষামূলক সংস্করণে এখনো কোড-সাইন নেই, তাই প্রথমবার খুললে উইন্ডোজ একটি নীল সতর্কবার্তা দেখায়। <b>More info</b>, তারপর <b>Run anyway</b> চাপুন।</p>
-<p>আপডেট: নতুন সংস্করণের জন্য এই পাতাটি আবার খুলুন। ইনস্টলার আপনার বুকমার্ক, পাসওয়ার্ড ও সেটিংস রেখে দেয়।</p>
+<p>আপডেট: Ovizatri দিনে একবার এই পাতা দেখে এবং নতুন সংস্করণ এলে জানিয়ে দেয়। নতুনটি ইনস্টল করলে আপনার বুকমার্ক, পাসওয়ার্ড ও সেটিংস থেকে যায়।</p>
 </div>
 <p class="note"><a href="/help/">Help</a> · <a href="/contact/">Contact</a> · <a href="/credits/">Credits</a> · <a href="https://github.com/Pixel-ICT/ovizatri">Source</a></p>
 </body></html>

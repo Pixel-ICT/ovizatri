@@ -216,3 +216,58 @@ browser.alarms.onAlarm.addListener(alarm => {
     updateQuotes();
   }
 });
+
+// --- Windows: tell the user when a newer Ovizatri is available ------------------
+// Windows has no package manager updates yet, so once a day we read one public
+// file from the Ovizatri website (no cookies, no data about the user). If it
+// names a newer build, a notification offers the download page.
+const WIN_LATEST_URL = "https://ovizatri.prithusanyal.com/windows/latest.json";
+const WIN_DOWNLOAD_PAGE = "https://ovizatri.prithusanyal.com/windows/";
+
+async function checkWindowsUpdate() {
+  try {
+    if ((await browser.runtime.getPlatformInfo()).os !== "win") {
+      return;
+    }
+    const { buildID } = await browser.runtime.getBrowserInfo();
+    const response = await fetch(WIN_LATEST_URL, {
+      credentials: "omit",
+      cache: "no-cache",
+      referrerPolicy: "no-referrer",
+    });
+    if (!response.ok) {
+      return;
+    }
+    const latest = await response.json();
+    if (
+      typeof latest.buildID !== "string" ||
+      !/^[0-9]{14}$/.test(latest.buildID) ||
+      latest.buildID <= buildID
+    ) {
+      return;
+    }
+    const label = [latest.version, latest.label]
+      .filter(v => typeof v === "string" && /^[0-9A-Za-z.~-]{1,20}$/.test(v))
+      .join(" ");
+    await browser.notifications.create("ovizatri-update", {
+      type: "basic",
+      iconUrl: "icons/ovizatri-64.png",
+      title: ovzMessage("updateTitle"),
+      message: ovzMessage("updateBody", label),
+    });
+  } catch (e) {
+    // Offline or site down: try again tomorrow.
+  }
+}
+
+browser.notifications.onClicked.addListener(id => {
+  if (id === "ovizatri-update") {
+    browser.tabs.create({ url: WIN_DOWNLOAD_PAGE, active: true });
+  }
+});
+browser.alarms.create("windows-update", { delayInMinutes: 3, periodInMinutes: 24 * 60 });
+browser.alarms.onAlarm.addListener(alarm => {
+  if (alarm.name === "windows-update") {
+    checkWindowsUpdate();
+  }
+});
