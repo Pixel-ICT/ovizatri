@@ -334,4 +334,28 @@ sub(xre, '".librewolf"', '".ovizatri"', count="any")
 sub(xre, '"LibreWolf"', '"Ovizatri"', count="any")
 sub(xre, "share/librewolf/extensions", "share/ovizatri/extensions", count="any")
 
+# ---------------------------------------------------------------------------
+# 6. Windows file properties (Explorer: Properties > Details) of ovizatri.exe
+#    and its DLLs. module.ver is Latin-1, so edit it as bytes, ASCII only.
+# ---------------------------------------------------------------------------
+ver = "browser/app/module.ver"
+with open(ver, "rb") as f:
+    data = f.read()
+lines = []
+for line in data.split(b"\n"):
+    if line.startswith(b"WIN32_MODULE_COMPANYNAME="):
+        line = b"WIN32_MODULE_COMPANYNAME=Pixel-ICT"
+    elif line.startswith(b"WIN32_MODULE_COPYRIGHT="):
+        line = (b"WIN32_MODULE_COPYRIGHT=Pixel-ICT and the Firefox and Mozilla "
+                b"developers; available under the MPL 2 license.")
+    elif line.startswith(b"WIN32_MODULE_TRADEMARKS="):
+        line = b"WIN32_MODULE_TRADEMARKS=Ovizatri is built on Firefox by Mozilla."
+    lines.append(line)
+new = b"\n".join(lines)
+if b"Pixel-ICT" not in new or b"Mozilla Corporation" in new:
+    sys.exit(f"rebrand: {ver}: company name not found")
+with open(ver, "wb") as f:
+    f.write(new)
+changed.append(ver)
+
 print(f"rebrand: {len(set(changed))} files changed")

@@ -102,8 +102,11 @@ jobs:
           $g = [System.Drawing.Graphics]::FromImage($bmp)
           $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
           $bmp.Save("$pwd\shots\window.png")
-          if ($p.HasExited) { throw "Ovizatri exited early with code $($p.ExitCode)" }
-          Get-Process ovizatri | Format-Table Id, WorkingSet64, CPU
+          # ovizatri.exe starts the browser as a child process and exits,
+          # so check that a browser process is still running.
+          $running = Get-Process ovizatri -ErrorAction SilentlyContinue
+          if (-not $running) { throw "Ovizatri is not running after 40 s" }
+          $running | Format-Table Id, WorkingSet64, CPU
           Stop-Process -Name ovizatri -Force
 
       - name: Portable zip starts too
