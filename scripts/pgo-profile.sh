@@ -39,7 +39,9 @@ binary=$(echo "$app"/*/ovizatri)
 # profileserver.py writes *.profraw into the current directory and
 # merges them into merged.profdata there.
 rm -f ./*.profraw merged.profdata
-UPLOAD_PATH="$out" JARLOG_FILE="$out/en-US.log" LLVM_PROFDATA="$llvm_profdata" \
+# MOZ_FETCHES_DIR: where profileserver.py looks for minidump-stackwalk
+# (mach bootstrap puts it in ~/.mozbuild) to explain a crash.
+MOZ_FETCHES_DIR="$HOME/.mozbuild" UPLOAD_PATH="$out" JARLOG_FILE="$out/en-US.log" LLVM_PROFDATA="$llvm_profdata" \
   ./mach python build/pgo/profileserver.py --binary "$binary"
 
 mv merged.profdata "$out/"

@@ -25,3 +25,14 @@ runs:
       run: |
         sudo apt-get update
         sudo apt-get install -y patch rpm dpkg-dev python3-venv libdbus-glib-1-dev xvfb
+    # Use the Rust version Mozilla builds this ESR with (1.94.1, LLVM 21,
+    # same as the clang that mach bootstrap downloads). PGO and cross-language
+    # LTO mix Rust and C++ code in one program, which only works when both use
+    # the same LLVM: with the runner's newer Rust the PGO test build crashed
+    # at start-up.
+    - name: Rust 1.94.1 (matches Mozilla's ESR toolchain)
+      shell: bash
+      run: |
+        rustup toolchain install 1.94.1 --profile minimal --target wasm32-wasip1
+        rustup default 1.94.1
+        rustc -vV
