@@ -26,3 +26,15 @@ right-wing writers; political voices only Bangabandhu Sheikh Mujibur Rahman and
 the left parties; poets and songwriters welcome. Public domain or permitted
 texts only; anything unclear stays `review`. Translations are Ovizatri's own
 unless the source says otherwise.
+
+## Copyright check per source
+
+- Author died more than 60 years ago AND the work was first published more
+  than 60 years ago (Bangladesh and India both protect posthumous works for 60
+  years from first publication). Example: Sukanta's "Aprocholito Rochona"
+  (first printed in Sukanta Samagra, 1967) stays out until 2028.
+- Tagore, Jibanananda's "Ruposhi Bangla" (1957), Sukanta's Chharpatra (1948),
+  Purbabhash and Ghum Nei (1950), Mithekora (1951), Michael Madhusudan: public domain.
+- Nazrul (died 1976): protected until 2037, not used.
+- Bangabandhu speeches and the "Dolilpotro" volumes (Ministry of Information,
+  1982): status "review", ship only after Prithu decides.
