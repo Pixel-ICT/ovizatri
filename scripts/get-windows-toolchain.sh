@@ -50,7 +50,7 @@ print(f"url='{url}' sha='{sha}' ver='{ver}'")
 PY
 )"
   tmp=$(mktemp -d)
-  curl -qfsSL --proto =https --tlsv1.2 -o "$tmp/redist.zip" "$url"
+  curl -qfsSL --http1.1 --retry 4 --retry-all-errors --proto =https --tlsv1.2 -o "$tmp/redist.zip" "$url"
   printf '%s  %s\n' "$sha" "$tmp/redist.zip" | sha256sum -c -
   (cd "$tmp" && unzip -q redist.zip "MSIX/win10-x64/Microsoft.WindowsAppRuntime.${ver}.msix" \
      && unzip -q -o "MSIX/win10-x64/Microsoft.WindowsAppRuntime.${ver}.msix" -d msix)
