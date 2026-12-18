@@ -57,6 +57,9 @@ if [ "$arch" = win64 ]; then
   appsdk=${MOZ_WINDOWS_APP_SDK_DIR:-$HOME/.mozbuild/winappsdk-x86_64-pc-windows-msvc}
   cat >> mozconfig <<MOZ
 ac_add_options --target=x86_64-pc-windows-msvc
+# Let configure download Mozilla's public Windows build tools (wine, NSIS,
+# 7-Zip, UPX, dxc, ...); bootstrap is off by default outside mozilla-central.
+ac_add_options --enable-bootstrap
 export WINSYSROOT=$winsysroot
 export MOZ_WINDOWS_APP_SDK_DIR=$appsdk
 MOZ
