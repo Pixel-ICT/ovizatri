@@ -11,7 +11,7 @@ body {
 
 main {
   width: min(680px, 92vw);
-  margin-top: 16vh;
+  margin: 6vh 0 40px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -88,8 +88,9 @@ main {
   color: var(--text-muted);
 }
 
+/* The daily 1971 quote sits at the very top, above logo, search and sites. */
 #quote {
-  margin: auto 0 32px;
+  margin: 24px 0 0;
   width: min(900px, 94vw);
   display: flex;
   background: var(--surface);
