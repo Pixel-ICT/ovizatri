@@ -37,7 +37,7 @@ def two(en, bn):
 
 
 os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
-for a in ("style.css", "lang.js"):
+for a in ("style.css", "lang.js", "logo.png", "favicon.png"):
     shutil.copy(os.path.join(HERE, "assets", a), os.path.join(OUT, "assets", a))
 
 # ---------------- Help ----------------
