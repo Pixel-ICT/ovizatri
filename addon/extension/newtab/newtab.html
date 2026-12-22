@@ -12,21 +12,6 @@
   <link rel="stylesheet" href="newtab.css">
 </head>
 <body>
-  <main>
-    <img class="logo" src="../icons/mark.svg" alt="" width="72" height="72">
-
-    <form id="search" role="search">
-      <img id="engine-icon" alt="" width="20" height="20" hidden>
-      <input id="q" type="search" name="q" autocomplete="off" autofocus
-             data-i18n-placeholder="searchPlaceholder" data-i18n-aria-label="searchPlaceholder">
-    </form>
-
-    <section id="top-sites" aria-labelledby="top-sites-label">
-      <h2 id="top-sites-label" class="visually-hidden" data-i18n="topSitesLabel">Top sites</h2>
-      <ul id="sites"></ul>
-    </section>
-  </main>
-
   <figure id="quote" hidden>
     <div class="quote-picture" hidden>
       <img alt="">
@@ -41,6 +26,21 @@
       <p class="quote-source"></p>
     </div>
   </figure>
+
+  <main>
+    <img class="logo" src="../icons/mark.svg" alt="" width="72" height="72">
+
+    <form id="search" role="search">
+      <img id="engine-icon" alt="" width="20" height="20" hidden>
+      <input id="q" type="search" name="q" autocomplete="off" autofocus
+             data-i18n-placeholder="searchPlaceholder" data-i18n-aria-label="searchPlaceholder">
+    </form>
+
+    <section id="top-sites" aria-labelledby="top-sites-label">
+      <h2 id="top-sites-label" class="visually-hidden" data-i18n="topSitesLabel">Top sites</h2>
+      <ul id="sites"></ul>
+    </section>
+  </main>
 
   <script src="../shared/messages.js"></script>
   <script src="../shared/i18n.js"></script>

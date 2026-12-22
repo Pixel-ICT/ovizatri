@@ -2,18 +2,50 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ovizatri (অভিযাত্রী) browser</title>
 <style>body{font-family:system-ui,"Noto Sans Bengali",sans-serif;background:#F7F2E8;color:#222;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.5}
-h1{color:#006A4E}h2{color:#F42A41;font-size:1.1rem}pre{background:#fff;border:1px solid #ddd;border-radius:8px;padding:.8rem;overflow-x:auto;font-size:.85rem}</style></head>
+h1{color:#006A4E}h2{color:#F42A41;font-size:1.1rem}h3{color:#006A4E;font-size:1rem;margin-bottom:.2rem}pre{background:#fff;border:1px solid #ddd;border-radius:8px;padding:.8rem;overflow-x:auto;font-size:.85rem}
+.platforms{display:flex;flex-direction:column}
+.platform{background:#fffdf8;border:1px solid #e4dccb;border-radius:12px;padding:.2rem 1rem 1rem;margin:0 0 1.2rem}
+.platform>h2{font-size:1.35rem;color:#006A4E}
+.button{display:inline-block;background:#006A4E;color:#fff;text-decoration:none;font-weight:600;padding:.75rem 1.3rem;border-radius:10px;font-size:1.05rem}
+.small{font-size:.85rem;color:#555}ol{padding-left:1.3rem}ol li{margin:.3rem 0}code{word-break:break-all}h3.os{color:#F42A41}
+@media (max-width:700px){#android{order:-1}}</style></head>
 <body>
 <h1>Ovizatri <span lang="bn">অভিযাত্রী</span></h1>
 <p>A light, private web browser. <span lang="bn">হালকা। দ্রুত। নিরাপদ।</span></p>
 <p><strong>Alpha:</strong> for testing only.</p>
-<h2>Fedora (dnf)</h2>
+<div class="platforms">
+<section class="platform" id="linux">
+<h2>Linux (Fedora, Ubuntu, Debian)</h2>
+<h3 class="os">Fedora (dnf)</h3>
 <pre>sudo curl -fsSLo /etc/yum.repos.d/ovizatri.repo https://ovizatri.prithusanyal.com/ovizatri.repo
 sudo dnf install ovizatri</pre>
-<h2>Ubuntu / Debian (apt)</h2>
+<h3 class="os">Ubuntu / Debian (apt)</h3>
 <pre>curl -fsSL https://ovizatri.prithusanyal.com/ovizatri.asc | sudo gpg --dearmor -o /usr/share/keyrings/ovizatri.gpg
 echo "deb [signed-by=/usr/share/keyrings/ovizatri.gpg] https://ovizatri.prithusanyal.com/deb stable main" | sudo tee /etc/apt/sources.list.d/ovizatri.list
 sudo apt update &amp;&amp; sudo apt install ovizatri</pre>
 <p>After that, Ovizatri updates come with your normal system updates.</p>
-<p>Signing key fingerprint: <code>1C57 599C E898 B0F7 D795 7CE2 17D5 3BCD F264 C6C7</code></p>
+<p class="small">Signing key fingerprint: <code>1C57 599C E898 B0F7 D795 7CE2 17D5 3BCD F264 C6C7</code></p>
+</section>
+<section class="platform" id="android">
+<h2>Android <span lang="bn">অ্যান্ড্রয়েড</span></h2>
+<p><a class="button" href="/android/ovizatri-arm64.apk">Download for Android</a></p>
+<p class="small">For 64-bit Android phones (almost all phones from the last 8 years), Android 8 or newer. About 175 MB.</p>
+<h3>Install</h3>
+<ol>
+<li>Tap <b>Download for Android</b>.</li>
+<li>Open the downloaded file. If your phone asks, allow your browser (or Files app) to install apps.</li>
+<li>Tap <b>Install</b>, then <b>Open</b>.</li>
+</ol>
+<p>Updates come inside the app: <b>Settings → Ovizatri settings → Updates</b>.</p>
+<h3 lang="bn">ইনস্টল করুন</h3>
+<ol lang="bn">
+<li><b>Download for Android</b> চাপুন।</li>
+<li>ডাউনলোড হওয়া ফাইলটি খুলুন। ফোন জিজ্ঞেস করলে আপনার ব্রাউজার (বা Files অ্যাপ)-কে অ্যাপ ইনস্টল করার অনুমতি দিন।</li>
+<li><b>Install</b>, তারপর <b>Open</b> চাপুন।</li>
+</ol>
+<p lang="bn">আপডেট অ্যাপের ভেতরেই আসে: <b>Settings → Ovizatri settings → Updates</b>।</p>
+<p class="small">Signing certificate (SHA-256): <code>63:11:71:9E:43:7C:26:A4:3E:C9:04:9C:B2:A2:56:86:91:86:35:74:59:64:DC:E5:AC:B0:2A:7D:46:03:AA:68</code></p>
+</section>
+</div>
+<script>if(/Android/i.test(navigator.userAgent)){var a=document.getElementById("android");a.parentNode.insertBefore(a,a.parentNode.firstChild);}</script>
 </body></html>
