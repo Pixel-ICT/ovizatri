@@ -30,6 +30,9 @@ for pair in "$exe:$SETUP" "$zip:$PORT"; do
   cp "$src" "$NC/$dst"
 done
 ( cd "$WWW" && sha256sum "$SETUP" "$PORT" > "SHA256SUMS-$L.txt" )
+# Stable names that always mean "newest" (the home page links to these).
+ln -f "$WWW/$SETUP" "$WWW/ovizatri-setup-win64.exe.tmp" && mv -f "$WWW/ovizatri-setup-win64.exe.tmp" "$WWW/ovizatri-setup-win64.exe"
+ln -f "$WWW/$PORT" "$WWW/ovizatri-portable-win64.zip.tmp" && mv -f "$WWW/ovizatri-portable-win64.zip.tmp" "$WWW/ovizatri-portable-win64.zip"
 chmod 644 "$WWW"/*
 
 size() { du -m "$WWW/$1" | cut -f1; }
