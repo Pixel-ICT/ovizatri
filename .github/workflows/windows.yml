@@ -71,19 +71,31 @@ jobs:
           name: ovizatri-win64
           path: dist
 
-      - name: Silent install
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+          sparse-checkout: packaging/windows
+
+      # What a person sees: double-click the installer and click through
+      # the wizard (Next, Install, Finish), with a screenshot of each page.
+      - name: Installer wizard (click-through, screenshots)
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem dist\*.installer.exe | Select-Object -First 1
+          ./repo/packaging/windows/installer-ui-test.ps1 $exe.FullName "$pwd\shots"
+          Get-Process ovizatri -ErrorAction SilentlyContinue | Stop-Process -Force
+          (Get-Item "$env:ProgramFiles\Ovizatri\ovizatri.exe").VersionInfo | Format-List ProductName,CompanyName,ProductVersion,FileDescription
+
+      - name: Silent install over it (/S, as an update would)
         shell: pwsh
         run: |
           $exe = Get-ChildItem dist\*.installer.exe | Select-Object -First 1
           Start-Process $exe.FullName -ArgumentList '/S' -Wait
-          Get-ChildItem "$env:ProgramFiles\Ovizatri" | Select-Object -First 15
           if (-not (Test-Path "$env:ProgramFiles\Ovizatri\ovizatri.exe")) { throw "ovizatri.exe not installed" }
-          (Get-Item "$env:ProgramFiles\Ovizatri\ovizatri.exe").VersionInfo | Format-List ProductName,CompanyName,ProductVersion,FileDescription
 
       - name: Headless start (page screenshot)
         shell: pwsh
         run: |
-          New-Item -ItemType Directory shots -Force | Out-Null
           $p = Start-Process "$env:ProgramFiles\Ovizatri\ovizatri.exe" -PassThru -ArgumentList @(
             '--headless', '--no-remote', '--profile', "$env:RUNNER_TEMP\p1",
             '--screenshot', "$pwd\shots\headless-about.png", '--window-size=1280,800', 'about:license')
