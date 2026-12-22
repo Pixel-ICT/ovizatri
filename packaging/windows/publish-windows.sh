@@ -51,8 +51,8 @@ python3 -m json.tool "$WWW/latest.json.tmp" > /dev/null && mv "$WWW/latest.json.
 cat > "$WWW/index.html" <<EOF
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Windows · Ovizatri</title><link rel="stylesheet" href="/assets/style.css"><script src="/assets/lang.js"></script></head>
-<body><nav><a href="/">Ovizatri <span lang="bn">অভিযাত্রী</span></a>
+<title>Windows · Ovizatri</title><link rel="stylesheet" href="/assets/style.css"><link rel="icon" href="/assets/favicon.png"><script src="/assets/lang.js"></script></head>
+<body><nav><a href="/"><img src="/assets/logo.png" alt="" width="40" height="40" style="vertical-align:middle;margin-right:.4rem">Ovizatri <span lang="bn">অভিযাত্রী</span></a>
 <span class="lang"><button data-l="en">English</button> <button data-l="bn">বাংলা</button></span></nav>
 <div class="en">
 <h1>Ovizatri for Windows (test version)</h1>
