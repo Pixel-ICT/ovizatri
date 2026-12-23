@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ovizatri (অভিযাত্রী) browser</title>
+<link rel="icon" href="/assets/favicon.png"><title>Ovizatri (অভিযাত্রী) browser</title>
 <style>body{font-family:system-ui,"Noto Sans Bengali",sans-serif;background:#F7F2E8;color:#222;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.5}
 h1{color:#006A4E}h2{color:#F42A41;font-size:1.1rem}h3{color:#006A4E;font-size:1rem;margin-bottom:.2rem}pre{background:#fff;border:1px solid #ddd;border-radius:8px;padding:.8rem;overflow-x:auto;font-size:.85rem}
 .platforms{display:flex;flex-direction:column}
@@ -10,7 +10,7 @@ h1{color:#006A4E}h2{color:#F42A41;font-size:1.1rem}h3{color:#006A4E;font-size:1r
 .small{font-size:.85rem;color:#555}ol{padding-left:1.3rem}ol li{margin:.3rem 0}code{word-break:break-all}h3.os{color:#F42A41}
 @media (max-width:700px){#android{order:-1}}</style></head>
 <body>
-<h1>Ovizatri <span lang="bn">অভিযাত্রী</span></h1>
+<h1><img src="/assets/logo.png" alt="Ovizatri logo" width="72" height="72" style="vertical-align:middle;margin-right:.5rem">Ovizatri <span lang="bn">অভিযাত্রী</span></h1>
 <p>A light, private web browser. <span lang="bn">হালকা। দ্রুত। নিরাপদ।</span></p>
 <p><strong>Alpha:</strong> for testing only.</p>
 <div class="platforms">
@@ -25,6 +25,27 @@ echo "deb [signed-by=/usr/share/keyrings/ovizatri.gpg] https://ovizatri.prithusa
 sudo apt update &amp;&amp; sudo apt install ovizatri</pre>
 <p>After that, Ovizatri updates come with your normal system updates.</p>
 <p class="small">Signing key fingerprint: <code>1C57 599C E898 B0F7 D795 7CE2 17D5 3BCD F264 C6C7</code></p>
+</section>
+<section class="platform" id="windows">
+<h2>Windows <span lang="bn">উইন্ডোজ</span></h2>
+<p><a class="button" href="/windows/ovizatri-setup-win64.exe">Download for Windows</a></p>
+<p class="small">For 64-bit Windows 10 and 11. About 85 MB. Test version, not signed yet. <a href="/windows/">Portable zip, older versions and checksums</a>.</p>
+<h3>Install</h3>
+<ol>
+<li>Click <b>Download for Windows</b> and open the downloaded file.</li>
+<li>Windows may show a blue box <b>"Windows protected your PC"</b>. Click <b>More info</b>, then <b>Run anyway</b>. (This appears because the installer is not signed yet.)</li>
+<li>If Windows asks whether the app may make changes, click <b>Yes</b>.</li>
+<li>In the Ovizatri Setup window, click <b>Next</b>, <b>Next</b>, <b>Install</b> and <b>Finish</b>.</li>
+</ol>
+<p>When a newer version is out, Ovizatri shows a notice. Download it from this page and install it over the old one; your bookmarks and settings stay.</p>
+<h3 lang="bn">ইনস্টল করুন</h3>
+<ol lang="bn">
+<li><b>Download for Windows</b> চাপুন এবং ডাউনলোড হওয়া ফাইলটি খুলুন।</li>
+<li>উইন্ডোজ একটি নীল বাক্স দেখাতে পারে: <b>"Windows protected your PC"</b>। <b>More info</b> চাপুন, তারপর <b>Run anyway</b> চাপুন। (ইনস্টলারটি এখনো সাইন করা হয়নি বলে এটি দেখা যায়।)</li>
+<li>অ্যাপটি পরিবর্তন করতে পারবে কিনা জিজ্ঞেস করলে <b>Yes</b> চাপুন।</li>
+<li>Ovizatri Setup উইন্ডোতে <b>Next</b>, <b>Next</b>, <b>Install</b> এবং <b>Finish</b> চাপুন।</li>
+</ol>
+<p lang="bn">নতুন সংস্করণ এলে Ovizatri একটি বার্তা দেখাবে। এই পাতা থেকে নামিয়ে পুরনোটির উপর ইনস্টল করুন; আপনার বুকমার্ক ও সেটিংস থেকে যাবে।</p>
 </section>
 <section class="platform" id="android">
 <h2>Android <span lang="bn">অ্যান্ড্রয়েড</span></h2>
@@ -47,5 +68,5 @@ sudo apt update &amp;&amp; sudo apt install ovizatri</pre>
 <p class="small">Signing certificate (SHA-256): <code>63:11:71:9E:43:7C:26:A4:3E:C9:04:9C:B2:A2:56:86:91:86:35:74:59:64:DC:E5:AC:B0:2A:7D:46:03:AA:68</code></p>
 </section>
 </div>
-<script>if(/Android/i.test(navigator.userAgent)){var a=document.getElementById("android");a.parentNode.insertBefore(a,a.parentNode.firstChild);}</script>
+<script>var ua=navigator.userAgent,f=/Android/i.test(ua)?"android":(/Windows/i.test(ua)?"windows":null);if(f){var a=document.getElementById(f);a.parentNode.insertBefore(a,a.parentNode.firstChild);}</script>
 </body></html>

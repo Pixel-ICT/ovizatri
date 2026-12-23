@@ -21,7 +21,7 @@ HEAD = '''<!DOCTYPE html>
 <body><nav><a href="/">Ovizatri <span lang="bn">অভিযাত্রী</span></a>
 <span class="lang"><button data-l="en">English</button> <button data-l="bn">বাংলা</button></span></nav>
 '''
-FOOT = '''<p class="note"><span class="en"><a href="/help/">Help</a> · <a href="/feedback/">Report a problem</a> · <a href="/terms/">Terms of Use</a> · <a href="/privacy/">Privacy Notice</a> · <a href="/credits/">Credits</a> · <a href="/contact/">Contact</a> · <a href="/impressum/">Impressum</a><br>Ovizatri is published by Pixel-ICT and developed by Prithu Sanyal. <a href="https://github.com/Pixel-ICT/ovizatri">Source code</a></span><span class="bn" lang="bn"><a href="/help/">সাহায্য</a> · <a href="/feedback/">সমস্যা জানান</a> · <a href="/terms/">ব্যবহারের শর্তাবলি</a> · <a href="/privacy/">গোপনীয়তা নীতি</a> · <a href="/credits/">কৃতজ্ঞতা</a> · <a href="/contact/">যোগাযোগ</a> · <a href="/impressum/">Impressum</a><br>Ovizatri প্রকাশ করেছে Pixel-ICT, তৈরি করেছেন পৃথু সান্যাল। <a href="https://github.com/Pixel-ICT/ovizatri">সোর্স কোড</a></span></p>
+FOOT = '''<p class="note"><span class="en"><a href="/help/">Help</a> · <a href="/feedback/">Report a problem</a> · <a href="/terms/">Terms of Use</a> · <a href="/privacy/">Privacy Notice</a> · <a href="/credits/">Credits</a> · <a href="/contact/">Contact</a> · <a href="/impressum/">Impressum</a><br>Ovizatri is published by Pixel-ICT and developed by Prithu Sanyal. <a href="https://github.com/Pixel-ICT/ovizatri">Source code</a></span><span class="bn" lang="bn"><a href="/help/">সাহায্য</a> · <a href="/feedback/">সমস্যা জানান</a> · <a href="/terms/">ব্যবহারের শর্তাবলি</a> · <a href="/privacy/">গোপনীয়তা নীতি</a> · <a href="/credits/">কৃতজ্ঞতা</a> · <a href="/contact/">যোগাযোগ</a> · <a href="/impressum/">Impressum</a><br>Ovizatri প্রকাশ করেছে Pixel-ICT, তৈরি করেছেন পৃথু স্যন্যাল। <a href="https://github.com/Pixel-ICT/ovizatri">সোর্স কোড</a></span></p>
 </body></html>
 '''
 
@@ -37,7 +37,7 @@ def two(en, bn):
 
 
 os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
-for a in ("style.css", "lang.js"):
+for a in ("style.css", "lang.js", "logo.png", "favicon.png"):
     shutil.copy(os.path.join(HERE, "assets", a), os.path.join(OUT, "assets", a))
 
 # ---------------- Help ----------------
@@ -118,7 +118,7 @@ page("feedback", "Report a problem", two(
 
 # ---------------- Privacy ----------------
 ADDR_EN = 'Prithu Sanyal (Pixel-ICT), Josef-Schregel-Str. 38, 52349 Düren, Germany, e-mail <a href="mailto:mail@prithusanyal.com">mail@prithusanyal.com</a>'
-ADDR_BN = 'পৃথু সান্যাল (Pixel-ICT), Josef-Schregel-Str. 38, 52349 Düren, জার্মানি, ই-মেইল <a href="mailto:mail@prithusanyal.com">mail@prithusanyal.com</a>'
+ADDR_BN = 'পৃথু স্যন্যাল (Pixel-ICT), Josef-Schregel-Str. 38, 52349 Düren, জার্মানি, ই-মেইল <a href="mailto:mail@prithusanyal.com">mail@prithusanyal.com</a>'
 AI_EN = ''
 AI_BN = ''
 page("privacy", "Privacy Notice", two(
@@ -171,7 +171,7 @@ page("terms", "Terms of Use", two(
 <h2>নাম ও লোগো</h2><p>Ovizatri (অভিযাত্রী) নাম ও লোগো এই ব্রাউজারকে চেনায়। কোড বদলে নিজের সংস্করণ বিতরণ করলে দয়া করে আলাদা নাম ও লোগো দিন, যাতে মানুষ গুলিয়ে না ফেলে।</p>
 <h2>অন্যান্য সেবা</h2><p>Ovizatri দিয়ে ব্যবহার করা ওয়েবসাইট, সার্চ ইঞ্জিন ও সেবার (যেমন Mozilla-র সিঙ্ক ও অ্যাড-অন দোকান) নিজস্ব শর্ত আছে।</p>
 <h2>কোন আইন প্রযোজ্য</h2><p>এই শর্তাবলিতে জার্মান আইন প্রযোজ্য, তবে জাতিসংঘের আন্তর্জাতিক পণ্য বিক্রয় চুক্তি সনদ (CISG) প্রযোজ্য নয়। আপনি অন্য দেশে বসবাসকারী ভোক্তা হলে, আপনার দেশের বাধ্যতামূলক ভোক্তা-সুরক্ষা আইনের সুরক্ষা আপনি পাবেন।</p>
-<h2>Ovizatri কারা তৈরি করে</h2><p>Ovizatri প্রকাশ করেছে Pixel-ICT, তৈরি ও নির্মাণ করেছেন পৃথু সান্যাল। পূর্ণ ঠিকানা ও ই-মেইল: <a href="/impressum/">Impressum</a>। <a href="/contact/">যোগাযোগ ফর্মও</a> ব্যবহার করতে পারেন।</p>
+<h2>Ovizatri কারা তৈরি করে</h2><p>Ovizatri প্রকাশ করেছে Pixel-ICT, তৈরি ও নির্মাণ করেছেন পৃথু স্যন্যাল। পূর্ণ ঠিকানা ও ই-মেইল: <a href="/impressum/">Impressum</a>। <a href="/contact/">যোগাযোগ ফর্মও</a> ব্যবহার করতে পারেন।</p>
 <h2>Firefox ও LibreWolf-এর ভিত্তিতে তৈরি</h2><p>Ovizatri, Mozilla-র Firefox এবং LibreWolf-এর ভিত্তিতে তৈরি। এটি Mozilla বা LibreWolf প্রকল্পের তৈরি নয়, তাদের সাথে যুক্তও নয়। Firefox ও Mozilla, Mozilla Foundation-এর ট্রেডমার্ক।</p>'''))
 
 # ---------------- Impressum ----------------
@@ -183,9 +183,9 @@ page("impressum", "Impressum", two(
 <p>Consumer dispute resolution: we are not willing or obliged to take part in dispute resolution proceedings before a consumer arbitration board.</p>
 <p>See also the <a href="/terms/">Terms of Use</a> and the <a href="/privacy/">Privacy Notice</a>.</p>''',
  '''<h1>Impressum (প্রকাশকের তথ্য)</h1><p class="note">জার্মান আইন § 5 DDG ও § 18 MStV অনুযায়ী তথ্য</p>
-<p>পৃথু সান্যাল (Prithu Sanyal)<br>Pixel-ICT (পৃথু সান্যালের প্রকাশনা-নাম)<br>Josef-Schregel-Str. 38<br>52349 Düren<br>জার্মানি</p>
+<p>পৃথু স্যন্যাল (Prithu Sanyal)<br>Pixel-ICT (পৃথু স্যন্যালের প্রকাশনা-নাম)<br>Josef-Schregel-Str. 38<br>52349 Düren<br>জার্মানি</p>
 <p>ই-মেইল: <a href="mailto:mail@prithusanyal.com">mail@prithusanyal.com</a><br><a href="/contact/">যোগাযোগ ফর্ম</a> দিয়েও লিখতে পারেন।</p>
-<p>বিষয়বস্তুর দায়িত্বে (§ 18 (2) MStV): পৃথু সান্যাল, ঠিকানা উপরে।</p>
+<p>বিষয়বস্তুর দায়িত্বে (§ 18 (2) MStV): পৃথু স্যন্যাল, ঠিকানা উপরে।</p>
 <p>ভোক্তা বিরোধ নিষ্পত্তি: ভোক্তা সালিশি বোর্ডের সামনে বিরোধ নিষ্পত্তি প্রক্রিয়ায় অংশ নিতে আমরা ইচ্ছুক নই, বাধ্যও নই।</p>
 <p><a href="/terms/">ব্যবহারের শর্তাবলি</a> ও <a href="/privacy/">গোপনীয়তা নীতি</a>-ও দেখুন।</p>'''))
 
@@ -204,7 +204,7 @@ page("credits", "Credits", two(
 <li>The designers of the <b>Noto Sans Bengali</b> and <b>Outfit</b> fonts used in the logo.</li></ul>
 <p>The full list of licenses is inside Ovizatri at <code>about:license</code>.</p>''',
  '''<h1>কৃতজ্ঞতা</h1>
-<h2>নির্মাতা</h2><ul><li>প্রকাশক: <b>Pixel-ICT</b></li><li>ডেভেলপার ও নির্মাতা: <b>পৃথু সান্যাল (Prithu Sanyal)</b></li>
+<h2>নির্মাতা</h2><ul><li>প্রকাশক: <b>Pixel-ICT</b></li><li>ডেভেলপার ও নির্মাতা: <b>পৃথু স্যন্যাল (Prithu Sanyal)</b></li>
 <li>ওয়েবসাইট: <a href="/">ovizatri.prithusanyal.com</a></li><li>সোর্স কোড: <a href="https://github.com/Pixel-ICT/ovizatri">github.com/Pixel-ICT/ovizatri</a></li></ul>
 <p><a href="/contact/" class="button">যোগাযোগ করুন</a></p>
 <h2>ধন্যবাদ</h2><p>Ovizatri অনেক মানুষের কাজের ওপর দাঁড়িয়ে আছে। ধন্যবাদ:</p><ul>
@@ -247,7 +247,7 @@ bn = ('<h1>যোগাযোগ</h1><p>প্রশ্ন, সমস্যা, 
       + FORM.format(lang="bn", l_name="আপনার নাম (ঐচ্ছিক)", l_reply="উত্তরের ই-মেইল (ঐচ্ছিক)", p_reply="যাতে আমরা উত্তর দিতে পারি",
                     l_topic="বিষয়", opts=opts(("প্রশ্ন", "সমস্যা বা ত্রুটি", "ভাবনা", "সংবাদমাধ্যম বা অংশীদারি", "অন্য কিছু")),
                     l_msg="বার্তা", send="বার্তা পাঠান")
-      + '<p class="note">Ovizatri প্রকাশ করেছে Pixel-ICT, তৈরি করেছেন পৃথু সান্যাল। এই ফর্মে কোনো কুকি বা বাইরের সেবা নেই। <a href="/privacy/">গোপনীয়তা নীতি</a> দেখুন।</p>')
+      + '<p class="note">Ovizatri প্রকাশ করেছে Pixel-ICT, তৈরি করেছেন পৃথু স্যন্যাল। এই ফর্মে কোনো কুকি বা বাইরের সেবা নেই। <a href="/privacy/">গোপনীয়তা নীতি</a> দেখুন।</p>')
 cscript = """<script>
 document.addEventListener('DOMContentLoaded',function(){
   var t=Date.now();document.querySelectorAll('form.contact input[name=t]').forEach(function(e){e.value=t});
