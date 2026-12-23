@@ -1,0 +1,20 @@
+name: Windows build setup
+description: Prepare the source and fetch what a Windows cross-build on Linux needs. Run runner-setup first.
+runs:
+  using: composite
+  steps:
+    - name: Rust target for Windows, msitools (unpacks the Windows SDK)
+      shell: bash
+      run: |
+        rustup target add x86_64-pc-windows-msvc
+        sudo apt-get install -y msitools unzip
+    - name: Prepare source (prepare.sh)
+      shell: bash
+      run: scripts/prepare.sh
+    # Visual Studio's C runtime, the Windows SDK and the Windows App SDK
+    # DLLs, downloaded from Microsoft (Mozilla's copies are not public).
+    - name: Windows SDK and MSVC files (get-windows-toolchain.sh)
+      shell: bash
+      run: |
+        scripts/get-windows-toolchain.sh
+        du -sh ~/.mozbuild/vs ~/.mozbuild/winappsdk-*

@@ -36,6 +36,7 @@ appsdk="$state/winappsdk-x86_64-pc-windows-msvc"
 if [ ! -f "$appsdk/Microsoft.WindowsAppRuntime.dll" ]; then
   echo "==> Windows App SDK DLLs"
   # URL and checksum exactly as Firefox pins them.
+  url='' sha='' ver=''
   eval "$(python3 -I - "$src" <<'PY'
 import re, sys
 src = sys.argv[1]

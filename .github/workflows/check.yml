@@ -13,7 +13,7 @@ jobs:
   lint:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Shell scripts
         run: shellcheck -S warning scripts/*.sh packaging/deb/*.sh
       - name: JSON files
@@ -28,7 +28,7 @@ jobs:
   patches:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Prepare source (download, verify, patch)
         run: scripts/prepare.sh
       - name: Summary

@@ -26,7 +26,9 @@ ac_add_options --with-branding=browser/branding/ovizatri
 ac_add_options --with-l10n-base=$PWD/lw/l10n
 
 export MOZ_TELEMETRY_REPORTING=
-export MOZ_REQUIRE_SIGNING=
+# Add-ons must be signed by Mozilla (addons.mozilla.org), and no setting can
+# turn that off. Built-in add-ons (ours, the theme) don't need a signature.
+export MOZ_REQUIRE_SIGNING=1
 export MOZILLA_OFFICIAL=1
 export MOZ_APP_REMOTINGNAME=ovizatri
 export MOZ_PKG_VERSION=

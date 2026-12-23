@@ -6,8 +6,9 @@
 #   --release       LTO + PGO in one go (instrumented build, profile run,
 #                   final build). Needs ~32 GB RAM and many hours.
 #   --pgo-generate  step 1 of a split PGO build: an instrumented build.
-#                   Output: dist/ovizatri-instrumented.<arch>.tar.xz
-#                   Then run scripts/pgo-profile.sh on it (step 2).
+#                   Output: dist/ovizatri-instrumented.<arch>.tar.xz (win64: .zip)
+#                   Then run scripts/pgo-profile.sh on it (step 2); for win64
+#                   see scripts/pgo-kit.sh, the profile run needs real Windows.
 #   --pgo-use DIR   step 3: optimised build (PGO + LTO) using
 #                   DIR/merged.profdata and DIR/en-US.log from step 2.
 #   Splitting lets each step fit in GitHub's 6 h job limit.
@@ -74,6 +75,9 @@ MOZ
 fi
 if [ "$pgo" = generate ]; then
   echo "ac_add_options --enable-profile-generate=cross" >> mozconfig
+  # The training run drives the browser with a small helper add-on; this
+  # build is never given to users.
+  sed -i 's/^export MOZ_REQUIRE_SIGNING=.*/export MOZ_REQUIRE_SIGNING=/' mozconfig
 elif [ "$pgo" = use ]; then
   for f in merged.profdata en-US.log; do
     [ -s "$pgo_dir/$f" ] || { echo "missing $pgo_dir/$f" >&2; exit 1; }
@@ -108,7 +112,12 @@ if [ "$pgo" = generate ]; then
   # reads (the jar log). Only en-US is needed for the profile run.
   ./mach package
   out="$root/dist/ovizatri-instrumented.${arch}.tar.xz"
-  cp obj-*/dist/ovizatri-*.tar.xz "$out"
+  if [ "$arch" = win64 ]; then
+    out="$root/dist/ovizatri-instrumented.win64.zip"
+    cp obj-*/dist/ovizatri-*.win64.zip "$out"
+  else
+    cp obj-*/dist/ovizatri-*.tar.xz "$out"
+  fi
   echo "Built $out"
   exit 0
 fi

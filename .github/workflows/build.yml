@@ -27,7 +27,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 355
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Free disk space (a Gecko build needs about 40 GB)
         run: |
@@ -56,10 +56,11 @@ jobs:
       # Compile cache kept in GitHub's Actions cache: unchanged C++/Rust
       # files are not recompiled, so later builds are much faster.
       - name: Compile cache (sccache)
-        uses: mozilla-actions/sccache-action@v0.0.11
+        uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
         with:
           # mach runs its own sccache server, so the action's stats step
           # can't talk to it and would fail an otherwise good build.
+          version: v0.22.0
           disable_annotations: true
 
       - name: Build
@@ -74,7 +75,7 @@ jobs:
 
       # Upload the tarball first, so a packaging problem never throws away
       # a multi-hour build.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ovizatri-${{ matrix.arch }}-tarball
           path: |
@@ -85,7 +86,7 @@ jobs:
       - name: Packages (.deb, .rpm)
         run: scripts/package.sh ${{ matrix.arch }}
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ovizatri-${{ matrix.arch }}-packages
           path: |
@@ -99,7 +100,7 @@ jobs:
     needs: build
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           path: dist
           merge-multiple: true

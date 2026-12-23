@@ -1,0 +1,110 @@
+# Optimised Windows x64 build: PGO (profile-guided optimisation) + LTO
+# (link-time optimisation), the same steps as release.yml does for Linux and
+# Mozilla does for Firefox. This is the fast build for users.
+#   1. instrument: cross-compile a build that records which code runs most
+#   2. profile:    run it on real Windows on Mozilla's training pages
+#   3. optimise:   the real build, tuned with that profile, plus LTO
+#   4. smoke-test: install and start it on real Windows
+# Nothing is published from here; see packaging/windows/publish-windows.sh.
+name: windows-release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [windows-release]
+
+permissions:
+  contents: read
+
+env:
+  OVIZATRI_JOBS: '3'
+  SCCACHE_GHA_ENABLED: 'true'
+
+jobs:
+  instrument:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: ./.github/actions/runner-setup
+      - name: Windows build setup (prepare.sh, get-windows-toolchain.sh)
+        uses: ./.github/actions/windows-setup
+      - name: Files for the profile run (pgo-kit.sh)
+        run: scripts/pgo-kit.sh
+      - uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
+        with:
+          version: v0.22.0
+          disable_annotations: true
+      - name: Instrumented build (build.sh --pgo-generate)
+        run: |
+          scripts/build.sh --arch win64 --pgo-generate
+          sccache --start-server || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: instrumented-win64
+          path: |
+            dist/ovizatri-instrumented.win64.zip
+            dist/pgo-kit.tar.gz
+          retention-days: 3
+          compression-level: 0
+
+  profile:
+    needs: instrument
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          sparse-checkout: packaging/windows
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: instrumented-win64
+          path: instr
+      - name: Profile run (pgo-profile.ps1)
+        shell: pwsh
+        run: |
+          ./packaging/windows/pgo-profile.ps1 "$pwd\instr\ovizatri-instrumented.win64.zip" "$pwd\instr\pgo-kit.tar.gz" "$pwd\pgo"
+          if (-not (Test-Path "$env:GITHUB_WORKSPACE\pgo\*.profraw")) { throw 'no profiles recorded' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: profile-win64
+          path: pgo
+          retention-days: 3
+          compression-level: 1
+
+  optimise:
+    needs: profile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: ./.github/actions/runner-setup
+      - name: Windows build setup (prepare.sh, get-windows-toolchain.sh)
+        uses: ./.github/actions/windows-setup
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: profile-win64
+          path: pgo
+      - name: Merge the profiles (pgo-merge.sh)
+        run: scripts/pgo-merge.sh pgo
+      - uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
+        with:
+          version: v0.22.0
+          disable_annotations: true
+      - name: Optimised build, PGO + LTO (build.sh --pgo-use)
+        run: |
+          scripts/build.sh --arch win64 --pgo-use pgo
+          sccache --start-server || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ovizatri-win64
+          path: |
+            dist/*.win64.zip
+            dist/*.win64.installer.exe
+            dist/SHA256SUMS-win64
+          retention-days: 14
+
+  smoke-test:
+    needs: optimise
+    uses: ./.github/workflows/windows-smoke.yml
